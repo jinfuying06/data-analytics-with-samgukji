@@ -285,7 +285,7 @@ blockquote.ev{margin:12px 0 0;padding:14px 16px;border:2px dashed var(--line);ba
 const BATTLE_LIST=[
  {id:"guandu",name:"관도대전",hz:"官渡",year:200,key:"gyechaek-guandu",mission:"만약 허유가 원소 곁에 남았다면?"},
  {id:"red-cliff",name:"적벽대전",hz:"赤壁",year:208,key:"gyechaek-zg",mission:"만약 제갈량이 조조의 편이었다면?",first:1},
- {name:"번성·맥성",hz:"樊城",year:219,mission:"만약 맹달이 관우를 구하러 갔다면?"},
+ {id:"fancheng",name:"번성·맥성",hz:"樊城",year:219,key:"gyechaek-fancheng",mission:"만약 여몽이 형주를 치지 않았다면?"},
  {id:"yiling",name:"이릉대전",hz:"夷陵",year:222,key:"gyechaek-yiling",mission:"만약 육손이 오의 대도독이 아니었다면?"},
  {name:"오장원",hz:"五丈原",year:234,mission:"만약 제갈량이 오래 살았다면?"}];
 const BATTLE_ID=(q=>BATTLE_LIST.some(b=>b.id&&b.id===q)?q:"red-cliff")(new URLSearchParams(location.search).get("b"));
@@ -517,7 +517,8 @@ function quest(i){
  wireHud();startTalk();
  $("#back").onclick=()=>map(i);onBack=()=>map(i);
  onAdvance=()=>skipType();
- const unlock=()=>{const q=$("#quiz");if(q.hidden){q.hidden=false;if(!RM)q.scrollIntoView({behavior:"smooth",block:"nearest"})}};
+ // 늦게 도는 타이머(퀘스트 4의 계산 연출)가 다른 화면에서 부르면 아무것도 하지 않는다
+ const q=$("#quiz"),unlock=()=>{if(q.isConnected&&q.hidden){q.hidden=false;if(!RM)q.scrollIntoView({behavior:"smooth",block:"nearest"})}};
  ACT[i]($("#act"),unlock);
  $("#qopts").onclick=ev=>{const b=ev.target.closest(".opt");if(!b||b.disabled)return;const k=+b.dataset.k,fb=$("#qfb");fb.hidden=false;
   // 정답을 골라도 바로 완료하지 않는다: 설명을 읽고 '퀘스트 완료'를 직접 누른다. 정답 뒤에도 다른 보기를 눌러 이유를 볼 수 있다

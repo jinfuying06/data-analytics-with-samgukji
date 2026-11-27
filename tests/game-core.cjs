@@ -75,10 +75,21 @@ assert.deepEqual(GD.factionScores(GS.PP, gw, GS.roster), { wei: 338, yuan: 299 }
 assert.equal(GD.allyIndex(GS.PP, gw, GS.roster, null, 'env'), 63);
 assert.equal(GD.split(GP, GD.roster(GP, rule), gc.PARAS, TL).roster.includes('許攸·前'), false, '명단에 없는 사람은 나누지 않음');
 
+// 번성·맥성: 위·오 연합(a) 대 촉(b), 여몽을 빼는 가정 실험
+const fc = {};
+vm.runInNewContext(fs.readFileSync('prototype/game-demo/battles/fancheng-data.js', 'utf8') + ';this.DB=DB;this.BATTLE=BATTLE', fc);
+const FD = Core(fc.BATTLE), FP = FD.people(fc.DB), fr = FD.roster(FP, { min: 2, dead: 1 }), fw = { fire: 3, plan: 3, water: 2 }, NOLV = { 呂蒙: null };
+assert.deepEqual(['wei', 'wu', 'shu'].map(f => fr.filter(n => FP[n].f === f).length), [8, 14, 17], '번성 명단 위 8 · 오 14 · 촉 17');
+assert.deepEqual(FD.factionScores(FP, fw, fr), { wei: 252, wu: 292, shu: 439 });
+assert.deepEqual([FD.allyIndex(FP, fw, fr, null, 'env'), FD.allyIndex(FP, fw, fr, NOLV, 'env'), FD.allyIndex(FP, fw, fr, NOLV, 'zg')], [65, 61, 51], '여몽을 빼면 크게 앞섬 → 비슷함');
+assert.equal(FD.sensitivity(FP, fr).win, 215);
+assert.ok(FP['關羽'].yy[0] > FP['呂蒙'].yy[0], "관우의 '불'(14)이 여몽(9)보다 많음");
+assert.equal(FD.roster(FP, { min: 3, dead: 1 }).includes('徐晃'), false, '3회 기준이면 서황이 빠짐(퀘스트 1의 함정)');
+
 // 전투 내용 파일: 엔진이 읽는 칸이 모두 있는지
-for (const id of ['red-cliff', 'yiling', 'guandu']) {
+for (const id of ['red-cliff', 'yiling', 'guandu', 'fancheng']) {
   const w = {}; vm.runInNewContext(fs.readFileSync(`prototype/game-demo/battles/${id}.js`, 'utf8'), { window: w });
-  const K = w.CONTENT, B = { 'red-cliff': ctx.BATTLE, yiling: yc.BATTLE, guandu: gc.BATTLE }[id], P = { 'red-cliff': PP, yiling: YP, guandu: GP }[id];
+  const K = w.CONTENT, B = { 'red-cliff': ctx.BATTLE, yiling: yc.BATTLE, guandu: gc.BATTLE, fancheng: fc.BATTLE }[id], P = { 'red-cliff': PP, yiling: YP, guandu: GP, fancheng: FP }[id];
   assert.equal(K.stages.length, 6, id); assert.equal(K.q1.cards.length, 4, id); assert.equal(K.predictions.length, 3, id);
   K.stages.forEach((s, i) => assert.ok(s.short && s.q && s.concept.length === 2 && s.say.length === 4 && s.check.opts.length === 3 && s.check.ok in s.check.opts, `${id} stage ${i + 1}`));
   for (const n of [...K.q1.cards.map(c => c.n), K.q3.example, K.q5.person, K.q6.mover]) assert.ok(P[n], `${id}: ${n} in data`);
@@ -106,4 +117,4 @@ for (const id of ['red-cliff', 'yiling', 'guandu']) {
 }
 assert.equal(JSON.stringify(ctx.JEONGSA['周瑜']), '[150,101]', '정사 주유 본문 150·주석 101문장');
 assert.equal(JSON.stringify(ctx.JEONGSA['曹操']), '[1810,1319]', '정사 조조');
-console.log('PASS game core: roster 53 (20/24/9), scores 1356/647, index 78→68 and 48, sensitivity 215/215, shu average 20.6→11.9, bounds, other battle shape; yiling 18/13, 363/441, 55→49/39, sensitivity 13/215; guandu 21/14, 383/254, 70→64/44, timeline 338/299 → 63; all content files complete; jeongsa counts');
+console.log('PASS game core: roster 53 (20/24/9), scores 1356/647, index 78→68 and 48, sensitivity 215/215, shu average 20.6→11.9, bounds, other battle shape; yiling 18/13, 363/441, 55→49/39, sensitivity 13/215; guandu 21/14, 383/254, 70→64/44, timeline 338/299 → 63; fancheng 8/14/17, 252/292/439, 65→61/51; all content files complete; jeongsa counts');
