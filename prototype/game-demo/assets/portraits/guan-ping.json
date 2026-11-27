@@ -1,0 +1,13 @@
+{
+ "id": "guan-ping",
+ "nameKo": "관평",
+ "faction": "촉",
+ "file": "guan-ping.png",
+ "size": [
+  512,
+  512
+ ],
+ "background": "transparent",
+ "status": "pass",
+ "notes": "Figma generate_image(gemini-3.1-flash-lite-image), 자홍 배경 → scripts/portrait_from_jpg.py. 모서리 알파 0, 남은 자홍 0px. 바이블에 없음(번성). 녹색 머리띠와 녹색 경갑, 곧은 칼. 수염 없는 젊은 얼굴로 관우와 구별."
+}

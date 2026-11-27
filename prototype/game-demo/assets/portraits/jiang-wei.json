@@ -1,0 +1,13 @@
+{
+ "id": "jiang-wei",
+ "nameKo": "강유",
+ "faction": "촉",
+ "file": "jiang-wei.png",
+ "size": [
+  512,
+  512
+ ],
+ "background": "transparent",
+ "status": "pass",
+ "notes": "Figma generate_image(gemini-3.1-flash-lite-image), 자홍 배경 → scripts/portrait_from_jpg.py. 모서리 알파 0, 남은 자홍 0px. 바이블에 없음(오장원). 녹색 깃털을 단 은색 투구와 녹색·은색 갑옷, 긴 창."
+}

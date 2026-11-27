@@ -1,0 +1,13 @@
+{
+ "id": "yang-yi",
+ "nameKo": "양의",
+ "faction": "촉",
+ "file": "yang-yi.png",
+ "size": [
+  512,
+  512
+ ],
+ "background": "transparent",
+ "status": "pass",
+ "notes": "Figma generate_image(gemini-3.1-flash-lite-image), 자홍 배경 → scripts/portrait_from_jpg.py. 모서리 알파 0, 남은 자홍 0px. 바이블에 없음(오장원). 녹색·올리브 관복과 비취 관끈, 붓과 나무 서판."
+}

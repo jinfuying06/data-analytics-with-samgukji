@@ -143,6 +143,18 @@ for (const id of ['red-cliff', 'yiling', 'guandu', 'fancheng', 'wuzhangyuan']) {
   const html = fs.readFileSync('prototype/game-demo/index.html', 'utf8'), after = Object.fromEntries([...html.matchAll(/\{id:"([\w-]+)"[^}]*?after:"([\w-]+)"/g)].map(m => [m[1], m[2]]));
   assert.deepEqual(after, { guandu: 'yiling', fancheng: 'guandu', yiling: 'red-cliff', wuzhangyuan: 'fancheng' }, '적벽 → 이릉 → 관도 → 번성 → 오장원');
 }
+{ // 대화창 초상화: 대사를 하는 인물마다 파일이 있음(창작 인물인 기록관 연서·사필은 아직 한자 패)
+  const html = fs.readFileSync('prototype/game-demo/index.html', 'utf8'), PT = JSON.parse(html.match(/const PORTRAITS=(\{[^}]*\})/)[1]);
+  for (const f of Object.values(PT)) assert.ok(fs.existsSync(`prototype/game-demo/assets/portraits/${f}.png`), `초상화 파일 ${f}.png`);
+  const speakers = new Set();
+  for (const id of ['red-cliff', 'yiling', 'guandu', 'fancheng', 'wuzhangyuan']) {
+    const w = {}; vm.runInNewContext(fs.readFileSync(`prototype/game-demo/battles/${id}.js`, 'utf8'), { window: w });
+    const K = w.CONTENT;
+    [...K.stages.map(s => s.say), ...(K.unlock || []), ...(K.requests || []).flatMap(r => [...r.intro, ...r.outro]), ...(K.design ? [K.design.intro] : [])].forEach(s => speakers.add(s[0]));
+  }
+  const missing = [...speakers].filter(n => n !== '기록관' && !PT[n]);
+  assert.deepEqual(missing.sort(), ['사필', '연서'], `초상화 없는 인물: ${missing}`);
+}
 assert.equal(JSON.stringify(ctx.JEONGSA['周瑜']), '[150,101]', '정사 주유 본문 150·주석 101문장');
 assert.equal(JSON.stringify(ctx.JEONGSA['曹操']), '[1810,1319]', '정사 조조');
 console.log('PASS game core: roster 53 (20/24/9), scores 1356/647, index 78→68 and 48, sensitivity 215/215, shu average 20.6→11.9, bounds, other battle shape; yiling 18/13, 363/441, 55→49/39, sensitivity 13/215; guandu 21/14, 383/254, 70→64/44, timeline 338/299 → 63; fancheng 8/14/17, 252/292/439, 65→61/51, ties top5 21/21/21/20/19; wuzhangyuan 11/19, 312/711, 40→31/21, sensitivity 0/215, afterlife 156→140, 40→41; all content files complete; jeongsa counts');
