@@ -281,13 +281,14 @@ blockquote.ev{margin:12px 0 0;padding:14px 16px;border:2px dashed var(--line);ba
 <!-- 전투 데이터와 내용: ?b=<전투 id>, 기본은 적벽. 적벽 데이터는 기존 화면(red-cliff-lab)과 같은 파일. 형식: docs/BATTLE_CONTENT_FORMAT.md -->
 <script src="core.js"></script>
 <script>
-/* 연표: 일어난 해 순서. id가 없는 전투는 아직 만들지 않은 '봉인된 기록'. key는 그 전투 내용 파일의 saveKey와 같아야 한다 */
+/* 연표: 일어난 해 순서. id가 없는 전투는 아직 만들지 않은 '봉인된 기록'. key는 그 전투 내용 파일의 saveKey와 같아야 한다.
+   after: 이 전투의 ★(퀘스트 6개)를 마쳐야 열린다(적벽 → 이릉 → 관도 → 번성 → 오장원). 이미 진행 기록이 있으면 그대로 열어 둔다 */
 const BATTLE_LIST=[
- {id:"guandu",name:"관도대전",hz:"官渡",year:200,key:"gyechaek-guandu",mission:"만약 허유가 원소 곁에 남았다면?"},
+ {id:"guandu",name:"관도대전",hz:"官渡",year:200,key:"gyechaek-guandu",after:"yiling",mission:"만약 허유가 원소 곁에 남았다면?"},
  {id:"red-cliff",name:"적벽대전",hz:"赤壁",year:208,key:"gyechaek-zg",mission:"만약 제갈량이 조조의 편이었다면?",first:1},
- {id:"fancheng",name:"번성·맥성",hz:"樊城",year:219,key:"gyechaek-fancheng",mission:"만약 여몽이 형주를 치지 않았다면?"},
- {id:"yiling",name:"이릉대전",hz:"夷陵",year:222,key:"gyechaek-yiling",mission:"만약 육손이 오의 대도독이 아니었다면?"},
- {id:"wuzhangyuan",name:"오장원",hz:"五丈原",year:234,key:"gyechaek-wuzhangyuan",mission:"만약 사마의가 나서지 않았다면?"}];
+ {id:"fancheng",name:"번성·맥성",hz:"樊城",year:219,key:"gyechaek-fancheng",after:"guandu",mission:"만약 여몽이 형주를 치지 않았다면?"},
+ {id:"yiling",name:"이릉대전",hz:"夷陵",year:222,key:"gyechaek-yiling",after:"red-cliff",mission:"만약 육손이 오의 대도독이 아니었다면?"},
+ {id:"wuzhangyuan",name:"오장원",hz:"五丈原",year:234,key:"gyechaek-wuzhangyuan",after:"fancheng",mission:"만약 사마의가 나서지 않았다면?"}];
 const BATTLE_ID=(q=>BATTLE_LIST.some(b=>b.id&&b.id===q)?q:"red-cliff")(new URLSearchParams(location.search).get("b"));
 const DATA_SRC={"red-cliff":"../red-cliff-lab/src/30-data.js"};
 document.write(`<script src="${DATA_SRC[BATTLE_ID]||`battles/${BATTLE_ID}-data.js`}"><\/script><script src="battles/${BATTLE_ID}.js"><\/script>`);
@@ -394,13 +395,17 @@ const wireHud=()=>{$("#toMap").onclick=()=>map()};
 const progressOf=b=>{if(!b?.id)return null;if(b.id===BATTLE_ID)return S;try{return JSON.parse(localStorage.getItem(b.key)||"null")}catch{return null}};
 const doneOf=s=>Object.keys(s?.done||{}).length;
 const started=b=>{const s=progressOf(b);return !!s&&(s.pred!=null||doneOf(s)>0)};
+/* 잠근 전투: 앞 전투(after)의 ★를 마치지 않았고 이 전투에 진행 기록도 없으면 그 앞 전투를 돌려준다 */
+const lockedBy=b=>{const p=b?.after&&BATTLE_LIST.find(x=>x.id===b.after);return p&&doneOf(progressOf(p))<6&&!started(b)?p:null};
 function statusOf(b){
  if(!b.id)return "봉인된 기록";
+ const lk=lockedBy(b);if(lk)return `封 ${lk.name} ★ 뒤`;
  const s=progressOf(b),n=doneOf(s);
  if(n<6)return n||s?.pred!=null?`★ 진행 ${n}/6`:b.first?"첫 기록":"아직 펼치지 않음";
  return "★".repeat(1+Object.values(s.req||{}).some(r=>r.done)+!!s.design?.done)+" 얻음";
 }
 function enter(b){
+ if(lockedBy(b)){chronicle();return}
  try{localStorage.setItem("gyechaek-last",b.id)}catch{}
  if(b.id===BATTLE_ID)S.pred==null?prologue():map();else location.href=`?b=${b.id}&go=1`;
 }
@@ -436,16 +441,17 @@ function chronicle(){
  if(!started(BATTLE_LIST[sel]))sel=BATTLE_LIST.findIndex(b=>b.first);
  app.innerHTML=`<section class="stack">
   <div class="box"><div class="tag">연표 · 『삼국지연의』의 큰 전투</div>
-   <ol class="chron" data-nav>${BATTLE_LIST.map((b,i)=>`<li><button class="cnode${b.id?"":" sealed"}" data-i="${i}" aria-pressed="false" aria-label="${b.year}년 ${b.name}, ${statusOf(b)}"><span class="yr">${b.year}</span><span class="hz">${b.hz}</span><span class="nm">${b.name}</span><span class="st">${statusOf(b)}</span></button></li>`).join("")}</ol></div>
+   <ol class="chron" data-nav>${BATTLE_LIST.map((b,i)=>`<li><button class="cnode${b.id&&!lockedBy(b)?"":" sealed"}" data-i="${i}" aria-pressed="false" aria-label="${b.year}년 ${b.name}, ${statusOf(b)}"><span class="yr">${b.year}</span><span class="hz">${b.hz}</span><span class="nm">${b.name}</span><span class="st">${statusOf(b)}</span></button></li>`).join("")}</ol></div>
   <div class="talk">${archFace}<div class="box dlg chat"><div class="who">기록관</div><div class="say" aria-live="polite"></div><div class="row" id="cgo"></div></div></div>
   <div class="row sb"><button class="btn ghost" id="back">◀ 타이틀</button><span class="dim keyhint" style="font-size:13px">←→ 고르기 · Enter 펼치기 · Esc 타이틀</span></div></section>`;
  const pick=i=>{if(i===sel&&$("#cgo").dataset.i==i)return;sel=i;const b=BATTLE_LIST[i];$("#cgo").dataset.i=i;
   $$(".cnode").forEach(x=>x.setAttribute("aria-pressed",String(+x.dataset.i===i)));
-  type($(".say"),`${b.year}년, ${b.name}. ${b.mission}${b.id?"":" 아직 봉인된 기록입니다."}`);
-  $("#cgo").innerHTML=b.id?`<button class="btn" id="open">${started(b)?"이어서 펼치기":"이 기록 펼치기"} ▶</button>`:"";
-  if(b.id)$("#open").onclick=()=>enter(b)};
+  const lk=lockedBy(b),open=b.id&&!lk;
+  type($(".say"),`${b.year}년, ${b.name}. ${b.mission}${!b.id?" 아직 봉인된 기록입니다.":lk?` 아직 봉인된 기록입니다. ${lk.name}의 퀘스트 여섯 개를 마치면 열립니다.`:""}`);
+  $("#cgo").innerHTML=open?`<button class="btn" id="open">${started(b)?"이어서 펼치기":"이 기록 펼치기"} ▶</button>`:"";
+  if(open)$("#open").onclick=()=>enter(b)};
  $$(".cnode").forEach(x=>{const i=+x.dataset.i;x.onfocus=()=>pick(i);x.onclick=()=>pick(i);
-  x.onkeydown=e=>{if(e.key==="Enter"&&BATTLE_LIST[i].id){e.preventDefault();enter(BATTLE_LIST[i])}}});
+  x.onkeydown=e=>{if(e.key==="Enter"&&BATTLE_LIST[i].id&&!lockedBy(BATTLE_LIST[i])){e.preventDefault();enter(BATTLE_LIST[i])}}});
  $("#back").onclick=title;
  pick(sel);$(`.cnode[data-i="${sel}"]`).focus();
 }
@@ -913,7 +919,7 @@ function tease(){
 function unlock(){
  S.unlocked=1;save();fxLevel=2;onBack=()=>map();onAdvance=null;
  app.innerHTML=`${hud()}<section class="stack">
-  <div class="box gold"><div class="tag">봉인 해제</div><h1 class="logo" style="font-size:clamp(26px,4vw,40px);margin:8px 0">다음 질문이 열렸습니다</h1><p style="margin:0">첫 겹, 퀘스트 여섯 개를 모두 펼쳤습니다.</p></div>
+  <div class="box gold"><div class="tag">봉인 해제</div><h1 class="logo" style="font-size:clamp(26px,4vw,40px);margin:8px 0">다음 질문이 열렸습니다</h1><p style="margin:0">첫 겹, 퀘스트 여섯 개를 모두 펼쳤습니다.${(n=>n?` 연표에서 ${esc(n.name)}의 봉인도 풀렸습니다.`:"")(BATTLE_LIST.find(x=>x.after===BATTLE_ID))}</p></div>
   <section class="box"><div class="tag">질문 사다리</div>${ladderPeek(true)}</section>
   ${(K.unlock||[]).map(sayBox).join("")}
   <div class="row sb"><button class="btn ghost" id="rep">계책 보고서 먼저 보기</button><button class="btn" id="go">질문 사다리로 ▶</button></div></section>`;

@@ -139,6 +139,10 @@ for (const id of ['red-cliff', 'yiling', 'guandu', 'fancheng', 'wuzhangyuan']) {
   if (K.requests?.length || K.design) assert.ok(K.unlock?.length && K.unlock.every(s => s.length === 4), `${id}: 사다리 열림 대사`);
   if (K.design) for (const k of ['q', 'env', 'follow', 'envShort', 'followShort', 'limit', 'condTitle']) assert.ok(K.design[k], `${id} design.${k}`);
 }
+{ // 전투 열림 순서: 앞 전투(after)의 ★를 마쳐야 열림. 적벽(튜토리얼)만 처음부터 열림
+  const html = fs.readFileSync('prototype/game-demo/index.html', 'utf8'), after = Object.fromEntries([...html.matchAll(/\{id:"([\w-]+)"[^}]*?after:"([\w-]+)"/g)].map(m => [m[1], m[2]]));
+  assert.deepEqual(after, { guandu: 'yiling', fancheng: 'guandu', yiling: 'red-cliff', wuzhangyuan: 'fancheng' }, '적벽 → 이릉 → 관도 → 번성 → 오장원');
+}
 assert.equal(JSON.stringify(ctx.JEONGSA['周瑜']), '[150,101]', '정사 주유 본문 150·주석 101문장');
 assert.equal(JSON.stringify(ctx.JEONGSA['曹操']), '[1810,1319]', '정사 조조');
 console.log('PASS game core: roster 53 (20/24/9), scores 1356/647, index 78→68 and 48, sensitivity 215/215, shu average 20.6→11.9, bounds, other battle shape; yiling 18/13, 363/441, 55→49/39, sensitivity 13/215; guandu 21/14, 383/254, 70→64/44, timeline 338/299 → 63; fancheng 8/14/17, 252/292/439, 65→61/51, ties top5 21/21/21/20/19; wuzhangyuan 11/19, 312/711, 40→31/21, sensitivity 0/215, afterlife 156→140, 40→41; all content files complete; jeongsa counts');
