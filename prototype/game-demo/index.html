@@ -359,7 +359,7 @@ function skipType(){const el=$(".dlg .say");if(el&&el.dataset.full&&el.textConte
 const duel=(bSel,aSel,winner)=>{const w=$(bSel),a=$(aSel);if(!w||!a)return;
  [[w,"b"],[a,"a"]].forEach(([el,k])=>{el.classList.remove("win","lose");void el.offsetWidth;if(winner!=="tie")el.classList.add(winner===k?"win":"lose")})};
 /* 대화창 초상화가 있는 인물(한국어 이름 → assets/portraits/<id>.png). 규격: assets/PORTRAIT_BRIEF.md */
-const PORTRAITS={"원소":"yuan-shao"};
+const PORTRAITS={"원소":"yuan-shao","조조":"cao-cao","주유":"zhou-yu","노숙":"lu-su","황개":"huang-gai","제갈량":"zhuge-liang","육손":"lu-xun","마량":"ma-liang","손권":"sun-quan","유비":"liu-bei"};
 const portrait=who=>who==="기록관"?`<img class="pt" src="${ARCHIVIST}" alt="">`:PORTRAITS[who]?`<img class="pt" src="assets/portraits/${PORTRAITS[who]}.png" alt="">`:nameTile(who,"big");
 const talk=(who,side,hz,text)=>`<div class="talk"><div class="box face" aria-hidden="true">${portrait(who)}</div><div class="box dlg" role="status"><div class="who">${esc(who)} · ${esc(side)}</div><div class="say" data-text="${esc(text)}"></div><span class="more"></span></div></div>`;
 const startTalk=()=>{const el=$(".dlg .say[data-text]");if(el)type(el,el.dataset.text)};

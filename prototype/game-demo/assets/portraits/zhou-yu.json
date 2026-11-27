@@ -1,0 +1,13 @@
+{
+ "id": "zhou-yu",
+ "nameKo": "주유",
+ "faction": "오",
+ "file": "zhou-yu.png",
+ "size": [
+  512,
+  512
+ ],
+ "background": "transparent",
+ "status": "pass",
+ "notes": "Figma generate_image(gemini-3.1-flash-lite-image), 자홍 배경 → scripts/portrait_from_jpg.py. 모서리 알파 0, 남은 자홍 0px. 청색 상체 갑옷과 남청 머리띠, 청록 짧은 망토, 가는 직검. 수염 없는 긴 얼굴."
+}

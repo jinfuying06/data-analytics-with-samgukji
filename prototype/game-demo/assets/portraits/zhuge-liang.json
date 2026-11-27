@@ -1,0 +1,13 @@
+{
+ "id": "zhuge-liang",
+ "nameKo": "제갈량",
+ "faction": "촉",
+ "file": "zhuge-liang.png",
+ "size": [
+  512,
+  512
+ ],
+ "background": "transparent",
+ "status": "pass",
+ "notes": "Figma generate_image(gemini-3.1-flash-lite-image), 자홍 배경 → scripts/portrait_from_jpg.py. 모서리 알파 0, 남은 자홍 0px. 옅은 녹색 속도포와 밝은 겉도포, 비취 두건 끈, 흰 깃털 부채. 두건이 검고 큼."
+}
