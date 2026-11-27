@@ -9,5 +9,5 @@
  ],
  "background": "transparent",
  "status": "pass",
- "notes": "Figma generate_image(gemini-3.1-flash-lite-image), 자홍 배경 → scripts/portrait_from_jpg.py. 모서리 알파 0, 남은 자홍 0px. 바이블에 없음(오장원). 녹색·올리브 관복과 비취 관끈, 붓과 나무 서판."
+ "notes": "v2 화풍(2026-11-27, 48격자·굵은 도트·따뜻한 16색): Figma generate_image(gpt-image-2.5-flare, PNG), 자홍 배경 → scripts/portrait_from_jpg.py(16색). 모서리 알파 0, 남은 자홍 0px. 인물 설정: 바이블에 없음(오장원). 녹색·올리브 관복과 비취 관끈, 붓과 나무 서판."
 }

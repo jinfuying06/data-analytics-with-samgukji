@@ -1,0 +1,13 @@
+{
+ "id": "yeonseo",
+ "nameKo": "연서",
+ "faction": "기록관(연의)",
+ "file": "yeonseo.png",
+ "size": [
+  512,
+  512
+ ],
+ "background": "transparent",
+ "status": "pass",
+ "notes": "v2 화풍(2026-11-27, 48격자·굵은 도트·따뜻한 16색): Figma generate_image(gpt-image-2.5-flare, PNG), 자홍 배경 → scripts/portrait_from_jpg.py(16색). 모서리 알파 0, 남은 자홍 0px. 인물 설정: 창작 인물. 연의 담당 기록관: 호박색·주황 도포, 붓과 이야기 두루마리, 밝은 웃음. 기록관(흰 관·돋보기)과 겹치지 않게."
+}

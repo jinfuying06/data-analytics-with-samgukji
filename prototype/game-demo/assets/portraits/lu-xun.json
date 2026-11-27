@@ -9,5 +9,5 @@
  ],
  "background": "transparent",
  "status": "pass",
- "notes": "Figma generate_image(gemini-3.1-flash-lite-image), 자홍 배경 → scripts/portrait_from_jpg.py. 모서리 알파 0, 남은 자홍 0px. 남청·청색 도포와 작은 적갈 어깨 가죽, 말아 묶은 작전도. 첫 생성은 인물이 작아 다시 생성. 바이블의 직검은 화면에 없음."
+ "notes": "v2 화풍(2026-11-27, 48격자·굵은 도트·따뜻한 16색): Figma generate_image(gpt-image-2.5-flare, PNG), 자홍 배경 → scripts/portrait_from_jpg.py(16색). 모서리 알파 0, 남은 자홍 0px. 인물 설정: 남청·청색 도포와 작은 적갈 어깨 가죽, 말아 묶은 작전도."
 }

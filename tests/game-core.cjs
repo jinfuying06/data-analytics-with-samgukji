@@ -143,7 +143,7 @@ for (const id of ['red-cliff', 'yiling', 'guandu', 'fancheng', 'wuzhangyuan']) {
   const html = fs.readFileSync('prototype/game-demo/index.html', 'utf8'), after = Object.fromEntries([...html.matchAll(/\{id:"([\w-]+)"[^}]*?after:"([\w-]+)"/g)].map(m => [m[1], m[2]]));
   assert.deepEqual(after, { guandu: 'yiling', fancheng: 'guandu', yiling: 'red-cliff', wuzhangyuan: 'fancheng' }, '적벽 → 이릉 → 관도 → 번성 → 오장원');
 }
-{ // 대화창 초상화: 대사를 하는 인물마다 파일이 있음(창작 인물인 기록관 연서·사필은 아직 한자 패)
+{ // 대화창 초상화: 대사를 하는 인물마다 파일이 있음
   const html = fs.readFileSync('prototype/game-demo/index.html', 'utf8'), PT = JSON.parse(html.match(/const PORTRAITS=(\{[^}]*\})/)[1]);
   for (const f of Object.values(PT)) assert.ok(fs.existsSync(`prototype/game-demo/assets/portraits/${f}.png`), `초상화 파일 ${f}.png`);
   const speakers = new Set();
@@ -153,7 +153,7 @@ for (const id of ['red-cliff', 'yiling', 'guandu', 'fancheng', 'wuzhangyuan']) {
     [...K.stages.map(s => s.say), ...(K.unlock || []), ...(K.requests || []).flatMap(r => [...r.intro, ...r.outro]), ...(K.design ? [K.design.intro] : [])].forEach(s => speakers.add(s[0]));
   }
   const missing = [...speakers].filter(n => n !== '기록관' && !PT[n]);
-  assert.deepEqual(missing.sort(), ['사필', '연서'], `초상화 없는 인물: ${missing}`);
+  assert.deepEqual(missing, [], `초상화 없는 인물: ${missing}`);
 }
 assert.equal(JSON.stringify(ctx.JEONGSA['周瑜']), '[150,101]', '정사 주유 본문 150·주석 101문장');
 assert.equal(JSON.stringify(ctx.JEONGSA['曹操']), '[1810,1319]', '정사 조조');

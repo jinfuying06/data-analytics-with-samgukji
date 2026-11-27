@@ -11,20 +11,24 @@
 - 그 밖의 파일은 만들거나 고치지 않는다. 특히 `config/sprite-agent/*`, `frontend/public/sprites/*`, `docs/*`는 건드리지 않는다.
 - 이미지 생성 도구를 쓸 수 없으면 대체 그림(직접 그린 도형, 다른 인물 복사 등)을 만들지 말고 중단 사유만 보고한다.
 
-## 화풍 기준: 기록관 그림
+## 화풍 기준 (v2, 2026-11-27 사용자 결정)
 
-기준 이미지: `prototype/game-demo/assets/ref/archivist-ref.png` (바깥 흰 테두리와 그림자는 슬라이드 장식이므로 무시)
+'세련된 일러스트'가 아니라 **농장 생활 RPG 대화창 초상화처럼 소박한 8비트**로 만든다(특정 게임의 그림을 따라 그리지 않는다). 기준 그림은 `assets/portraits/guan-yu.png`. 기록관(`archivist.png`)은 이전 화풍이다.
 
-이 그림의 화풍을 따른다.
+- 48×48 논리 픽셀 격자, 도트 하나가 크게 보임. 잔 도트·질감·그라데이션 금지
+- 따뜻하고 소박한 색 16개 이하, 평면 채색에 1~2단계 명암, 짙은 갈색 1픽셀 외곽선
+- 흰 점 하나가 있는 단순한 점 눈, 작은 붉은 볼, 둥근 SD 머리, 가슴 위 상반신, 오른쪽 3/4
+- 손에 대표 소품 하나(인물마다 다르게)
+- 최종 배경은 **투명**. 생성할 때는 배경을 순수 자홍색 `#FF00FF`로 받고 인물에는 자홍·분홍을 쓰지 않게 한 뒤, `python scripts/portrait_from_jpg.py <원본> <저장 경로> 16`으로 지운다. 남색 배경은 머리카락과 함께 지워지므로 쓰지 않는다. 무늬·체크무늬·글자·로고 금지
 
-- 굵은 도트: 그림 전체가 가로 약 64~80 논리 픽셀 격자로 보이고, 최근접 보간으로 확대된 느낌
-- 1논리 픽셀 짙은 외곽선, 평면 채색에 2~3단계 명암, 그라데이션·흐림·반투명 금지
-- 큰 머리의 귀여운 SD 비율, 가슴 위 상반신 구도, 얼굴은 정면 또는 오른쪽 3/4
-- 손에 대표 소품 하나를 들어 인물을 알아보게 함 (기록관의 돋보기처럼)
-- 최종 배경은 **투명**(2026-11-27 사용자 결정). 생성 도구가 알파를 주지 않으면(Figma `generate_image`는 JPEG) 배경을 순수 자홍색 `#FF00FF` 단색으로 생성하고 인물에는 자홍·분홍을 쓰지 않게 한 뒤, `python scripts/portrait_from_jpg.py <원본> <저장 경로>`로 지운다. 남색 배경은 머리카락과 함께 지워지므로 쓰지 않는다. 무늬·체크무늬·글자·로고 금지
-- 피부 포함 12~20색
+생성: Figma `generate_image`, 모델 `gpt-image-2.5-flare`(PNG로 나와 얼룩이 없다). 프롬프트 앞부분은 아래를 그대로 쓰고 `Subject:`만 인물마다 바꾼다.
 
-기록관 자체와 구별되어야 한다. 기록관의 흰 관·흰 깃털부채·돋보기 조합을 다른 인물에 그대로 쓰지 않는다.
+```text
+Very low-resolution cozy pixel-art character portrait, drawn on a tiny 48x48 pixel canvas and enlarged so every single pixel is a big visible square block (each pixel about 20 screen pixels wide). Cozy farming-life RPG dialogue portrait style: simple, soft and friendly, warm earthy limited palette of at most 16 colors, flat color areas with 1-2 simple shading steps, dark brown (not black) 1-pixel outline, simple dot-like eyes with one white highlight pixel, small rosy cheeks, slightly rounded chibi head, chest-up bust facing right in three-quarter view. No fine detail, no texture, no anti-aliasing, no gradients, no small pixels.
+Subject: {인물, 얼굴, 머리 장식, 세력색 옷, 대표 소품}
+Background: one flat solid pure magenta color #FF00FF, nothing else. Do not use magenta or pink anywhere on the character.
+No text, no logo, no border, no checkerboard.
+```
 
 ## 인물별 내용: 디자인 바이블
 
