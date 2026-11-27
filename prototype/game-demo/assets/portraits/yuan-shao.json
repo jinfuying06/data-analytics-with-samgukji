@@ -1,0 +1,3 @@
+{ "id": "yuan-shao", "nameKo": "원소", "faction": "기타(관도의 원소군)", "file": "yuan-shao.png",
+  "size": [512, 512], "background": "transparent", "status": "pass",
+  "notes": "Figma generate_image(gemini-3.1-flash-lite-image), 자홍 #FF00FF 배경으로 생성 → scripts/portrait_from_jpg.py로 투명 배경·20색. 모서리 알파 0, 남은 자홍 0px. 자주색 겹예복(원소군 세력색)을 관끈·관·예복에 반복, 금관과 위로 세운 의장검은 바이블대로. 96px에서 세력색과 칼이 읽힘." }

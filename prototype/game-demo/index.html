@@ -358,7 +358,9 @@ function skipType(){const el=$(".dlg .say");if(el&&el.dataset.full&&el.textConte
 /* 두 편 깃발: 앞서는 쪽은 들썩이고, 밀리는 쪽은 흐려집니다 */
 const duel=(bSel,aSel,winner)=>{const w=$(bSel),a=$(aSel);if(!w||!a)return;
  [[w,"b"],[a,"a"]].forEach(([el,k])=>{el.classList.remove("win","lose");void el.offsetWidth;if(winner!=="tie")el.classList.add(winner===k?"win":"lose")})};
-const portrait=who=>who==="기록관"?`<img class="pt" src="${ARCHIVIST}" alt="">`:nameTile(who,"big");
+/* 대화창 초상화가 있는 인물(한국어 이름 → assets/portraits/<id>.png). 규격: assets/PORTRAIT_BRIEF.md */
+const PORTRAITS={"원소":"yuan-shao"};
+const portrait=who=>who==="기록관"?`<img class="pt" src="${ARCHIVIST}" alt="">`:PORTRAITS[who]?`<img class="pt" src="assets/portraits/${PORTRAITS[who]}.png" alt="">`:nameTile(who,"big");
 const talk=(who,side,hz,text)=>`<div class="talk"><div class="box face" aria-hidden="true">${portrait(who)}</div><div class="box dlg" role="status"><div class="who">${esc(who)} · ${esc(side)}</div><div class="say" data-text="${esc(text)}"></div><span class="more"></span></div></div>`;
 const startTalk=()=>{const el=$(".dlg .say[data-text]");if(el)type(el,el.dataset.text)};
 const stepH=(n,t)=>`<h2><span class="sno">활동 ${n}</span>${t}</h2>`;
@@ -700,7 +702,7 @@ ACT[5]=(el,unlock)=>{
 
 /* ===== 의뢰 게시판: 퀘스트 6개를 마친 뒤 여는 추가 의뢰 (내용은 CONTENT.requests) ===== */
 const REQS=K.requests||[];
-const sayBox=([who,side,hz,text])=>`<div class="talk"><div class="box face" aria-hidden="true"><span class="hz big">${hz}</span></div><div class="box dlg"><div class="who">${esc(who)} · ${esc(side)}</div><div class="say">${esc(text)}</div></div></div>`;
+const sayBox=([who,side,hz,text])=>`<div class="talk"><div class="box face" aria-hidden="true">${PORTRAITS[who]||who==="기록관"?portrait(who):`<span class="hz big">${hz}</span>`}</div><div class="box dlg"><div class="who">${esc(who)} · ${esc(side)}</div><div class="say">${esc(text)}</div></div></div>`;
 
 /* 정사 대조 의뢰: 같은 명단, 같은 이름 표로 연의(문단)와 정사(문장)를 세어 비중(%)으로 견준다 */
 function request(i){
