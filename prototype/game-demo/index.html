@@ -287,7 +287,7 @@ const BATTLE_LIST=[
  {id:"red-cliff",name:"적벽대전",hz:"赤壁",year:208,key:"gyechaek-zg",mission:"만약 제갈량이 조조의 편이었다면?",first:1},
  {id:"fancheng",name:"번성·맥성",hz:"樊城",year:219,key:"gyechaek-fancheng",mission:"만약 여몽이 형주를 치지 않았다면?"},
  {id:"yiling",name:"이릉대전",hz:"夷陵",year:222,key:"gyechaek-yiling",mission:"만약 육손이 오의 대도독이 아니었다면?"},
- {name:"오장원",hz:"五丈原",year:234,mission:"만약 제갈량이 오래 살았다면?"}];
+ {id:"wuzhangyuan",name:"오장원",hz:"五丈原",year:234,key:"gyechaek-wuzhangyuan",mission:"만약 사마의가 나서지 않았다면?"}];
 const BATTLE_ID=(q=>BATTLE_LIST.some(b=>b.id&&b.id===q)?q:"red-cliff")(new URLSearchParams(location.search).get("b"));
 const DATA_SRC={"red-cliff":"../red-cliff-lab/src/30-data.js"};
 document.write(`<script src="${DATA_SRC[BATTLE_ID]||`battles/${BATTLE_ID}-data.js`}"><\/script><script src="battles/${BATTLE_ID}.js"><\/script>`);
@@ -699,39 +699,83 @@ const sayBox=([who,side,hz,text])=>`<div class="talk"><div class="box face" aria
 /* 정사 대조 의뢰: 같은 명단, 같은 이름 표로 연의(문단)와 정사(문장)를 세어 비중(%)으로 견준다 */
 function request(i){
  const r=REQS[i],Rq=S.req[r.id]=S.req[r.id]||{};save();fxLevel=1;onBack=()=>map();onAdvance=null;
- ({classify:reqClassify,timeline:reqTimeline}[r.type]||reqCompare)(r,Rq);
+ ({classify:reqClassify,timeline:reqTimeline,network:reqNetwork}[r.type]||reqCompare)(r,Rq);
+}
+/* 관계망 의뢰: BATTLE.network 인물과 같은 문단에 나온 횟수(TIES)를 연결선으로 그리고, 학습자가 각 사람의 실제 관계를 붙인다 */
+const tieOf=n=>(TIES[n]||[]).reduce((a,b)=>a+b,0);
+function netSVG(cards,pick,catKo){
+ const C0=BATTLE.network,W=360,H=300,cx=W/2,cy=H/2,R=115,mx=Math.max(...cards.map(c=>tieOf(c.n)));
+ const pos=cards.map((c,k)=>{const a=-Math.PI/2+k*2*Math.PI/cards.length;return [cx+R*Math.cos(a),cy+R*Math.sin(a)]});
+ return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:520px;display:block;margin:0 auto" role="img" aria-label="${esc(PP[C0].ko)}${jo(PP[C0].ko,"과","와")} 함께 나온 사람의 연결선. 굵을수록 같은 문단에 자주 나옴">
+  ${cards.map((c,k)=>`<line x1="${cx}" y1="${cy}" x2="${pos[k][0]}" y2="${pos[k][1]}" stroke="var(--${PP[c.n].f})" stroke-opacity=".7" stroke-width="${1+tieOf(c.n)/mx*9}"${pick[k]==="left"?' stroke-dasharray="6 4"':""}/>`).join("")}
+  <circle cx="${cx}" cy="${cy}" r="24" fill="var(--${PP[C0].f})"/><text x="${cx}" y="${cy+6}" text-anchor="middle" font-size="17" fill="#fff" lang="zh-Hant">${esc(C0)}</text>
+  ${cards.map((c,k)=>{const [x,y]=pos[k];return `<circle cx="${x}" cy="${y}" r="17" fill="#111" stroke="var(--${PP[c.n].f})" stroke-width="3"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" fill="var(--ink)">${esc(PP[c.n].ko)}</text><text x="${x}" y="${y+32}" text-anchor="middle" font-size="11" fill="var(--dim)">${tieOf(c.n)}${pick[k]?" · "+esc(catKo[pick[k]]):""}</text>`}).join("")}</svg>`}
+function reqNetwork(r,Rq){
+ const pick=Rq.pick=Rq.pick||{},catKo=Object.fromEntries(r.cats),C0=BATTLE.network;
+ const top5=[...r.cards].sort((a,b)=>tieOf(b.n)-tieOf(a.n)).slice(0,5);
+ app.innerHTML=`${hud()}<section class="stack">
+  <div class="box qhead"><div class="tag">★★ 숫자 의심하기 · ${esc(r.sub)}</div><h1>${esc(r.title)}</h1><p class="note" style="margin:0">${esc(r.line)}</p></div>
+  ${r.intro.map(sayBox).join("")}
+  <section class="step">${stepH(1,esc(r.guessQ))}<div class="box"><p class="note" style="margin-top:0">짐작은 맞고 틀림을 매기지 않습니다. 마지막에 계산 결과와 나란히 놓습니다.</p><div class="row">${seg("nguess",r.guessOpts,Rq.guess||"")}</div></div></section>
+  <section class="step" id="n2" hidden>${stepH(2,`${esc(PP[C0].ko)}의 연결선에 관계를 붙여 보시지요`)}<div class="box"><div id="nsvg"></div><p class="note">선이 굵을수록 ${esc(PP[C0].ko)}${jo(PP[C0].ko,"과","와")} 같은 문단에 자주 나왔습니다. 숫자는 함께 나온 문단 수, 색은 데이터에 적힌 소속입니다.</p></div>
+   <div class="stack" id="ncards" style="margin-top:14px">${r.cards.map((c,k)=>`<div class="box" data-k="${k}"><p style="margin-top:0">${nameTile(PP[c.n].ko)} <b>${esc(PP[c.n].ko)}</b> <span class="dim">· 데이터 소속 ${esc(FN[PP[c.n].f])} · 함께 나온 문단 ${tieOf(c.n)}</span></p><p class="note" style="margin:0 0 8px">${esc(c.fact)}</p><div class="row">${seg("nc"+k,r.cats,pick[k]||"")}</div><p class="fb" hidden></p></div>`).join("")}</div></section>
+  <section class="step" id="n3" hidden>${stepH(3,"관계별로 연결선을 모아 보면")}<div class="box" id="n3box"></div></section>
+  <section class="step" id="n4" hidden>${stepH(4,esc(r.check.q))}<div class="box"><div class="opts" id="ncheck">${r.check.opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join("")}</div><p class="fb" id="ncfb" hidden></p></div></section>
+  <div id="n5" class="stack" hidden></div>
+  <div class="row sb"><button class="btn ghost" id="back">◀ 지도로</button><span class="mission">의뢰 · ${esc(r.title)} · Esc: 지도로</span></div></section>`;
+ wireHud();$("#back").onclick=()=>map();
+ const ok=k=>pick[k]===r.cards[k].ans;
+ const fb=k=>{const c=r.cards[k],box=$(`#ncards [data-k="${k}"] .fb`);if(!pick[k]){box.hidden=true;return}
+  box.hidden=false;box.className=ok(k)?"fb":"fb bad";box.innerHTML=`<b>${ok(k)?"맞습니다.":"다시 생각해 보시지요."}</b> ${esc(ok(k)?c.why:c.hint)}`};
+ const recount=()=>{$("#nsvg").innerHTML=netSVG(r.cards,pick,catKo);const all=r.cards.every((_,k)=>ok(k));$("#n3").hidden=!all;$("#n4").hidden=!all;if(!all)return;
+  const sum=Object.fromEntries(r.cats.map(([k])=>[k,r.cards.filter(c=>c.ans===k).reduce((x,c)=>x+tieOf(c.n),0)])),mx=Math.max(...Object.values(sum),1);
+  const ally5=top5.filter(c=>c.ans===r.cats[0][0]);
+  Rq.vals={ally5:ally5.length,top5:top5.map(c=>PP[c.n].ko).join("·"),allyNames:ally5.map(c=>PP[c.n].ko).join("·")||"없음",...sum};save();
+  $("#n3box").innerHTML=`${barsHTML(r.cats.map(([k,l],i)=>({label:l,v:sum[k],c:["var(--shu)","var(--wei)","var(--dim)"][i]})),mx,"")}
+   <p class="big" style="margin-bottom:0">가장 굵은 다섯 줄 중 ${esc(catKo[r.cats[0][0]])} <span style="color:var(--gold)">${ally5.length}명</span></p><p class="note">다섯 줄: ${esc(Rq.vals.top5)}. 숫자는 ${esc(PP[C0].ko)}${jo(PP[C0].ko,"과","와")} 같은 문단에 함께 나온 횟수를 관계별로 더한 것입니다.</p>`};
+ const conclude=()=>{Rq.text=fill(r.conclusion,Rq.vals);Rq.done=1;save();const g=(r.guessOpts.find(o=>o[0]===Rq.guess)||[])[1];
+  $("#n5").hidden=false;$("#n5").innerHTML=`<section class="box gold"><div class="tag">결론</div><p style="margin:8px 0 0">${esc(Rq.text)}</p><p class="note">처음 짐작: ${esc(g||"없음")} · 계산 결과: ${Rq.vals.ally5}명</p></section>${named(r.named[0],r.named[1])}${r.outro.map(sayBox).join("")}
+   <section class="box"><div class="tool-get"><span class="tl on" aria-hidden="true">${r.reward.ch}</span><div><span class="dim">의뢰 보상</span><br><b class="px">${esc(r.reward.name)}</b> · ${esc(r.reward.does)}</div></div><p style="margin-top:14px"><button class="btn" id="ndone">지도로 ▶</button></p></section>`;
+  $("#ndone").onclick=()=>map()};
+ onSeg("nguess",v=>{Rq.guess=v;save();$("#n2").hidden=false});
+ r.cards.forEach((_,k)=>{onSeg("nc"+k,v=>{pick[k]=v;save();fb(k);recount()});fb(k)});
+ $("#ncheck").onclick=e=>{const b=e.target.closest(".opt");if(!b)return;const k=+b.dataset.k,good=k===r.check.ok,f=$("#ncfb");f.hidden=false;$$("#ncheck .opt").forEach(x=>x.classList.remove("ok","no"));
+  b.classList.add(good?"ok":"no");f.className=good?"fb":"fb bad";f.innerHTML=`<b>${good?"맞습니다.":"다시 생각해 보시지요."}</b> ${esc(r.check.why[k])}`;if(good)conclude()};
+ $("#n2").hidden=!Rq.guess;recount();if(Rq.done)conclude();
 }
 /* 소속 타임라인 의뢰: 편을 바꾼 사람의 문단(PARAS)을 넘어간 문단 앞뒤로 나눠, 앞은 r.from 세력으로 센다 */
 const tlKey=p=>p[0]+"."+p[1];
 function reqTimeline(r,Rq){
- const pick=Rq.pick=Rq.pick||{},base=idx(null,"env"),open={};
+ // 화면 문구는 r.words(형식: docs/BATTLE_CONTENT_FORMAT.md). drop 카드는 at 문단 뒤를 빼고 센다
+ const pick=Rq.pick=Rq.pick||{},base=idx(null,"env"),open={},W=r.words;
  const ok=k=>pick[k]===tlKey(r.cards[k].at);
  app.innerHTML=`${hud()}<section class="stack">
   <div class="box qhead"><div class="tag">★★ 숫자 의심하기 · ${esc(r.sub)}</div><h1>${esc(r.title)}</h1><p class="note" style="margin:0">${esc(r.line)}</p></div>
   ${r.intro.map(sayBox).join("")}
-  <section class="step">${stepH(1,`넘어가기 전 문단을 ${esc(FN[r.cards[0].from])}${jo(FN[r.cards[0].from],"으로","로")} 세면, 지금 지수 ${base}은 어떻게 될까요?`)}<div class="box"><p class="note" style="margin-top:0">짐작은 맞고 틀림을 매기지 않습니다. 마지막에 계산 결과와 나란히 놓습니다.</p><div class="row">${seg("tguess",[["up","올라간다"],["same","비슷하다"],["down","내려간다"]],Rq.guess||"")}</div></div></section>
-  <section class="step" id="t2" hidden>${stepH(2,"넘어간 첫 문단을 찾아보시지요")}<div class="stack">${r.cards.map((c,k)=>`<div class="box" data-k="${k}"><p style="margin-top:0">${nameTile(PP[c.n].ko)} <b>${esc(PP[c.n].ko)}</b> <span class="dim">· 등장 문단 ${PARAS[c.n].length}개</span></p><div class="chips" id="tc${k}"></div><div class="tx"></div><p class="fb" hidden></p></div>`).join("")}</div></section>
-  <section class="step" id="t3" hidden>${stepH(3,"넘어가기 전과 뒤를 나눠 세면")}<div class="box" id="t3box"></div></section>
+  <section class="step">${stepH(1,esc(fill(W.guess,{base})))}<div class="box"><p class="note" style="margin-top:0">짐작은 맞고 틀림을 매기지 않습니다. 마지막에 계산 결과와 나란히 놓습니다.</p><div class="row">${seg("tguess",[["up","올라간다"],["same","비슷하다"],["down","내려간다"]],Rq.guess||"")}</div></div></section>
+  <section class="step" id="t2" hidden>${stepH(2,esc(W.find))}<div class="stack">${r.cards.map((c,k)=>`<div class="box" data-k="${k}"><p style="margin-top:0">${nameTile(PP[c.n].ko)} <b>${esc(PP[c.n].ko)}</b> <span class="dim">· 등장 문단 ${PARAS[c.n].length}개</span></p><div class="chips" id="tc${k}"></div><div class="tx"></div><p class="fb" hidden></p></div>`).join("")}</div></section>
+  <section class="step" id="t3" hidden>${stepH(3,esc(W.split))}<div class="box" id="t3box"></div></section>
   <section class="step" id="t4" hidden>${stepH(4,esc(r.check.q))}<div class="box"><div class="opts" id="tcheck">${r.check.opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join("")}</div><p class="fb" id="tcfb" hidden></p></div></section>
   <div id="t5" class="stack" hidden></div>
   <div class="row sb"><button class="btn ghost" id="back">◀ 지도로</button><span class="mission">의뢰 · ${esc(r.title)} · Esc: 지도로</span></div></section>`;
  wireHud();$("#back").onclick=()=>map();
  const drawCard=k=>{const c=r.cards[k],L=PARAS[c.n],box=$(`#t2 [data-k="${k}"]`),cut=L.findIndex(p=>tlKey(p)===pick[k]);
-  $("#tc"+k).innerHTML=L.map((p,i)=>`<button data-i="${i}" aria-pressed="${tlKey(p)===open[k]}" style="--c:${cut<0?"var(--line)":i<cut?"var(--side-b)":"var(--side-a)"}">${p[0]}회 ${p[1]}</button>`).join("");
+  $("#tc"+k).innerHTML=L.map((p,i)=>`<button data-i="${i}" aria-pressed="${tlKey(p)===open[k]}" style="--c:${cut<0?"var(--line)":c.drop?(i<=cut?"var(--gold)":"var(--dim)"):i<cut?"var(--side-b)":"var(--side-a)"}">${p[0]}회 ${p[1]}</button>`).join("");
   const p=L.find(p=>tlKey(p)===open[k]),fb=box.querySelector(".fb");
-  box.querySelector(".tx").innerHTML=p?`<blockquote class="ev">${esc(p[3]||"번역이 없는 문단입니다.")}</blockquote><p><button class="btn" data-cut="${tlKey(p)}">이 문단에서 넘어감</button></p>`:"";
+  box.querySelector(".tx").innerHTML=p?`<blockquote class="ev">${esc(p[3]||"번역이 없는 문단입니다.")}</blockquote><p><button class="btn" data-cut="${tlKey(p)}">${esc(W.cut)}</button></p>`:"";
   if(!pick[k]){fb.hidden=true;return}
   const [ch,ix]=pick[k].split(".").map(Number),[ach,aix]=c.at,early=ch*1000+ix<ach*1000+aix;fb.hidden=false;fb.className=ok(k)?"fb":"fb bad";
-  fb.innerHTML=ok(k)?`<b>맞습니다.</b> ${esc(c.why)}`:`<b>다시 생각해 보시지요.</b> ${esc(PP[c.n].ko)}${jo(PP[c.n].ko,"은","는")} ${early?`이 문단에서 아직 ${esc(FN[c.from])} 쪽에 있습니다. 뒤 문단을 읽어 보시지요.`:`이 문단보다 앞에서 이미 넘어갔습니다. 앞 문단을 읽어 보시지요.`}`};
+  fb.innerHTML=ok(k)?`<b>맞습니다.</b> ${esc(c.why)}`:`<b>다시 생각해 보시지요.</b> ${esc(PP[c.n].ko)}${jo(PP[c.n].ko,"은","는")} ${esc(early?W.early:W.late)}`};
  const recount=()=>{const all=r.cards.every((_,k)=>ok(k));$("#t3").hidden=!all;$("#t4").hidden=!all;if(!all)return;
   const {PP:Q,roster:ro}=C.split(PP,roster(),PARAS,r.cards),after=C.allyIndex(Q,S.w,ro,null,"env"),parts={};
-  r.cards.forEach(c=>{if(Q[c.n+"·前"])parts[c.n]={pre:C.score(Q,c.n+"·前",S.w),post:C.score(Q,c.n,S.w)}});
+  r.cards.forEach(c=>{if(Q[c.n+"·前"])parts[c.n]={pre:C.score(Q,c.n+"·前",S.w),post:C.score(Q,c.n,S.w)};
+   else if(c.drop&&ro.includes(c.n)){const kept=C.score(Q,c.n,S.w);parts[c.n]={pre:kept,post:C.score(PP,c.n,S.w)-kept}}});
   const sum=(P,R)=>({a:R.filter(n=>sideOf(P[n].f)==="a").reduce((x,n)=>x+C.score(P,n,S.w),0),b:R.filter(n=>sideOf(P[n].f)==="b").reduce((x,n)=>x+C.score(P,n,S.w),0)});
   const s0=sum(PP,roster()),s1=sum(Q,ro),moved=s1.b-s0.b;
-  Rq.vals={before:base,after,vb:verdict(base),va:verdict(after),moved};save();
-  $("#t3box").innerHTML=`${r.cards.filter(c=>parts[c.n]).map(c=>`<p style="margin:0 0 6px">${nameTile(PP[c.n].ko)} ${esc(PP[c.n].ko)}: <span style="color:var(--side-b)">${esc(SB.short)} 몫 ${parts[c.n].pre}점</span> · <span style="color:var(--side-a)">${esc(SA.short)} 몫 ${parts[c.n].post}점</span></p>`).join("")}
-   <div class="cols" style="margin-top:12px"><div><div class="tag">통째로 넘어간 뒤 소속으로 셈</div>${tugHTML(s0.b,s0.a)}</div><div><div class="tag">넘어가기 전과 뒤를 나눠 셈</div>${tugHTML(s1.b,s1.a)}</div></div>
-   <p class="big" style="margin-bottom:0">지수 ${base} → <span style="color:var(--gold)">${after}</span> <span class="dim" style="font-size:16px">${esc(verdict(base))} → ${esc(verdict(after))}</span></p><p class="note">같은 명단과 점수 규칙으로, 세 사람의 문단을 나눠 세는 것만 바꿔 다시 계산했습니다. 오소 +10은 그대로 ${esc(SA.short)}에 두었습니다.</p>`};
+  Rq.vals={before:base,after,vb:verdict(base),va:verdict(after),moved,dropped:s0.a+s0.b-s1.a-s1.b};save();
+  $("#t3box").innerHTML=`${r.cards.filter(c=>parts[c.n]).map(c=>`<p style="margin:0 0 6px">${nameTile(PP[c.n].ko)} ${esc(PP[c.n].ko)}: <span style="color:${c.drop?"var(--gold)":"var(--side-b)"}">${esc(W.pre)} ${parts[c.n].pre}점</span> · <span style="color:${c.drop?"var(--dim)":"var(--side-a)"}">${esc(W.post)} ${parts[c.n].post}점</span></p>`).join("")}
+   <div class="cols" style="margin-top:12px"><div><div class="tag">${esc(W.before)}</div>${tugHTML(s0.b,s0.a)}</div><div><div class="tag">${esc(W.after)}</div>${tugHTML(s1.b,s1.a)}</div></div>
+   <p class="big" style="margin-bottom:0">지수 ${base} → <span style="color:var(--gold)">${after}</span> <span class="dim" style="font-size:16px">${esc(verdict(base))} → ${esc(verdict(after))}</span></p><p class="note">${esc(W.note)}</p>`};
  const conclude=()=>{Rq.text=fill(r.conclusion,Rq.vals);Rq.done=1;save();const g={up:"올라간다",same:"비슷하다",down:"내려간다"}[Rq.guess];
   $("#t5").hidden=false;$("#t5").innerHTML=`<section class="box gold"><div class="tag">결론</div><p style="margin:8px 0 0">${esc(Rq.text)}</p><p class="note">처음 짐작: ${g||"없음"} · 계산 결과: ${Rq.vals.before} → ${Rq.vals.after}</p></section>${named(r.named[0],r.named[1])}${r.outro.map(sayBox).join("")}
    <section class="box"><div class="tool-get"><span class="tl on" aria-hidden="true">${r.reward.ch}</span><div><span class="dim">의뢰 보상</span><br><b class="px">${esc(r.reward.name)}</b> · ${esc(r.reward.does)}</div></div><p style="margin-top:14px"><button class="btn" id="tdone">지도로 ▶</button></p></section>`;

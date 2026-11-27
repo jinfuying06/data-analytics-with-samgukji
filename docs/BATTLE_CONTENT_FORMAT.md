@@ -89,7 +89,7 @@ window.CONTENT = {
 
 ## 3. 의뢰 (`CONTENT.requests`)
 
-퀘스트 6개를 마치면 원정 지도 아래 '질문 사다리'가 열린다. 그 전에는 사다리를 보여 주지 않는다. 종류는 `type: "compare"`(적벽 '정사로 센다면?'), `type: "classify"`(이릉 '불' 문단 나누기), `type: "timeline"`(관도 소속 타임라인). 뒤의 둘은 4장 끝에 적는다.
+퀘스트 6개를 마치면 원정 지도 아래 '질문 사다리'가 열린다. 그 전에는 사다리를 보여 주지 않는다. 종류는 `type: "compare"`(적벽 '정사로 센다면?'), `type: "classify"`(이릉 '불' 문단 나누기), `type: "timeline"`(관도 소속 타임라인), `type: "network"`(번성 관계망). 뒤의 셋은 4장 끝에 적는다.
 
 - `unlock`: 사다리가 열리는 순간 나오는 인물 대사 배열 `[[이름, 세력·직함, 한자 한 글자, 대사], …]`. 의뢰나 설계가 있으면 필수(테스트). ★★ 질문을 낸 인물이 자기 말투로 다음 할 일을 예고한다([CHARACTER_VOICE.md](CHARACTER_VOICE.md)).
 - 튜토리얼 전투(연표의 `first`)에서는 프롤로그가 끝날 때 한 번, ★★·★★★을 '封 ???'로 가린 예고 장면을 보여 준다(`S.teased`). 열림 장면은 `S.unlocked`로 한 번만 나온다.
@@ -109,4 +109,8 @@ window.CONTENT = {
 
 ### 소속 타임라인 의뢰 (`type: "timeline"`)
 
-`{title, sub, line, intro, cards:[{n, from, at:[회, 문단], why}], check, conclusion, named, outro, reward}`. 편을 바꾼 사람마다 등장 문단을 순서대로 보여 주고, 학습자가 넘어간 첫 문단을 고른다. 세 사람 모두 맞히면 그 문단 앞은 `from` 세력, 뒤는 지금 소속으로 나눠 지수를 다시 계산한다(`Core.split`). 문단 목록은 battles.json의 `timeline`에 적은 사람만 데이터 파일의 `PARAS`로 나온다(테스트가 `at` 문단이 있는지, 문단 합이 지표 숫자와 같은지 확인). `conclusion` 자리표시: `{before}{after}{vb}{va}{moved}`(moved = 상대 편으로 넘어간 점수).
+`{title, sub, line, intro, words, cards:[{n, from, at:[회, 문단], why} | {n, drop: true, at, why}], check, conclusion, named, outro, reward}`. 사람마다 등장 문단을 순서대로 보여 주고, 학습자가 기준 문단을 고른다. `from` 카드는 넘어간 첫 문단(관도), `drop` 카드는 숨을 거둔 문단이고 그 뒤 문단을 빼고 센다(오장원). `words`는 화면 문구 `{guess({base}), find, cut, early, late, split, pre, post, before, after, note}`. 세 사람 모두 맞히면 그 문단 앞은 `from` 세력, 뒤는 지금 소속으로 나눠 지수를 다시 계산한다(`Core.split`). 문단 목록은 battles.json의 `timeline`에 적은 사람만 데이터 파일의 `PARAS`로 나온다(테스트가 `at` 문단이 있는지, 문단 합이 지표 숫자와 같은지 확인). `conclusion` 자리표시: `{before}{after}{vb}{va}{moved}{dropped}`(moved = 상대 편으로 넘어간 점수, dropped = 빠진 점수).
+
+### 관계망 의뢰 (`type: "network"`)
+
+`{title, sub, line, intro, guessQ, guessOpts:[[키, 보기]...], cats:[[키, 이름]...], cards:[{n, ans, fact, why, hint}], check, conclusion, named, outro, reward}`. battles.json의 `network` 인물과 같은 문단에 나온 횟수(데이터 파일의 `TIES`, 회차별)를 연결선 굵기로 그리고, 학습자가 카드마다 실제 관계(`cats`)를 붙인다. 모두 맞히면 관계별로 연결 수를 더한다. `cats`의 첫 키가 '그 인물의 편'이다. `conclusion` 자리표시: `{top5}{ally5}{allyNames}`와 `cats`의 키마다 그 관계의 연결 수.
