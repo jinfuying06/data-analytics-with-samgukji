@@ -62,3 +62,6 @@ Thumbs.db
 /dist/
 
 .test-results/
+
+# Local session notes
+docs/NEXT_SESSION.md
