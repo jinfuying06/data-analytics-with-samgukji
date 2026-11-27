@@ -74,7 +74,22 @@
       return { win: cells.filter(c => c.ok).length, cells };
     }
 
-    return { B, DEAD, people, avg, median, roster, score, factionScores, allyIndex, verdict, lead, sensitivity };
+    // 소속 타임라인: 편을 바꾼 사람의 문단(paras = 게임 데이터의 PARAS)을 넘어간 첫 문단 at:[회, 문단] 앞뒤로 나눈다.
+    // 앞 몫은 '이름·前'이라는 사람으로 from 세력에 넣는다. 명단에 없는 사람은 그대로 둔다
+    function split(PP, r, paras, moves) {
+      const Q = JSON.parse(JSON.stringify(PP)), ro = [...r];
+      moves.forEach(({ n, from, at }) => {
+        const L = paras[n] || [], i = L.findIndex(p => p[0] === at[0] && p[1] === at[1]);
+        if (i < 0 || !ro.includes(n)) return;
+        const pre = Q[n].yy.map((_, j) => L.slice(0, i).reduce((x, p) => x + p[2][j], 0));
+        Q[n].yy = Q[n].yy.map((v, j) => v - pre[j]);
+        Q[n + "·前"] = { ...Q[n], f: from, yy: pre };
+        ro.push(n + "·前");
+      });
+      return { PP: Q, roster: ro };
+    }
+
+    return { B, DEAD, people, avg, median, roster, score, factionScores, allyIndex, verdict, lead, sensitivity, split };
   }
 
   root.Core = { people, avg, median, battle };

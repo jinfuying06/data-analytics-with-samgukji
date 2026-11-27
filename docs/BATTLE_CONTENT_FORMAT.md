@@ -89,7 +89,7 @@ window.CONTENT = {
 
 ## 3. 의뢰 (`CONTENT.requests`)
 
-퀘스트 6개를 마치면 원정 지도 아래 '질문 사다리'가 열린다. 그 전에는 사다리를 보여 주지 않는다. 종류는 `type: "compare"`(적벽 '정사로 센다면?')와 `type: "classify"`(이릉 '불' 문단 나누기, 아래 4장 끝).
+퀘스트 6개를 마치면 원정 지도 아래 '질문 사다리'가 열린다. 그 전에는 사다리를 보여 주지 않는다. 종류는 `type: "compare"`(적벽 '정사로 센다면?'), `type: "classify"`(이릉 '불' 문단 나누기), `type: "timeline"`(관도 소속 타임라인). 뒤의 둘은 4장 끝에 적는다.
 
 - `unlock`: 사다리가 열리는 순간 나오는 인물 대사 배열 `[[이름, 세력·직함, 한자 한 글자, 대사], …]`. 의뢰나 설계가 있으면 필수(테스트). ★★ 질문을 낸 인물이 자기 말투로 다음 할 일을 예고한다([CHARACTER_VOICE.md](CHARACTER_VOICE.md)).
 - 튜토리얼 전투(연표의 `first`)에서는 프롤로그가 끝날 때 한 번, ★★·★★★을 '封 ???'로 가린 예고 장면을 보여 준다(`S.teased`). 열림 장면은 `S.unlocked`로 한 번만 나온다.
@@ -106,3 +106,7 @@ window.CONTENT = {
 ### 분류하기 의뢰 (`type: "classify"`)
 
 `{person, indicator, keep, cats:[[키, 이름]...], cards:[{ch, zh, ko, ans:[정답 키...], why}], others:{인물: 고친 수}, othersNote, check, conclusion, named, outro, reward}`. 카드 수는 그 인물의 그 지표 문단 수와 같아야 한다(테스트가 확인). 학습자가 고른 분류 중 `keep`만 세어 그 인물의 지표 숫자를 바꾸고, `others`의 숫자도 바꿔 지수를 다시 계산한다. `conclusion` 자리표시: `{mine}{other}{before}{after}`. 숫자 뒤에 조사가 붙지 않게 괄호로 쓴다.
+
+### 소속 타임라인 의뢰 (`type: "timeline"`)
+
+`{title, sub, line, intro, cards:[{n, from, at:[회, 문단], why}], check, conclusion, named, outro, reward}`. 편을 바꾼 사람마다 등장 문단을 순서대로 보여 주고, 학습자가 넘어간 첫 문단을 고른다. 세 사람 모두 맞히면 그 문단 앞은 `from` 세력, 뒤는 지금 소속으로 나눠 지수를 다시 계산한다(`Core.split`). 문단 목록은 battles.json의 `timeline`에 적은 사람만 데이터 파일의 `PARAS`로 나온다(테스트가 `at` 문단이 있는지, 문단 합이 지표 숫자와 같은지 확인). `conclusion` 자리표시: `{before}{after}{vb}{va}{moved}`(moved = 상대 편으로 넘어간 점수).

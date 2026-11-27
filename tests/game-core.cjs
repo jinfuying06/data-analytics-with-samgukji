@@ -60,7 +60,7 @@ assert.equal(YL.sensitivity(YP, yr).win, 13, '215가지 중 13가지만 이긴 �
 
 // 관도대전: 조조(a) 대 원소(b, 이 전투의 세력 yuan), 허유를 원소 곁에 남기는 가정 실험. 회차가 둘뿐이라 1회 이상 명단
 const gc = {};
-vm.runInNewContext(fs.readFileSync('prototype/game-demo/battles/guandu-data.js', 'utf8') + ';this.DB=DB;this.BATTLE=BATTLE', gc);
+vm.runInNewContext(fs.readFileSync('prototype/game-demo/battles/guandu-data.js', 'utf8') + ';this.DB=DB;this.BATTLE=BATTLE;this.PARAS=PARAS', gc);
 const GD = Core(gc.BATTLE), GP = GD.people(gc.DB), gr = GD.roster(GP, { min: 1, dead: 1 }), gw = { fire: 3, plan: 3, grain: 2 }, STAY = { 許攸: 'yuan' };
 assert.deepEqual([gr.filter(n => GP[n].f === 'wei').length, gr.filter(n => GP[n].f === 'yuan').length], [21, 14], '관도 명단 조조군 21 · 원소군 14 (허유·장합·고람은 넘어간 뒤 소속)');
 assert.deepEqual(GD.factionScores(GP, gw, gr), { wei: 383, yuan: 254 });
@@ -68,6 +68,12 @@ assert.deepEqual([GD.allyIndex(GP, gw, gr, null, 'env'), GD.allyIndex(GP, gw, gr
 assert.equal(GD.sensitivity(GP, gr).win, 215);
 assert.ok(GP['袁紹'].yy[1] > GP['曹操'].yy[1], "원소의 '계책'(16)이 조조(15)보다 많음");
 assert.equal(GD.roster(GP, rule).includes('許攸'), false, '2회 기준이면 허유가 빠짐(퀘스트 1의 함정)');
+// ★★ 소속 타임라인: 넘어가기 전 문단을 원소군으로 세면 70(크게 앞섬) → 63(비슷함)
+for (const n of gc.BATTLE.timeline) assert.deepEqual(GP[n].yy, GP[n].yy.map((_, j) => gc.PARAS[n].reduce((x, p) => x + p[2][j], 0)), `${n}: PARAS 합 = yy`);
+const TL = [{ n: '許攸', from: 'yuan', at: [30, 15] }, { n: '張郃', from: 'yuan', at: [30, 24] }, { n: '高覽', from: 'yuan', at: [30, 24] }], GS = GD.split(GP, gr, gc.PARAS, TL);
+assert.deepEqual(GD.factionScores(GS.PP, gw, GS.roster), { wei: 338, yuan: 299 }, '허유 13·장합 16·고람 16점이 원소군으로');
+assert.equal(GD.allyIndex(GS.PP, gw, GS.roster, null, 'env'), 63);
+assert.equal(GD.split(GP, GD.roster(GP, rule), gc.PARAS, TL).roster.includes('許攸·前'), false, '명단에 없는 사람은 나누지 않음');
 
 // 전투 내용 파일: 엔진이 읽는 칸이 모두 있는지
 for (const id of ['red-cliff', 'yiling', 'guandu']) {
@@ -82,7 +88,8 @@ for (const id of ['red-cliff', 'yiling', 'guandu']) {
   for (const k of ['ev', 'named', 'moveButton', 'baseNote', 'movedNote', 'askTitle']) assert.ok(K.q6[k], `${id} q6.${k}`);
   for (const k of ['result', 'interpret', 'movedLean']) assert.ok(K.report[k], `${id} report.${k}`);
   for (const r of K.requests || []) {
-    for (const n of r.guessPeople || [r.person]) assert.ok(P[n], `${id} request ${r.id}: ${n} in data`);
+    for (const n of r.guessPeople || (r.type === 'timeline' ? r.cards.map(c => c.n) : [r.person])) assert.ok(P[n], `${id} request ${r.id}: ${n} in data`);
+    if (r.type === 'timeline') r.cards.forEach(c => assert.ok(c.why && B.sides.b.factions.concat(B.sides.a.factions).includes(c.from) && gc.PARAS[c.n].some(p => p[0] === c.at[0] && p[1] === c.at[1]), `${id} ${r.id}: ${c.n}의 넘어간 문단이 데이터에 있음`));
     assert.ok(r.cards.length && r.check.why.length === r.check.opts.length && r.reward && r.conclusion, `${id} request ${r.id} fields`);
     if (r.type === 'classify') {
       const keys = r.cats.map(c => c[0]), fi = Object.keys(B.indicators).indexOf(r.indicator);
@@ -99,4 +106,4 @@ for (const id of ['red-cliff', 'yiling', 'guandu']) {
 }
 assert.equal(JSON.stringify(ctx.JEONGSA['周瑜']), '[150,101]', '정사 주유 본문 150·주석 101문장');
 assert.equal(JSON.stringify(ctx.JEONGSA['曹操']), '[1810,1319]', '정사 조조');
-console.log('PASS game core: roster 53 (20/24/9), scores 1356/647, index 78→68 and 48, sensitivity 215/215, shu average 20.6→11.9, bounds, other battle shape; yiling 18/13, 363/441, 55→49/39, sensitivity 13/215; guandu 21/14, 383/254, 70→64/44; all content files complete; jeongsa counts');
+console.log('PASS game core: roster 53 (20/24/9), scores 1356/647, index 78→68 and 48, sensitivity 215/215, shu average 20.6→11.9, bounds, other battle shape; yiling 18/13, 363/441, 55→49/39, sensitivity 13/215; guandu 21/14, 383/254, 70→64/44, timeline 338/299 → 63; all content files complete; jeongsa counts');
