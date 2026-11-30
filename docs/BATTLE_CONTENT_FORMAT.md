@@ -3,7 +3,7 @@
 계책록 게임(`prototype/game-demo/index.html`)은 엔진이고, 전투마다 두 가지를 더한다.
 
 1. **전투 설정**: `data/curated/battles.json`의 항목 하나. 계산에 쓰는 값이다.
-2. **전투 내용**: `prototype/game-demo/battles/<id>.js`. 화면 문구, 인물 카드, 퀘스트마다 주목할 인물과 지표가 들어간다.
+2. **전투 내용**: `prototype/game-demo/battles/<id>.js`. 화면 문구, 인물 카드, 임무마다 주목할 인물과 지표가 들어간다.
 
 데이터 파일 `prototype/game-demo/battles/<id>-data.js`는 `scripts/build_red_cliff_lab_data.py --battle <id>`가 만든다. 직접 쓰지 않는다.
 
@@ -21,7 +21,7 @@
 | `dead` | 연의 이야기에서 이 전투 전에 이미 죽은 인물. 사망 연도로 자동 계산하지 않는다 |
 | `faction` | 이 전투에서의 소속 보정 `{인물: 세력}`. 보통은 필요 없다: 전투 당시 소속은 `data/curated/인물_소속이력.json`에서 그 전투에 처음 나온 회차의 소속으로 자동으로 정해진다. 이력으로 정할 수 없는 예외만 적는다 |
 | `leave_out` | 이름만 나오고 참여하지 않은 인물 |
-| `bonus` | `{indicator, points, person, side}`. **점수 지표와 겹치지 않는 그 전투의 결정적 조건**(적벽: 동남풍, 이릉: 숲속 진영)이고 points는 10으로 통일한다. 퀘스트 6의 두 가정 중 하나. `env`면 보너스는 `side` 편에, 그 밖에는 `person`이 속한 편에 붙는다(명단에서 빠지면 보너스 없음) |
+| `bonus` | `{indicator, points, person, side}`. **점수 지표와 겹치지 않는 그 전투의 결정적 조건**(적벽: 동남풍, 이릉: 숲속 진영)이고 points는 10으로 통일한다. 임무 6의 두 가정 중 하나. `env`면 보너스는 `side` 편에, 그 밖에는 `person`이 속한 편에 붙는다(명단에서 빠지면 보너스 없음) |
 | `evidence_people` | 원문 전체 목록을 실을 인물 (파일 크기 때문에 제한) |
 
 모든 등장 인물은 `faction` 보정 뒤 두 편 중 한쪽 세력이거나 `leave_out`이어야 한다. 아니면 데이터 스크립트가 멈춘다.
@@ -47,9 +47,9 @@ window.CONTENT = {
   predictions: ["…", "…", "…"],           // 처음 짐작 3개
   stages: [ /* 6개 */ {
     short: "지도에 보일 짧은 이름",
-    q: "퀘스트 제목(질문)",
+    q: "임무 제목(질문)",
     concept: ["분석 개념 이름", "설명"],
-    why: "이 퀘스트가 마지막 실험과 어떻게 이어지는지",
+    why: "이 임무가 마지막 실험과 어떻게 이어지는지",
     say: ["말하는 사람(한국어)", "소속", "한자 한 글자", "대사"],
     check: { q, opts: [3개], ok: 정답 번호, good: "맞을 때 설명", bad: "틀릴 때 힌트" }
   }],
@@ -89,10 +89,10 @@ window.CONTENT = {
 
 ## 3. 의뢰 (`CONTENT.requests`)
 
-퀘스트 6개를 마치면 원정 지도 아래 '질문 사다리'가 열린다. 그 전에는 사다리를 보여 주지 않는다. 종류는 `type: "compare"`(적벽 '정사로 센다면?'), `type: "classify"`(이릉 '불' 문단 나누기), `type: "timeline"`(관도 소속 타임라인), `type: "network"`(번성 관계망). 뒤의 셋은 4장 끝에 적는다.
+임무 6개를 마치면 원정 지도 아래 '질문 사다리'가 열린다. 그 전에는 사다리를 보여 주지 않는다. 종류는 `type: "compare"`(적벽 '정사로 센다면?'), `type: "classify"`(이릉 '불' 문단 나누기), `type: "timeline"`(관도 소속 타임라인), `type: "network"`(번성 관계망). 뒤의 셋은 4장 끝에 적는다.
 
 - `unlock`: 사다리가 열리는 순간 나오는 인물 대사 배열 `[[이름, 세력·직함, 한자 한 글자, 대사], …]`. 의뢰나 설계가 있으면 필수(테스트). ★★ 질문을 낸 인물이 자기 말투로 다음 할 일을 예고한다([CHARACTER_VOICE.md](CHARACTER_VOICE.md)).
-- 튜토리얼 전투(연표의 `first`)에서는 프롤로그가 끝날 때 한 번, ★★·★★★을 '封 ???'로 가린 예고 장면을 보여 준다(`S.teased`). 열림 장면은 `S.unlocked`로 한 번만 나온다.
+- 튜토리얼 전투(연표의 `first`)에서는 프롤로그가 끝날 때 한 번, ★★·★★★을 '임무 완료 후 공개'로 가린 예고 장면을 보여 준다(`S.teased`). 열림 장면은 `S.unlocked`로 한 번만 나온다.
 
 - `guessPeople`: 짐작 후보(한자 이름). `cards`: 원문 카드 `{src, who, say, ko, zh?}`. 정사 문장은 `jeongsa_sentences`에서 찾은 원문과 직접 한 번역을 적는다.
 - `check`: `{q, opts, ok, why[보기마다 설명]}`. 정답을 고른 뒤에도 다른 보기를 눌러 이유를 볼 수 있다.

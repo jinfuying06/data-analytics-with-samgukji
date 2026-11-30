@@ -96,7 +96,7 @@ img.spr{image-rendering:pixelated;display:block}
 .node:focus-visible .sq{outline:3px dashed var(--gold);outline-offset:5px}
 @keyframes bob{50%{transform:translateY(-4px)}}
 
-/* 퀘스트 공통 */
+/* 임무 공통 */
 .qhead h1{font-family:var(--px);font-size:clamp(22px,3.2vw,34px);color:var(--ink);text-shadow:3px 3px 0 #000;margin:8px 0 10px;line-height:1.35}
 .concept{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline}
 .concept b{color:var(--gold)}
@@ -200,8 +200,8 @@ blockquote.ev{margin:12px 0 0;padding:14px 16px;border:2px dashed var(--line);ba
 .face:has(.hz.wei){background:#2a1214}.face:has(.hz.wu){background:#10202e}.face:has(.hz.shu){background:#132219}.face:has(.hz.yuan){background:#21162a}
 .pcard .hz{justify-self:start}
 .flags{display:flex;justify-content:center;gap:4px;transition:opacity .3s}
-.flag{width:100%;max-width:200px;image-rendering:pixelated;display:block}
-.flags .flag+.flag{margin-left:-8%}.flag.txt{width:76px;aspect-ratio:1;display:grid;place-items:center;background:var(--c);border:4px solid #000;box-shadow:inset 0 0 0 4px rgba(0,0,0,.25);font-family:"Noto Serif KR","Batang",serif;font-weight:700;font-size:40px;color:#f1ebde;text-shadow:3px 3px 0 #000;margin:0 auto}
+.flag{width:100%;min-width:0;max-width:200px;image-rendering:pixelated;display:block}
+.flags .flag+.flag{margin-left:-8%}.flag.txt{width:76px;min-width:auto;aspect-ratio:1;display:grid;place-items:center;background:var(--c);border:4px solid #000;box-shadow:inset 0 0 0 4px rgba(0,0,0,.25);font-family:"Noto Serif KR","Batang",serif;font-weight:700;font-size:40px;color:#f1ebde;text-shadow:3px 3px 0 #000;margin:0 auto}
 .flags.win{animation:rally .4s steps(2) 3}
 .flags.lose{opacity:.45;filter:grayscale(.6)}
 @keyframes rally{50%{transform:translateY(-8px) scale(1.04)}}
@@ -231,12 +231,14 @@ blockquote.ev{margin:12px 0 0;padding:14px 16px;border:2px dashed var(--line);ba
 .cnode.sealed{border-style:dashed}.cnode.sealed .hz,.cnode.sealed .nm{color:#5b6068}.cnode.sealed .st{color:var(--dim)}
 .cnode[aria-pressed="true"]{border-color:var(--gold);box-shadow:4px 4px 0 #000;transform:translateY(-4px)}
 .cnode:focus-visible{outline:3px dashed var(--gold);outline-offset:4px}
+/* 시스템 문구: 인물의 말이 아닌 안내. 점선으로 나누고 작은 회색 글씨로 */
+.sys{color:var(--dim);font-size:13px;margin:10px 0 0;padding-top:8px;border-top:1px dashed var(--line)}.sys:empty{display:none}
 .dlg.chat{cursor:default}.dlg.chat .row{margin-top:12px}
 @media (hover:none){.keyhint{display:none}}
 /* 사다리 예고·열림 */
 .pcard.lit{border-color:var(--gold)}
 .pcard.sealed{border-style:dashed;opacity:.75}.pcard.sealed .tag{color:var(--dim)}
-.seal{font-family:var(--px);font-size:26px;color:var(--dim);letter-spacing:4px}
+.seal{font-family:var(--px);font-size:15px;color:var(--dim);word-break:keep-all}
 .pcard.unseal{border-color:var(--gold);animation:unseal .7s steps(6) both}.pcard.unseal+.pcard.unseal{animation-delay:.5s}
 @keyframes unseal{from{opacity:0;transform:scale(.7)}}
 @keyframes hop{50%{transform:translateY(-12px)}}
@@ -259,7 +261,7 @@ blockquote.ev{margin:12px 0 0;padding:14px 16px;border:2px dashed var(--line);ba
 @media (max-width:760px){
  .title{min-height:auto;padding-top:12px}
  .chron{grid-template-columns:1fr}.chron::before{display:none}
- .cnode{grid-template-columns:40px 92px 1fr;justify-items:start;align-items:center;text-align:left;padding:6px 10px}.cnode .hz{font-size:22px;white-space:nowrap}.cnode .st{grid-column:3}.cnode[aria-pressed="true"]{transform:translateX(6px)}
+ .cnode{grid-template-columns:40px 92px 1fr;justify-items:start;align-items:center;text-align:left;padding:6px 10px}.cnode .hz{font-size:22px;white-space:nowrap}.cnode .st{grid-column:3;letter-spacing:-.4px;word-break:keep-all}.cnode[aria-pressed="true"]{transform:translateX(6px)}
  .pcards{grid-template-columns:1fr 1fr}
  .friends,.cols,.cmp,.kcount{grid-template-columns:1fr}
  .nodes{grid-template-columns:repeat(3,1fr);height:auto;row-gap:24px}
@@ -282,7 +284,7 @@ blockquote.ev{margin:12px 0 0;padding:14px 16px;border:2px dashed var(--line);ba
 <script src="core.js"></script>
 <script>
 /* 연표: 일어난 해 순서. id가 없는 전투는 아직 만들지 않은 '봉인된 기록'. key는 그 전투 내용 파일의 saveKey와 같아야 한다.
-   after: 이 전투의 ★(퀘스트 6개)를 마쳐야 열린다(적벽 → 이릉 → 관도 → 번성 → 오장원). 이미 진행 기록이 있으면 그대로 열어 둔다 */
+   after: 이 전투의 ★(임무 6개)를 마쳐야 열린다(적벽 → 이릉 → 관도 → 번성 → 오장원). 이미 진행 기록이 있으면 그대로 열어 둔다 */
 const BATTLE_LIST=[
  {id:"guandu",name:"관도대전",hz:"官渡",year:200,key:"gyechaek-guandu",after:"yiling",mission:"만약 허유가 원소 곁에 남았다면?"},
  {id:"red-cliff",name:"적벽대전",hz:"赤壁",year:208,key:"gyechaek-zg",mission:"만약 제갈량이 조조의 편이었다면?",first:1},
@@ -305,7 +307,7 @@ const IND=BATTLE.indicators,SKEYS=BATTLE.score,at=k=>Object.keys(IND).indexOf(k)
 const TOTAL=6**SKEYS.length-1;
 const f1=x=>Number.isInteger(x)?String(x):x.toFixed(1);
 const fresh=()=>({rule:{min:2,dead:1},w:Object.fromEntries(SKEYS.map((k,i)=>[k,[3,3,2][i]])),done:{},t:{},req:{},design:{},pred:null,stage:0});
-/* 퀘스트를 마치면 얻는 도구. 도구 하나가 분석 기술 하나다. pro는 보고서에서만 보여 주는 실무 용어 */
+/* 임무를 마치면 얻는 도구. 도구 하나가 분석 기술 하나다. pro는 보고서에서만 보여 주는 실무 용어 */
 const TOOLS=[
  {ch:"筆",name:"붓",does:"셀 대상 정하기",pro:"분석 대상 정의 · 필터"},
  {ch:"算",name:"주판",does:"모아 세고 대표값 구하기",pro:"집계 · 평균과 중앙값"},
@@ -386,7 +388,7 @@ const EV=[
 const STAGES=K.stages.map((s,i)=>({...s,check:{...s.check,ev:EV[i]}}));
 
 /* ===== 공통 틀 ===== */
-let onAdvance=null,onBack=null,fxLevel=1;
+let onAdvance=null,onBack=null,fxLevel=0; // 배경 세기. 0이면 격자만(첫 화면·연표)
 const doneCount=()=>Object.keys(S.done).length;
 const nextStage=()=>{const i=STAGES.findIndex((_,k)=>!S.done[k+1]);return i<0?6:i};
 function hud(){const n=doneCount();return `<header class="hud"><button class="logo" id="toMap" aria-label="원정 지도로">계책록</button>
@@ -402,10 +404,10 @@ const started=b=>{const s=progressOf(b);return !!s&&(s.pred!=null||doneOf(s)>0)}
 const lockedBy=b=>{const p=b?.after&&BATTLE_LIST.find(x=>x.id===b.after);return p&&doneOf(progressOf(p))<6&&!started(b)?p:null};
 function statusOf(b){
  if(!b.id)return "봉인된 기록";
- const lk=lockedBy(b);if(lk)return `封 ${lk.name} ★ 뒤`;
+ const lk=lockedBy(b);if(lk)return `${lk.name} 완료 후 시작 가능`;
  const s=progressOf(b),n=doneOf(s);
- if(n<6)return n||s?.pred!=null?`★ 진행 ${n}/6`:b.first?"첫 기록":"아직 펼치지 않음";
- return "★".repeat(1+Object.values(s.req||{}).some(r=>r.done)+!!s.design?.done)+" 얻음";
+ if(n<6)return n||s?.pred!=null?`진행 ${n}/6`:b.first?"첫 기록":"아직 펼치지 않음";
+ return ["임무 완료","추가 질문 1/2 완료","모두 완료"][Object.values(s.req||{}).some(r=>r.done)+!!s.design?.done];
 }
 function enter(b){
  if(lockedBy(b)){chronicle();return}
@@ -415,11 +417,11 @@ function enter(b){
 function choiceHTML(list){return `<div class="choices" data-nav>${list.map(([t,s],i)=>`<button class="choice" data-i="${i}"><b>${esc(t)}</b><span>${esc(s)}</span></button>`).join("")}</div>`}
 function wireChoices(list){$$(".choice").forEach(b=>b.onclick=e=>{e.stopPropagation();list[+b.dataset.i][2]()});$(".choice")?.focus()}
 
-/* 미연시처럼 대사 상자 왼쪽에 작은 초상화 (.talk 틀은 퀘스트 대사와 같다) */
+/* 미연시처럼 대사 상자 왼쪽에 작은 초상화 (.talk 틀은 임무 대사와 같다) */
 const archFace=`<div class="box face"><img class="pt" src="assets/portraits/archivist.png?v=3" alt="돋보기를 든 기록관"></div>`;
 /* ===== 타이틀: 기록관 대사 상자 안에서 고른다. 선택지는 늘 두 개, 전투 목록은 연표에서 ===== */
 function title(){
- fxLevel=1;onBack=null;
+ fxLevel=0;onBack=null;
  let last=null;try{last=BATTLE_LIST.find(b=>b.id&&b.id===localStorage.getItem("gyechaek-last"))}catch{}
  if(!started(last))last=BATTLE_LIST.find(started)||null;
  const first=BATTLE_LIST.find(b=>b.first);
@@ -439,18 +441,20 @@ function title(){
 
 /* ===== 연표: 전투를 일어난 해 순서로 놓고, 고르면 기록관이 그 '만약'을 읽어 준다 ===== */
 function chronicle(){
- fxLevel=1;onBack=title;onAdvance=()=>skipType();
+ fxLevel=0;onBack=title;onAdvance=()=>skipType();
  let sel=Math.max(0,BATTLE_LIST.findIndex(b=>started(b)&&b.id===BATTLE_ID));
  if(!started(BATTLE_LIST[sel]))sel=BATTLE_LIST.findIndex(b=>b.first);
  app.innerHTML=`<section class="stack">
   <div class="box"><div class="tag">연표 · 『삼국지연의』의 큰 전투</div>
    <ol class="chron" data-nav>${BATTLE_LIST.map((b,i)=>`<li><button class="cnode${b.id&&!lockedBy(b)?"":" sealed"}" data-i="${i}" aria-pressed="false" aria-label="${b.year}년 ${b.name}, ${statusOf(b)}"><span class="yr">${b.year}</span><span class="hz">${b.hz}</span><span class="nm">${b.name}</span><span class="st">${statusOf(b)}</span></button></li>`).join("")}</ol></div>
-  <div class="talk">${archFace}<div class="box dlg chat"><div class="who">기록관</div><div class="say" aria-live="polite"></div><div class="row" id="cgo"></div></div></div>
+  <div class="talk">${archFace}<div class="box dlg chat"><div class="who">기록관</div><div class="say" aria-live="polite"></div><p class="sys" id="csys"></p><div class="row" id="cgo"></div></div></div>
   <div class="row sb"><button class="btn ghost" id="back">◀ 타이틀</button><span class="dim keyhint" style="font-size:13px">←→ 고르기 · Enter 펼치기 · Esc 타이틀</span></div></section>`;
  const pick=i=>{if(i===sel&&$("#cgo").dataset.i==i)return;sel=i;const b=BATTLE_LIST[i];$("#cgo").dataset.i=i;
   $$(".cnode").forEach(x=>x.setAttribute("aria-pressed",String(+x.dataset.i===i)));
   const lk=lockedBy(b),open=b.id&&!lk;
-  type($(".say"),`${b.year}년, ${b.name}. ${b.mission}${!b.id?" 아직 봉인된 기록입니다.":lk?` 아직 봉인된 기록입니다. ${lk.name}의 퀘스트 여섯 개를 마치면 열립니다.`:""}`);
+  type($(".say"),`${b.year}년, ${b.name}. ${b.mission.replace("?"," 어떻게 되었을까요?")}`);
+  $("#csys").textContent=!b.id?"봉인된 기록입니다.":lk?`봉인된 기록입니다. ${lk.name}의 임무 여섯 개를 마치면 열립니다.`:"";
+  $(`.cnode[data-i="${i}"]`).setAttribute("aria-describedby","csys");
   $("#cgo").innerHTML=open?`<button class="btn" id="open">${started(b)?"이어서 펼치기":"이 기록 펼치기"} ▶</button>`:"";
   if(open)$("#open").onclick=()=>enter(b)};
  $$(".cnode").forEach(x=>{const i=+x.dataset.i;x.onfocus=()=>pick(i);x.onclick=()=>pick(i);
@@ -461,7 +465,7 @@ function chronicle(){
 
 /* ===== 프롤로그: 이야기와 처음 짐작 ===== */
 function prologue(){
- onBack=title;
+ fxLevel=1;onBack=title;
  const mf=PP[K.q6.mover].f;
  app.innerHTML=`${hud()}<section class="stack">
   <div class="box"><div class="tag">PROLOGUE · ${esc(K.chaptersLabel)}</div><h1 class="logo" style="font-size:clamp(26px,4vw,40px);margin:8px 0">${MISSION}</h1>
@@ -494,8 +498,8 @@ function map(focus){
   <div class="nodes">${STAGES.map((e,i)=>{const st=S.done[i+1]?"clear":i===cur?"now":"lock";
    return `<button class="node ${st}" data-i="${i}" style="padding-top:${[52,24,72,32,80,44][i]}px" ${st==="lock"?'aria-disabled="true"':""} aria-label="순서 ${i+1}: ${esc(e.short)}${st==="lock"?" (잠김)":st==="clear"?" (완료)":""}"><span class="sq"></span>${i+1}. ${esc(e.short)}</button>`}).join("")}</div>
  </section>
- <section class="box gold" style="margin-top:22px">${cur<6?`<div class="tag">다음 퀘스트 · 순서 ${cur+1}</div><h2 class="px" style="font-size:20px;margin:6px 0">${esc(STAGES[cur].q)}</h2><p class="note" style="margin:0 0 14px">${esc(STAGES[cur].why)}</p><button class="btn" id="goNext">퀘스트 시작 ▶</button>`
-  :`<div class="tag">원정 완료</div><h2 class="px" style="font-size:20px;margin:6px 0">여섯 퀘스트를 모두 마쳤습니다</h2>${REQS.length||K.design?`<p class="note" style="margin:0 0 14px">더 어려운 질문이 열렸습니다. 아래 질문 사다리에서 골라 보시지요.</p>`:""}<button class="btn" id="goNext">계책 보고서 보기 ▶</button>`}</section>
+ <section class="box gold" style="margin-top:22px">${cur<6?`<div class="tag">다음 임무 · 순서 ${cur+1}</div><h2 class="px" style="font-size:20px;margin:6px 0">${esc(STAGES[cur].q)}</h2><p class="note" style="margin:0 0 14px">${esc(STAGES[cur].why)}</p><button class="btn" id="goNext">임무 시작 ▶</button>`
+  :`<div class="tag">원정 완료</div><h2 class="px" style="font-size:20px;margin:6px 0">여섯 임무를 모두 마쳤습니다</h2>${REQS.length||K.design?`<p class="note" style="margin:0 0 14px">더 어려운 질문이 열렸습니다. 아래 질문 사다리에서 골라 보시지요.</p>`:""}<button class="btn" id="goNext">계책 보고서 보기 ▶</button>`}</section>
  ${ladderBoard()}
  <p class="row sb" style="margin-top:22px"><button class="btn ghost" id="prol">내 첫 짐작 보기</button>${doneCount()?`<button class="btn ghost" id="reset">이 전투 기록 지우기</button>`:""}</p>`;
  wireHud();
@@ -513,11 +517,11 @@ function drawPath(){const m=$(".map"),pl=m&&m.querySelector("polyline");if(!pl)r
  pl.setAttribute("points",[...m.querySelectorAll(".sq")].map(s=>{const r=s.getBoundingClientRect();return `${r.left-b.left+r.width/2},${r.top-b.top+r.height/2}`}).join(" "))}
 addEventListener("resize",drawPath);
 
-/* ===== 퀘스트 틀: 머리글 + 대사 + 활동 + 확인 문제 ===== */
+/* ===== 임무 틀: 머리글 + 대사 + 활동 + 확인 문제 ===== */
 function quest(i){
  const e=STAGES[i];fxLevel=i===5?2.2:i===4?1.6:1;
  app.innerHTML=`${hud()}<section class="stack">
-  <div class="box qhead"><div class="tag">QUEST ${i+1} / 6 · ${esc(e.short)}</div><h1>${esc(e.q)}</h1>
+  <div class="box qhead"><div class="tag">임무 ${i+1} / 6 · ${esc(e.short)}</div><h1>${esc(e.q)}</h1>
    <div class="concept"><b>분석 개념</b><span><b style="color:var(--ink)">${esc(e.concept[0])}</b> — ${esc(e.concept[1])}</span><b>왜</b><span>${esc(e.why)}</span></div></div>
   ${talk(...e.say.slice(0,2),e.say[2],e.say[3])}
   <div id="act" class="stack"></div>
@@ -526,13 +530,13 @@ function quest(i){
  wireHud();startTalk();
  $("#back").onclick=()=>map(i);onBack=()=>map(i);
  onAdvance=()=>skipType();
- // 늦게 도는 타이머(퀘스트 4의 계산 연출)가 다른 화면에서 부르면 아무것도 하지 않는다
+ // 늦게 도는 타이머(임무 4의 계산 연출)가 다른 화면에서 부르면 아무것도 하지 않는다
  const q=$("#quiz"),unlock=()=>{if(q.isConnected&&q.hidden){q.hidden=false;if(!RM)q.scrollIntoView({behavior:"smooth",block:"nearest"})}};
  ACT[i]($("#act"),unlock);
  $("#qopts").onclick=ev=>{const b=ev.target.closest(".opt");if(!b||b.disabled)return;const k=+b.dataset.k,fb=$("#qfb");fb.hidden=false;
-  // 정답을 골라도 바로 완료하지 않는다: 설명을 읽고 '퀘스트 완료'를 직접 누른다. 정답 뒤에도 다른 보기를 눌러 이유를 볼 수 있다
+  // 정답을 골라도 바로 완료하지 않는다: 설명을 읽고 '임무 완료'를 직접 누른다. 정답 뒤에도 다른 보기를 눌러 이유를 볼 수 있다
   if(k===e.check.ok){b.classList.add("ok");fb.className="fb";fb.innerHTML=`<b>맞습니다.</b> ${esc(e.check.good)}`;
-   if(!$("#clearBtn")){$("#quiz").insertAdjacentHTML("beforeend",`<p style="margin:14px 0 0"><button class="btn" id="clearBtn">QUEST ${i+1} 완료 ▶</button></p>`);$("#clearBtn").onclick=()=>clearStage(i)}
+   if(!$("#clearBtn")){$("#quiz").insertAdjacentHTML("beforeend",`<p style="margin:14px 0 0"><button class="btn" id="clearBtn">임무 ${i+1} 완료 ▶</button></p>`);$("#clearBtn").onclick=()=>clearStage(i)}
    onAdvance=()=>clearStage(i)}
   else{b.classList.add("no");fb.className="fb bad";fb.innerHTML=`<b>다시 생각해 보시지요.</b> ${esc(e.check.bad)}`;if(!$("#clearBtn")){const q=$("#quiz");q.classList.remove("shake");void q.offsetWidth;q.classList.add("shake")}}};
 }
@@ -541,7 +545,7 @@ function quest(i){
 function askReset(){
  const name=BATTLE_LIST.find(b=>b.id===BATTLE_ID).name,pa=onAdvance,pb=onBack;
  const pop=document.createElement("div");pop.className="pop";pop.setAttribute("role","alertdialog");pop.setAttribute("aria-modal","true");pop.setAttribute("aria-label","기록 지우기 확인");
- pop.innerHTML=`<div class="box"><div class="tag">기록 지우기</div><p style="margin:10px 0 0"><b>${esc(name)}</b> 기록(퀘스트 ${doneCount()}/6, 처음 짐작, 의뢰와 설계)을 모두 지울까요?</p><p class="note">지운 기록은 되돌릴 수 없습니다. 다른 전투의 기록은 그대로입니다.</p>
+ pop.innerHTML=`<div class="box"><div class="tag">기록 지우기</div><p style="margin:10px 0 0"><b>${esc(name)}</b> 기록(임무 ${doneCount()}/6, 처음 짐작, 의뢰와 설계)을 모두 지울까요?</p><p class="note">지운 기록은 되돌릴 수 없습니다. 다른 전투의 기록은 그대로입니다.</p>
   <p class="row" style="justify-content:center;margin-top:16px"><button class="btn" id="keep">그만두기</button><button class="btn ghost" id="wipe">지우기</button></p></div>`;
  document.body.append(pop);$("#keep").focus();
  const cancel=()=>{pop.remove();onAdvance=pa;onBack=pb};
@@ -552,11 +556,11 @@ function askReset(){
 function clearStage(i){
  const e=STAGES[i];S.done[i+1]=e.check.ev();save();
  const last=doneCount()===6;
- const pop=document.createElement("div");pop.className="pop";pop.setAttribute("role","dialog");pop.setAttribute("aria-modal","true");pop.setAttribute("aria-label",`퀘스트 ${i+1} 완료`);
- pop.innerHTML=`<div class="box gold"><div class="tag">QUEST ${i+1} CLEAR</div><p class="logo" style="margin:6px 0">CLEAR!</p><img class="pt clear-pt" src="${ARCHIVIST}" alt=""><div class="tool-get">${toolTile(i,true)}<div style="text-align:left"><span class="dim">새 도구</span><br><b class="px">${TOOLS[i].name}</b> · ${TOOLS[i].does}</div></div><p style="margin:14px 0 4px"><b class="px">획득한 기록</b></p><p style="margin:0">${esc(S.done[i+1])}</p><p class="row" style="margin-top:18px;justify-content:center">${last?`<button class="btn" id="ok">${hasLadder()&&!S.unlocked?"다음 ▶":"계책 보고서 보기 ▶"}</button>`
-  :`<button class="btn" id="ok">다음 퀘스트 ▶</button><button class="btn ghost" id="toMap2">지도 보기</button>`}</p></div>`;
+ const pop=document.createElement("div");pop.className="pop";pop.setAttribute("role","dialog");pop.setAttribute("aria-modal","true");pop.setAttribute("aria-label",`임무 ${i+1} 완료`);
+ pop.innerHTML=`<div class="box gold"><div class="tag">임무 ${i+1}</div><p class="logo" style="margin:6px 0">완료</p><img class="pt clear-pt" src="${ARCHIVIST}" alt=""><div class="tool-get">${toolTile(i,true)}<div style="text-align:left"><span class="dim">새 도구</span><br><b class="px">${TOOLS[i].name}</b> · ${TOOLS[i].does}</div></div><p style="margin:14px 0 4px"><b class="px">획득한 기록</b></p><p style="margin:0">${esc(S.done[i+1])}</p><p class="row" style="margin-top:18px;justify-content:center">${last?`<button class="btn" id="ok">${hasLadder()&&!S.unlocked?"다음 ▶":"계책 보고서 보기 ▶"}</button>`
+  :`<button class="btn" id="ok">다음 임무 ▶</button><button class="btn ghost" id="toMap2">지도 보기</button>`}</p></div>`;
  document.body.append(pop);$("#ok").focus();
- /* 끝나면 바로 다음 퀘스트로. 지도는 고를 수 있게만 둔다 */
+ /* 끝나면 바로 다음 임무로. 지도는 고를 수 있게만 둔다 */
  const next=()=>{pop.remove();last?(hasLadder()&&!S.unlocked?unlock():report()):quest(nextStage())};
  const toMap=()=>{pop.remove();map(Math.min(i+1,5))};
  $("#ok").onclick=next;$("#toMap2")&&($("#toMap2").onclick=toMap);onAdvance=next;onBack=last?next:toMap;
@@ -701,7 +705,7 @@ ACT[5]=(el,unlock)=>{
  if(S.t.moved)moved();
 };
 
-/* ===== 의뢰 게시판: 퀘스트 6개를 마친 뒤 여는 추가 의뢰 (내용은 CONTENT.requests) ===== */
+/* ===== 의뢰 게시판: 임무 6개를 마친 뒤 여는 추가 의뢰 (내용은 CONTENT.requests) ===== */
 const REQS=K.requests||[];
 const sayBox=([who,side,hz,text])=>`<div class="talk"><div class="box face" aria-hidden="true">${PORTRAITS[who]||who==="기록관"?portrait(who):`<span class="hz big">${hz}</span>`}</div><div class="box dlg"><div class="who">${esc(who)} · ${esc(side)}</div><div class="say">${esc(text)}</div></div></div>`;
 
@@ -723,7 +727,7 @@ function reqNetwork(r,Rq){
  const pick=Rq.pick=Rq.pick||{},catKo=Object.fromEntries(r.cats),C0=BATTLE.network;
  const top5=[...r.cards].sort((a,b)=>tieOf(b.n)-tieOf(a.n)).slice(0,5);
  app.innerHTML=`${hud()}<section class="stack">
-  <div class="box qhead"><div class="tag">★★ 숫자 의심하기 · ${esc(r.sub)}</div><h1>${esc(r.title)}</h1><p class="note" style="margin:0">${esc(r.line)}</p></div>
+  <div class="box qhead"><div class="tag">숫자 의심하기 · ${esc(r.sub)}</div><h1>${esc(r.title)}</h1><p class="note" style="margin:0">${esc(r.line)}</p></div>
   ${r.intro.map(sayBox).join("")}
   <section class="step">${stepH(1,esc(r.guessQ))}<div class="box"><p class="note" style="margin-top:0">짐작은 맞고 틀림을 매기지 않습니다. 마지막에 계산 결과와 나란히 놓습니다.</p><div class="row">${seg("nguess",r.guessOpts,Rq.guess||"")}</div></div></section>
   <section class="step" id="n2" hidden>${stepH(2,`${esc(PP[C0].ko)}의 연결선에 관계를 붙여 보시지요`)}<div class="box"><div id="nsvg"></div><p class="note">선이 굵을수록 ${esc(PP[C0].ko)}${jo(PP[C0].ko,"과","와")} 같은 문단에 자주 나왔습니다. 숫자는 함께 나온 문단 수, 색은 데이터에 적힌 소속입니다.</p></div>
@@ -759,7 +763,7 @@ function reqTimeline(r,Rq){
  const pick=Rq.pick=Rq.pick||{},base=idx(null,"env"),open={},W=r.words;
  const ok=k=>pick[k]===tlKey(r.cards[k].at);
  app.innerHTML=`${hud()}<section class="stack">
-  <div class="box qhead"><div class="tag">★★ 숫자 의심하기 · ${esc(r.sub)}</div><h1>${esc(r.title)}</h1><p class="note" style="margin:0">${esc(r.line)}</p></div>
+  <div class="box qhead"><div class="tag">숫자 의심하기 · ${esc(r.sub)}</div><h1>${esc(r.title)}</h1><p class="note" style="margin:0">${esc(r.line)}</p></div>
   ${r.intro.map(sayBox).join("")}
   <section class="step">${stepH(1,esc(fill(W.guess,{base})))}<div class="box"><p class="note" style="margin-top:0">짐작은 맞고 틀림을 매기지 않습니다. 마지막에 계산 결과와 나란히 놓습니다.</p><div class="row">${seg("tguess",[["up","올라간다"],["same","비슷하다"],["down","내려간다"]],Rq.guess||"")}</div></div></section>
   <section class="step" id="t2" hidden>${stepH(2,esc(W.find))}<div class="stack">${r.cards.map((c,k)=>`<div class="box" data-k="${k}"><p style="margin-top:0">${nameTile(PP[c.n].ko)} <b>${esc(PP[c.n].ko)}</b> <span class="dim">· 등장 문단 ${PARAS[c.n].length}개</span></p><div class="chips" id="tc${k}"></div><div class="tx"></div><p class="fb" hidden></p></div>`).join("")}</div></section>
@@ -801,7 +805,7 @@ function reqClassify(r,Rq){
  const pick=Rq.pick=Rq.pick||{},fi=at(r.indicator),ko=indKo(r.indicator),P=r.person;
  const catKo=Object.fromEntries(r.cats);
  app.innerHTML=`${hud()}<section class="stack">
-  <div class="box qhead"><div class="tag">★★ 숫자 의심하기 · ${esc(r.sub)}</div><h1>${esc(r.title)}</h1><p class="note" style="margin:0">${esc(r.line)}</p></div>
+  <div class="box qhead"><div class="tag">숫자 의심하기 · ${esc(r.sub)}</div><h1>${esc(r.title)}</h1><p class="note" style="margin:0">${esc(r.line)}</p></div>
   ${r.intro.map(sayBox).join("")}
   <section class="step">${stepH(1,`${esc(PP[P].ko)}의 '${esc(ko)}' 문단 ${r.cards.length}개를 나눠 보시지요`)}<div class="stack" id="ccards">${r.cards.map((c,k)=>`<div class="box" data-k="${k}"><p class="note" style="margin-top:0">『삼국지연의』 ${c.ch}회</p><blockquote class="ev">${hiKw(c.ko,ko)}<br><span class="dim" lang="zh-Hant">${esc(c.zh)}</span></blockquote>
    <div class="row" style="margin-top:8px">${seg("cc"+k,r.cats,pick[k]||"")}</div><p class="fb" hidden></p></div>`).join("")}</div></section>
@@ -892,25 +896,25 @@ function reqCompare(r,Rq){
  show();
 }
 
-/* ===== 질문 사다리: ★ 세어 보기(퀘스트 6개) · ★★ 숫자 의심하기(의뢰) · ★★★ 가정 설계하기 ===== */
+/* ===== 질문 사다리: ★ 세어 보기(임무 6개) · ★★ 숫자 의심하기(의뢰) · ★★★ 가정 설계하기 ===== */
 function ladderBoard(){
- /* ★(퀘스트 6개)를 마치기 전에는 보이지 않는다. 미리 보이면 갈 길이 길게 느껴진다 */
+ /* ★(임무 6개)를 마치기 전에는 보이지 않는다. 미리 보이면 갈 길이 길게 느껴진다 */
  if(!REQS.length&&!K.design||doneCount()<6)return "";
  const card=(star,title,line,state,btn="")=>`<div class="box pcard"><span class="tag">${star}</span><h3 style="font-size:17px;margin:0">${title}</h3><p style="margin:0">${line}</p><p class="fact">${state}</p>${btn}</div>`;
  return `<section class="box" style="margin-top:22px"><div class="tag">질문 사다리</div><div class="reqs">
-  ${card("★ 세어 보기",esc(MISSION),"기록관의 안내를 따라 퀘스트 6개를 풀었습니다.","완료")}
-  ${REQS.map((r,i)=>{const R=S.req[r.id];return card("★★ 숫자 의심하기",esc(r.title),esc(r.line),R?.done?"완료":R?"진행 중":"진행 전",
+  ${card("세어 보기",esc(MISSION),"기록관의 안내를 따라 임무 6개를 풀었습니다.","완료")}
+  ${REQS.map((r,i)=>{const R=S.req[r.id];return card("숫자 의심하기",esc(r.title),esc(r.line),R?.done?"완료":R?"진행 중":"진행 전",
    `<button class="btn" data-req="${i}">${R?.done?"다시 보기":"의뢰 받기"}</button>`)}).join("")}
-  ${K.design?card("★★★ 가정 설계하기",esc(K.design.q),"바꿀 사람과 조건을 직접 고르고, 근거를 골라 결론을 씁니다.",S.design?.done?"완료":"진행 전",
+  ${K.design?card("가정 설계하기",esc(K.design.q),"바꿀 사람과 조건을 직접 고르고, 근거를 골라 결론을 씁니다.",S.design?.done?"완료":"진행 전",
    `<button class="btn" id="toDesign">${S.design?.done?"다시 설계하기":"설계 시작"}</button>`):""}
  </div></section>`}
 
-/* 사다리 예고와 열림: 튜토리얼 전투의 프롤로그 끝에서 한 번 '???'로 예고하고, ★를 마친 순간 봉인을 풀어 보여 준다 */
+/* 사다리 예고와 열림: 튜토리얼 전투의 프롤로그 끝에서 한 번 질문을 가린 채 예고하고, ★를 마친 순간 봉인을 풀어 보여 준다 */
 const hasLadder=()=>REQS.length>0||!!K.design;
 function ladderPeek(open){
- const up=[...REQS.map(r=>["★★ 숫자 의심하기",r.title]),...(K.design?[["★★★ 가정 설계하기",K.design.q]]:[])];
+ const up=[...REQS.map(r=>["숫자 의심하기",r.title]),...(K.design?[["가정 설계하기",K.design.q]]:[])];
  const c=(star,t,cls)=>`<div class="box pcard ${cls}"><span class="tag">${star}</span><h3 style="font-size:17px;margin:0">${t}</h3></div>`;
- return `<div class="reqs">${c("★ 세어 보기",esc(MISSION),open?"":"lit")}${up.map(([s,t])=>open?c(s,esc(t),"unseal"):c(s.replace(/ .*/,"")+" 봉인",`<span class="seal" aria-label="아직 봉인된 질문">封 ???</span>`,"sealed")).join("")}</div>`}
+ return `<div class="reqs">${c("세어 보기",esc(MISSION),open?"":"lit")}${up.map(([s,t],i)=>open?c(s,esc(t),"unseal"):c(i?"세 번째 질문":"두 번째 질문",`<span class="seal">임무 완료 후 공개</span>`,"sealed")).join("")}</div>`}
 function tease(){
  S.teased=1;save();fxLevel=1;onBack=null;onAdvance=null;
  app.innerHTML=`${hud()}<section class="stack">
@@ -922,7 +926,7 @@ function tease(){
 function unlock(){
  S.unlocked=1;save();fxLevel=2;onBack=()=>map();onAdvance=null;
  app.innerHTML=`${hud()}<section class="stack">
-  <div class="box gold"><div class="tag">봉인 해제</div><h1 class="logo" style="font-size:clamp(26px,4vw,40px);margin:8px 0">다음 질문이 열렸습니다</h1><p style="margin:0">첫 겹, 퀘스트 여섯 개를 모두 펼쳤습니다.${(n=>n?` 연표에서 ${esc(n.name)}의 봉인도 풀렸습니다.`:"")(BATTLE_LIST.find(x=>x.after===BATTLE_ID))}</p></div>
+  <div class="box gold"><div class="tag">봉인 해제</div><h1 class="logo" style="font-size:clamp(26px,4vw,40px);margin:8px 0">다음 질문이 열렸습니다</h1><p style="margin:0">첫 겹, 임무 여섯 개를 모두 펼쳤습니다.${(n=>n?` 연표에서 ${esc(n.name)}의 봉인도 풀렸습니다.`:"")(BATTLE_LIST.find(x=>x.after===BATTLE_ID))}</p></div>
   <section class="box"><div class="tag">질문 사다리</div>${ladderPeek(true)}</section>
   ${(K.unlock||[]).map(sayBox).join("")}
   <div class="row sb"><button class="btn ghost" id="rep">계책 보고서 먼저 보기</button><button class="btn" id="go">질문 사다리로 ▶</button></div></section>`;
@@ -941,7 +945,7 @@ function design(){
  const dir=(v,b)=>v<b-2?"down":v>b+2?"up":"same",dirKo={up:"올라간다",same:"비슷하다",down:"내려간다"},dirTo={up:"올라갑니다",same:"거의 그대로입니다",down:"내려갑니다"};
  const ready=()=>D.who&&D.act&&D.cond&&D.guess&&D.conf;
  app.innerHTML=`${hud()}<section class="stack">
-  <div class="box qhead"><div class="tag">★★★ 가정 설계하기</div><h1>${esc(G.q)}</h1><p class="note" style="margin:0">지수는 ${esc(SA.short)}${jo(SA.short,"이","가")} 앞서는 정도(0~100)입니다. 지금 명단과 점수로 계산한 기록대로의 값은 <b>${base}</b>입니다.</p></div>
+  <div class="box qhead"><div class="tag">가정 설계하기</div><h1>${esc(G.q)}</h1><p class="note" style="margin:0">지수는 ${esc(SA.short)}${jo(SA.short,"이","가")} 앞서는 정도(0~100)입니다. 지금 명단과 점수로 계산한 기록대로의 값은 <b>${base}</b>입니다.</p></div>
   ${sayBox(G.intro)}
   <section class="step">${stepH(1,"누구를 바꿔 볼까요?")}<div class="box"><div class="opts" id="dwho" style="grid-template-columns:repeat(auto-fill,minmax(130px,1fr))">${cand.map(n=>`<button class="opt" data-n="${n}" aria-pressed="${D.who===n}">${nameTile(PP[n].ko)} ${PP[n].ko}<br><span class="dim" style="font-size:13px">${FN[PP[n].f]} · ${scoreOf(n)}점</span></button>`).join("")}</div>
    <div class="row" style="margin-top:12px">${seg("dact",[["move","상대 편으로 옮기기"],["out","명단에서 빼기"]],D.act||"")}</div></div></section>
@@ -951,7 +955,7 @@ function design(){
    <div class="row" style="margin-top:10px"><span class="dim">얼마나 확신하나요?</span>${seg("dconf",[["3","확실하다"],["2","그런 것 같다"],["1","모르겠다"]],D.conf||"")}</div>
    <p><button class="btn" id="dcalc" disabled>계산하기</button></p></div></section>
   <div id="dres" class="stack"></div>
-  <div class="row sb"><button class="btn ghost" id="back">◀ 지도로</button><span class="mission">★★★ 가정 설계하기 · Esc: 지도로</span></div></section>`;
+  <div class="row sb"><button class="btn ghost" id="back">◀ 지도로</button><span class="mission">가정 설계하기 · Esc: 지도로</span></div></section>`;
  wireHud();$("#back").onclick=()=>map();
  const sync=()=>{if(D.who&&D.act)$("#dq").textContent=`${PP[D.who].ko}${jo(PP[D.who].ko,"을","를")} ${actKo()}, ${condShort(D.cond||"env")} 지수는 기록대로의 ${base}에서 어떻게 될까요?`;$("#dcalc").disabled=!ready()};
  $("#dwho").onclick=e=>{const b=e.target.closest(".opt");if(!b)return;D.who=b.dataset.n;D.result=0;save();$$("#dwho .opt").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));sync()};
@@ -1013,7 +1017,7 @@ function report(){
   <div class="box"><div class="tag">해석</div><p style="margin:8px 0 0">${fill(K.report.interpret,vals)}</p><p class="note">${REPORT_LIMIT}</p></div>
   <div class="box"><div class="tag">얻은 도구와 익힌 분석 기술</div><ul class="skills">${TOOLS.map((t,k)=>`<li>${toolTile(k,S.done[k+1])}<div><b class="px">${t.name}</b> · ${t.does}<br><span class="dim">실무에서는: ${t.pro}</span></div></li>`).join("")}</ul></div>
   ${REQS.filter(r=>S.req[r.id]?.done).map(r=>`<div class="box"><div class="tag">의뢰 · ${esc(r.title)}</div><p style="margin:8px 0 0">${esc(S.req[r.id].text)}</p><p class="note">${esc(r.reward.name)} · 실무에서는: ${esc(r.reward.pro)}</p></div>`).join("")}
-  ${S.design?.done?`<div class="box"><div class="tag">★★★ 가정 설계</div><p style="margin:8px 0 0">${esc(S.design.text)}</p></div>`:""}
+  ${S.design?.done?`<div class="box"><div class="tag">가정 설계</div><p style="margin:8px 0 0">${esc(S.design.text)}</p></div>`:""}
   <div class="box"><div class="tag">순서별로 남긴 기록</div><ol style="margin-top:10px">${STAGES.map((s,k)=>`<li><b class="px">${esc(s.short)}</b><br><span class="dim">${esc(S.done[k+1]||"아직 하지 않음")}</span></li>`).join("")}</ol></div>
   <div class="row"><button class="btn" id="tomap">지도로</button><button class="btn ghost" id="again">이 전투 기록 지우기</button><a class="btn ghost" href="../../frontend/public/learning/index.html">실제 실습 화면 열기</a></div></section>`;
  wireHud();
@@ -1031,17 +1035,19 @@ addEventListener("keydown",ev=>{
 });
 addEventListener("click",ev=>{if(ev.target.closest(".dlg, .face")&&onAdvance)onAdvance()});
 
-/* ===== 불길 배경: prototype/red-cliff-lab/src/50-fx.js 의 fire 모드를 오른쪽 아래에 은은하게 ===== */
+/* ===== 전투별 배경: 그 전투의 대표 장면 하나를 은은하게. 첫 화면과 연표(fxLevel 0)는 격자만 =====
+   적벽 불티(prototype/red-cliff-lab/src/50-fx.js 의 fire 모드) · 이릉 숲과 불티 · 관도 연기와 재 · 번성 비와 물결 · 오장원 떨어지는 별
+   빨강=위, 파랑=오로 보이지 않게 불은 주황, 물은 청록으로 칠한다 */
 (function(){
- const cv=$("#fx"),ctx=cv.getContext("2d");let w,h;const dpr=Math.min(2,devicePixelRatio||1);
- const size=()=>{w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)};size();addEventListener("resize",size);
- const rnd=(a,b)=>a+Math.random()*(b-a);let lv=1;
- const P=[...Array(70)].map(()=>({x:rnd(.5,1),y:rnd(0,1.2),r:rnd(.6,2),vy:rnd(.00025,.0008),vx:rnd(-.0002,.0002),ph:rnd(0,6.28)}));
- function draw(t){
-  lv+=(fxLevel-lv)*.03;ctx.clearRect(0,0,w,h);
-  const g=ctx.createRadialGradient(w*.85,h*1.08,0,w*.85,h*1.08,Math.max(w,h)*(.5+.1*lv));
-  g.addColorStop(0,`rgba(226,98,43,${.22+.08*lv})`);g.addColorStop(.5,`rgba(140,42,30,${.06+.04*lv})`);g.addColorStop(1,"rgba(140,42,30,0)");
-  ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+ const cv=$("#fx"),ctx=cv.getContext("2d");let w,h,woods=[];const dpr=Math.min(2,devicePixelRatio||1);
+ const rnd=(a,b)=>a+Math.random()*(b-a);let lv=0; // 0에서 시작해 전투에 들어가면 서서히 나타난다
+ const many=(n,f)=>[...Array(n)].map(f);
+ const glow=(x,r,a,b)=>{const g=ctx.createRadialGradient(w*x,h*1.08,0,w*x,h*1.08,Math.max(w,h)*r),c=(v,o=v[3])=>`rgba(${v[0]},${v[1]},${v[2]},${o})`;
+  g.addColorStop(0,c(a));g.addColorStop(.5,c(b));g.addColorStop(1,c(b,0));ctx.fillStyle=g;ctx.fillRect(0,0,w,h)};
+
+ /* 적벽 */
+ const P=many(70,()=>({x:rnd(.5,1),y:rnd(0,1.2),r:rnd(.6,2),vy:rnd(.00025,.0008),vx:rnd(-.0002,.0002),ph:rnd(0,6.28)}));
+ function embers(t){
   const n=Math.round(30*lv);
   for(let k=0;k<Math.min(n,P.length);k++){const p=P[k];
    p.y-=p.vy*(.8+.3*lv);p.x+=p.vx+Math.sin(t/700+p.ph)*.0004;if(p.y<.2){p.y=1.05;p.x=rnd(.5,1)}
@@ -1050,8 +1056,85 @@ addEventListener("click",ev=>{if(ev.target.closest(".dlg, .face")&&onAdvance)onA
    ctx.fillRect(Math.round(p.x*w),Math.round(p.y*h),Math.ceil(p.r*1.5),Math.ceil(p.r*1.5)); // 네모 불티로 도트 느낌
   }
  }
- const loop=t=>{if(!document.hidden)draw(t);requestAnimationFrame(loop)};
- if(RM)draw(0);else requestAnimationFrame(loop);
+ function fire(t){glow(.85,.5+.1*lv,[226,98,43,.22+.08*lv],[140,42,30,.06+.04*lv]);embers(t)}
+
+ /* 이릉: 불빛 앞에 나무 그림자 두 겹, 불티는 그 사이로 */
+ const T=many(160,()=>rnd(0,1));
+ const grove=(top,gap,s)=>{const q=new Path2D();let k=s;
+  for(let x=-gap/2;x<w+gap;x+=gap*(.6+.6*T[k++%T.length])){
+   const H=Math.round(top*(.55+.45*T[k++%T.length])/4)*4,r=gap*(.5+.2*T[k++%T.length]),X=Math.round(x/4)*4,tier=Math.max(16,Math.round(H/20)*4);
+   for(let y=0;y<H;y+=4){const a=Math.max(2,Math.round(r*(.65*y/H+.35*(y%tier)/tier)/4)*4);q.rect(X-a,h-H+y,a*2,4)} // 층층이 벌어지는 침엽수
+  }
+  return q};
+ function forest(t){
+  glow(.15,.5,[70,120,66,.16+.04*lv],[34,74,48,.07+.03*lv]);
+  glow(.8,.42+.08*lv,[236,126,44,.24+.08*lv],[150,84,34,.07+.04*lv]);
+  ctx.fillStyle="#16241b";ctx.fill(woods[0]);embers(t);ctx.fillStyle="#0c1410";ctx.fill(woods[1]);
+ }
+
+ /* 관도: 오른쪽 아래에서 피어오르는 연기 세 겹과 흩날리는 재. 겹마다 한 도형으로 합쳐 칠해야 동그라미가 비치지 않는다 */
+ const M=many(48,(_,k)=>({l:k%3,o:(k/3|0)/16,x:rnd(-.02,.02),r:rnd(.75,1.25)}));
+ const A=many(90,()=>({x:rnd(0,1),y:rnd(0,1),v:rnd(.00004,.00009),ph:rnd(0,6.28),s:rnd(0,1)<.3?3:2,a:rnd(.16,.4)}));
+ function smoke(t){
+  glow(.9,.36+.07*lv,[226,150,56,.24+.07*lv],[128,82,40,.06+.03*lv]);
+  for(let l=0;l<3;l++){const q=new Path2D();
+   for(const p of M){if(p.l!==l)continue;
+    const f=(p.o+t*(.00003+.000006*l))%1,x=(.95-.04*l-(.3+.1*l)*f**1.4+p.x+.012*Math.sin(f*9+l*2+t/5000))*w,y=h*(1.1-1.2*f),r=(.03+.11*f)*Math.min(w*1.4,h*1.2)*p.r;
+    for(let d=-r;d<r;d+=8){const a=Math.round(Math.sqrt(Math.max(0,r*r-d*d))/8)*8;q.rect(Math.round((x-a)/4)*4,Math.round((y+d)/8)*8,a*2,8)}
+   }
+   const g=ctx.createLinearGradient(0,h,0,0),a=.07+.02*lv;
+   g.addColorStop(0,`rgba(170,140,104,${a})`);g.addColorStop(.45,`rgba(146,136,124,${a})`);g.addColorStop(1,"rgba(146,136,124,0)");
+   ctx.fillStyle=g;ctx.fill(q);
+  }
+  const n=Math.min(A.length,Math.round(38*lv));
+  for(let k=0;k<n;k++){const p=A[k],f=(p.y+t*p.v)%1;
+   ctx.fillStyle=`rgba(196,186,170,${p.a*Math.sin(Math.PI*f)})`;
+   ctx.fillRect(Math.round(((p.x-f*.15+1)%1)*w+Math.sin(t/900+p.ph)*10),Math.round(f*h),p.s,p.s);
+  }
+ }
+
+ /* 번성 */
+ const R=many(170,()=>({x:rnd(0,1),y:rnd(0,1),v:rnd(.00045,.0008),len:rnd(4,9),a:rnd(.1,.24)}));
+ function water(t){
+  glow(.7,.55+.1*lv,[36,138,146,.18+.06*lv],[20,84,94,.07+.04*lv]);
+  const n=Math.min(R.length,Math.round(75*lv));
+  for(let k=0;k<n;k++){const p=R[k],f=(p.y+t*p.v)%1,x=Math.round((p.x*w-f*h*.12+w)%w),y=Math.round(f*(h+40))-40,l=Math.round(p.len);
+   ctx.fillStyle=`rgba(150,216,216,${p.a})`;
+   ctx.fillRect(x+2,y,2,l);ctx.fillRect(x,y+l,2,l); // 두 토막을 어긋나게 놓아 도트 빗줄기로
+  }
+  for(let k=0;k<3;k++){ // 먼 물결부터 세 겹, 높이를 4px 단위로 끊는다
+   const base=h*(.055-.015*k)+6*lv;
+   ctx.fillStyle=`rgba(${52-8*k},${146-14*k},${154-14*k},.1)`;
+   for(let x=0;x<w;x+=8){const y=Math.round((base+Math.sin(x/(70+22*k)+t/(1300-200*k)+k*2)*(4+2*lv))/4)*4;ctx.fillRect(x,h-y,8,y)}
+  }
+ }
+
+ /* 오장원: 104회처럼 북동쪽(오른쪽 위)에서 남서쪽으로 흐르는 별. 14초에 한 번 */
+ const N=many(130,()=>({x:rnd(0,1),y:rnd(0,1),s:rnd(0,1)<.2?3:2,a:rnd(.15,.5),ph:rnd(0,6.28)}));
+ function star(t){
+  glow(.5,.6+.06*lv,[74,72,132,.2+.05*lv],[40,40,84,.08+.03*lv]);
+  const n=Math.min(N.length,Math.round(70*lv));
+  for(let k=0;k<n;k++){const p=N[k];ctx.fillStyle=`rgba(226,222,238,${p.a*(.75+.25*Math.sin(t/1400+p.ph))})`;ctx.fillRect(Math.round(p.x*w),Math.round(p.y*h),p.s,p.s)}
+  const f=((t+2600)%14000)/5200; // 2600: 움직임 줄이기(t=0)에서도 별이 중간쯤 보이게
+  if(f<1)for(let k=18;k>=0;k--){const g=f-k*.007;if(g<0)continue;
+   const s=k?Math.max(2,6-(k>>2)):8,x=Math.round((.985-.16*g)*w/2)*2,y=Math.round((.04+.9*g)*h/2)*2;
+   ctx.fillStyle=`rgba(255,${226-k*4},${176-k*5},${(k?.5*(1-k/19):.9)*Math.min(1,f*6,(1-f)*6)})`;
+   ctx.fillRect(x-s/2,y-s/2,s,s);
+   if(!k){ctx.fillRect(x-10,y-1,20,2);ctx.fillRect(x-1,y-10,2,20)}
+  }
+ }
+
+ const scene={yiling:forest,guandu:smoke,fancheng:water,wuzhangyuan:star}[BATTLE_ID]||fire;
+ function draw(t){ctx.clearRect(0,0,w,h);if(lv<.01)return;ctx.globalAlpha=Math.min(1,lv);scene(t);ctx.globalAlpha=1}
+ const size=()=>{w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  if(scene===forest)woods=[grove(Math.min(150,h*.16),46,0),grove(Math.min(92,h*.1),60,70)];
+  if(RM)draw(0)}; // 크기를 바꾸면 캔버스가 지워지므로 멈춘 그림도 다시 그린다
+ size();addEventListener("resize",size);
+ const loop=t=>{
+  if(RM){if(lv!==fxLevel){lv=fxLevel;draw(0)}} // 움직임 줄이기: 세기가 바뀔 때만 멈춘 그림을 다시 그린다
+  else if(!document.hidden){lv+=(fxLevel-lv)*.03;draw(t)}
+  requestAnimationFrame(loop)};
+ requestAnimationFrame(loop);
 })();
 
 /* 연표나 타이틀에서 다른 전투를 고르면 ?go=1로 다시 열려 그 전투로 바로 들어간다 */
