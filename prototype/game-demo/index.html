@@ -344,7 +344,7 @@ const FLAG_DIR="../../frontend/public/sprites/factions/";
 /* 깃발 그림이 없는 세력(원소)은 세력색 바탕에 한자 한 글자로 그린다 */const FLAG_KO=FN,FLAG_HZ={yuan:"袁"};
 const flag=(f,cls="")=>FLAG_HZ[f]?`<span class="flag txt ${cls}" style="--c:var(--${f})" role="img" aria-label="${FLAG_KO[f]} 깃발">${FLAG_HZ[f]}</span>`:`<img class="flag ${cls}" src="${FLAG_DIR}${f}-flag.${RM?"png":"gif"}" alt="${FLAG_KO[f]} 깃발">`;
 const flags=s=>s.factions.map(f=>flag(f)).join("");
-const ARCHIVIST="assets/portraits/archivist.png";
+const ARCHIVIST="assets/portraits/archivist.png?v=3";
 const BY_KO={};DB.forEach(r=>BY_KO[r[1]]=r[0]);
 /* 한자 이름 패: 세력색 테두리 */
 const nameTile=(ko,cls="")=>{const h=BY_KO[ko],f=h&&PP[h].f;return `<span class="hz ${f||""} ${cls}" lang="zh-Hant">${esc(h||ko)}</span>`};
@@ -361,7 +361,7 @@ const duel=(bSel,aSel,winner)=>{const w=$(bSel),a=$(aSel);if(!w||!a)return;
 /* 대화창 초상화가 있는 인물(한국어 이름 → assets/portraits/<id>.png). 규격: assets/PORTRAIT_BRIEF.md */
 const PORTRAITS={"원소":"yuan-shao","조조":"cao-cao","주유":"zhou-yu","노숙":"lu-su","황개":"huang-gai","제갈량":"zhuge-liang","육손":"lu-xun","마량":"ma-liang","손권":"sun-quan","유비":"liu-bei",
  "순욱":"xun-yu","허유":"xu-you","장합":"zhang-he","관우":"guan-yu","조인":"cao-ren","왕보":"wang-fu","여몽":"lu-meng","관평":"guan-ping","위연":"wei-yan","사마의":"sima-yi","강유":"jiang-wei","양의":"yang-yi","연서":"yeonseo","사필":"sapil"};
-const portrait=who=>who==="기록관"?`<img class="pt" src="${ARCHIVIST}" alt="">`:PORTRAITS[who]?`<img class="pt" src="assets/portraits/${PORTRAITS[who]}.png" alt="">`:nameTile(who,"big");
+const portrait=who=>who==="기록관"?`<img class="pt" src="${ARCHIVIST}" alt="">`:PORTRAITS[who]?`<img class="pt" src="assets/portraits/${PORTRAITS[who]}.png?v=3" alt="">`:nameTile(who,"big");
 const talk=(who,side,hz,text)=>`<div class="talk"><div class="box face" aria-hidden="true">${portrait(who)}</div><div class="box dlg" role="status"><div class="who">${esc(who)} · ${esc(side)}</div><div class="say" data-text="${esc(text)}"></div><span class="more"></span></div></div>`;
 const startTalk=()=>{const el=$(".dlg .say[data-text]");if(el)type(el,el.dataset.text)};
 const stepH=(n,t)=>`<h2><span class="sno">활동 ${n}</span>${t}</h2>`;
@@ -416,7 +416,7 @@ function choiceHTML(list){return `<div class="choices" data-nav>${list.map(([t,s
 function wireChoices(list){$$(".choice").forEach(b=>b.onclick=e=>{e.stopPropagation();list[+b.dataset.i][2]()});$(".choice")?.focus()}
 
 /* 미연시처럼 대사 상자 왼쪽에 작은 초상화 (.talk 틀은 퀘스트 대사와 같다) */
-const archFace=`<div class="box face"><img class="pt" src="assets/portraits/archivist.png" alt="돋보기를 든 기록관"></div>`;
+const archFace=`<div class="box face"><img class="pt" src="assets/portraits/archivist.png?v=3" alt="돋보기를 든 기록관"></div>`;
 /* ===== 타이틀: 기록관 대사 상자 안에서 고른다. 선택지는 늘 두 개, 전투 목록은 연표에서 ===== */
 function title(){
  fxLevel=1;onBack=null;
