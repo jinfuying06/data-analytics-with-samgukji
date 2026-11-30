@@ -9,5 +9,5 @@
  ],
  "background": "transparent",
  "status": "pass",
- "notes": "v2 화풍(2026-11-27, 48격자·굵은 도트·따뜻한 16색): Figma generate_image(gpt-image-2.5-flare, PNG), 자홍 배경 → scripts/portrait_from_jpg.py(16색). 모서리 알파 0, 남은 자홍 0px. 인물 설정: 옅은 녹색 속도포와 밝은 겉도포, 비취 두건 끈, 흰 깃털 부채. 두건이 검고 큼."
+ "notes": "v3 화풍(2026-11-30, 기록관 archivist.png 그림체): Figma Weave 나노 바나나 2.1 edit에 archivist.png를 참고 이미지로 넣어 생성, 자홍 배경 → scripts/portrait_from_jpg.py(64색). 모서리 알파 0, 남은 자홍 0px. 인물 설정: 검은 사모와 청회색 띠·금 장식, 흰 도포에 녹색 깃, 흰 깃털 부채."
 }
