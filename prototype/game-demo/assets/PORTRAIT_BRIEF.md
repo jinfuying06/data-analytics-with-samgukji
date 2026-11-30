@@ -13,7 +13,7 @@
 
 ## 화풍 기준 v3 (2026-11-30 사용자 결정, 현재)
 
-16비트 RPG 상반신 초상화로, 어른스러운 얼굴 비율에 굵은 짙은 외곽선과 2~3단 셀 명암을 쓴다. 24명 모두 이 화풍이다. 기록관(`archivist.png`)만 원래 그림을 그대로 둔다. Figma 파일 '계책록 초상화'의 '초상화 v3 — 어른 화풍' 페이지에 원본이 있다.
+16비트 RPG 상반신 초상화로, 어른스러운 얼굴 비율에 굵은 짙은 외곽선과 2~3단 셀 명암을 쓴다. 24명과 기록관(`archivist.png`)까지 모두 이 화풍이다. Figma 파일 '계책록 초상화'의 '초상화 v3 — 어른 화풍' 페이지에 원본이 있다.
 
 생성은 Figma `generate_image`, 모델 `gpt-image-2.5-flare`로 한다. 아래 프롬프트에서 `{세력색}`과 `Character:`만 인물마다 바꾼다. 세력색은 위 `deep crimson red`, 오 `royal blue and navy`, 촉 `forest green`, 원소군 `deep plum purple (dark, not pink)`이다.
 
