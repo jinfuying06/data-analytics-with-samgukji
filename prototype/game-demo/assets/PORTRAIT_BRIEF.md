@@ -11,9 +11,19 @@
 - 그 밖의 파일은 만들거나 고치지 않는다. 특히 `config/sprite-agent/*`, `frontend/public/sprites/*`, `docs/*`는 건드리지 않는다.
 - 이미지 생성 도구를 쓸 수 없으면 대체 그림(직접 그린 도형, 다른 인물 복사 등)을 만들지 말고 중단 사유만 보고한다.
 
-## 화풍 기준 v3 (2026-11-30 사용자 결정, 적용 중)
+## 화풍 기준 v3 (2026-11-30 사용자 결정, 현재)
 
-목표 그림체는 기록관(`archivist.png`)이다. 굵은 짙은 외곽선, 재질마다 2~3단 명암, 머리가 큰 SD 비율, 각진 눈썹과 막대 눈이 특징이다. 글 프롬프트만으로는 비슷하게 나오지 않는다. 그래서 Figma **Weave**의 `Nano Banana 2.1`(edit, 장당 약 7 Weave 크레딧)에 `archivist.png`를 참고 이미지로 넣고 "이 그림체 그대로, 새 인물: …, 배경은 순수 자홍 #FF00FF"로 생성한다. 처리는 `python scripts/portrait_from_jpg.py <원본> <저장 경로> 64`로 한다. 32색 이하로 줄이면 검은 모자의 주름이 뭉개진다. 적용 완료: 제갈량. 나머지는 아래 v2 그림이다.
+16비트 RPG 상반신 초상화로, 어른스러운 얼굴 비율에 굵은 짙은 외곽선과 2~3단 셀 명암을 쓴다. 24명 모두 이 화풍이다. 기록관(`archivist.png`)만 원래 그림을 그대로 둔다. Figma 파일 '계책록 초상화'의 '초상화 v3 — 어른 화풍' 페이지에 원본이 있다.
+
+생성은 Figma `generate_image`, 모델 `gpt-image-2.5-flare`로 한다. 아래 프롬프트에서 `{세력색}`과 `Character:`만 인물마다 바꾼다. 세력색은 위 `deep crimson red`, 오 `royal blue and navy`, 촉 `forest green`, 원소군 `deep plum purple (dark, not pink)`이다.
+
+```text
+16-bit retro RPG pixel art bust portrait, about 64x64 pixel grid upscaled with crisp hard square pixels, no anti-aliasing, no gradients, no blur. Every shape has a thick dark charcoal (#1b1b1f) pixel outline. Cel shading: 2-3 flat tones per material with a few bright highlight pixels. Large slightly chibi head filling the frame, head and shoulders only, slight three-quarter view facing right. Expressive face: thick angular dark eyebrows, small dark eyes with a single white highlight pixel, simple shaded nose, warm peach skin with orange-brown shadow. Muted rich palette around 24 colors with {세력색} as the main clothing color, warm browns and gold accents.
+Character: {인물, 나이, 머리 장식, 수염, 옷, 대표 소품, 표정}
+Background: completely flat solid pure magenta #FF00FF, no shadow, no vignette. Do not use any magenta or pink on the character.
+```
+
+처리는 `python scripts/portrait_from_jpg.py <원본> <저장 경로> 64`로 한다. 32색 이하로 줄이면 어두운 모자 주름이 뭉개진다. 보라 옷 인물은 안쪽의 진한 자홍을 지우는 단계가 옷에 구멍을 낸다. 이때는 그 기준을 순수 자홍(자홍도 200 이상)으로 높여 처리한다. 상반신은 화면 아래 끝까지 이어지므로 아래 모서리는 불투명해도 된다.
 
 ## 화풍 기준 v2 (2026-11-27, 이전)
 

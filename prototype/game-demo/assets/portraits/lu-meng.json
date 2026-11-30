@@ -9,5 +9,5 @@
  ],
  "background": "transparent",
  "status": "pass",
- "notes": "v2 화풍(2026-11-27, 48격자·굵은 도트·따뜻한 16색): Figma generate_image(gpt-image-2.5-flare, PNG), 자홍 배경 → scripts/portrait_from_jpg.py(16색). 모서리 알파 0, 남은 자홍 0px. 인물 설정: 바이블대로 짧은 남청 두건, 청색 수군 경갑과 문서 끈, 말아 묶은 병서와 직도 손잡이."
+ "notes": "v3 어른 화풍(2026-11-30): Figma generate_image(gpt-image-2.5-flare), PORTRAIT_BRIEF v3 프롬프트, 자홍 배경 → scripts/portrait_from_jpg.py(64색). 위쪽 모서리 투명, 상반신은 아래 끝까지 이어짐. 인물 설정: 바이블대로 짧은 남청 두건, 청색 수군 경갑과 문서 끈, 말아 묶은 병서와 직도 손잡이."
 }
