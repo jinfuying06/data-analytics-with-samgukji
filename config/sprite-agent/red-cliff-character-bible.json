@@ -100,7 +100,7 @@
     {
       "id": "yuan-shao", "nameKo": "원소", "nameHanja": "袁紹", "displayFaction": "기타", "productionTier": "reference",
       "chapterCount": 5, "chapters": [43, 44, 45, 48, 50], "role": "과거의 북방 군벌",
-      "silhouette": "자주색 겹예복과 넓은 금관의 화려한 명문가 군주형", "signature": "장식이 많은 의장검", "face": "높은 코와 자존심 강한 치켜뜬 눈썹", "motion": "회상 카드에서는 지휘봉을 들고 정적인 위세를 보인다", "avoid": ["위나라 남색 적용", "조조의 관과 망토 복제"]
+      "silhouette": "탁한 노란색 겹예복과 넓은 금관의 화려한 명문가 군주형", "signature": "장식이 많은 의장검", "face": "높은 코와 자존심 강한 치켜뜬 눈썹", "motion": "회상 카드에서는 지휘봉을 들고 정적인 위세를 보인다", "avoid": ["위나라 남색 적용", "조조의 관과 망토 복제"]
     },
     {
       "id": "han-dang", "nameKo": "한당", "nameHanja": "韓當", "displayFaction": "오", "productionTier": "support",
@@ -253,7 +253,7 @@
     {
       "id": "cao-ren", "nameKo": "조인", "nameHanja": "曹仁", "displayFaction": "위", "productionTier": "support",
       "chapterCount": 2, "chapters": [43, 50], "role": "수비 지휘관",
-      "silhouette": "큰 사각 어깨와 탑방패가 몸 절반을 덮는 요새형", "signature": "검푸른 탑방패와 짧은 중창", "face": "넓은 얼굴과 짧은 네모 수염", "motion": "방패를 세우고 밀어낸 뒤 창을 찌른다", "avoid": ["서성의 가벼운 장방패", "조조의 긴 망토"]
+      "silhouette": "큰 사각 어깨와 탑방패가 몸 절반을 덮는 요새형", "signature": "무늬 없는 진홍 탑방패와 짧은 중창", "face": "넓은 얼굴과 짧은 네모 수염", "motion": "방패를 세우고 밀어낸 뒤 창을 찌른다", "avoid": ["서성의 가벼운 장방패", "조조의 긴 망토"]
     },
     {
       "id": "cao-hong", "nameKo": "조홍", "nameHanja": "曹洪", "displayFaction": "위", "productionTier": "support",

@@ -9,5 +9,5 @@
  ],
  "background": "transparent",
  "status": "pass",
- "notes": "v3 어른 화풍(2026-11-30): Figma generate_image(gpt-image-2.5-flare), PORTRAIT_BRIEF v3 프롬프트, 자홍 배경 → scripts/portrait_from_jpg.py(64색). 위쪽 모서리 투명, 상반신은 아래 끝까지 이어짐. 인물 설정: 창작 인물. 정사 담당 기록관: 쪽빛·먹색 도포, 긴 회색 수염, 죽간 묶음. 엄격한 노학자."
+ "notes": "v3 어른 화풍(2026-12-01 다시 생성): Figma generate_image(gpt-image-2.5-flare), 노드 23:6, 자홍 배경 → scripts/portrait_from_jpg.py(64색). 위쪽 모서리 투명, 상반신은 아래 끝까지 이어짐. 인물 설정: 창작 인물. 정사 담당 기록관. 어느 세력과도 겹치지 않는 회색 도포, 긴 회색 수염, 죽간 묶음. 엄격한 노학자."
 }

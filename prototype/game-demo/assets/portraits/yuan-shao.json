@@ -9,5 +9,5 @@
  ],
  "background": "transparent",
  "status": "pass",
- "notes": "v3 어른 화풍(2026-11-30): Figma generate_image(gpt-image-2.5-flare), PORTRAIT_BRIEF v3 프롬프트, 자홍 배경 → scripts/portrait_from_jpg.py(64색). 원소는 보라 옷 보존을 위해 안쪽은 순수 자홍(자홍도 200 이상)만 지움. 위쪽 모서리 투명, 상반신은 아래 끝까지 이어짐. 인물 설정: 자주색 겹예복(원소군 세력색)을 관끈·관·예복에 반복, 금관과 위로 세운 의장검은 바이블대로."
+ "notes": "v3 어른 화풍(2026-12-01 다시 생성): Figma generate_image(gpt-image-2.5-flare), 노드 23:2, 자홍 배경 → scripts/portrait_from_jpg.py(64색). 위쪽 모서리 투명, 상반신은 아래 끝까지 이어짐. 인물 설정: 탁한 노란 겹예복(원소군 세력색)에 먹갈색 깃, 금관과 세운 의장검. 옷 색만 색상 44도·채도 78%로 조정."
 }

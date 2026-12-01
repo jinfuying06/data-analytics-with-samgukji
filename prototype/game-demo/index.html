@@ -8,7 +8,7 @@
 <style>
 /* 색은 맡은 일이 하나씩: 금색=지금 할 일, 위·오·촉 색=세력, 나머지는 무채색.
    --line은 기본 테두리(차분하게), --red는 위 세력과 같은 색이라 세력 표시 밖에서는 쓰지 않는다. */
-:root{--bg:#0f1114;--grid:rgba(255,255,255,.018);--card:#171a1e;--line:#3f444b;--line-hi:#6a6f77;--ink:#f1ebde;--dim:#b9b1a1;--red:#d6463c;--gold:#e8b030;--wei:#d6463c;--wu:#4a90c2;--shu:#5c9a5a;--yuan:#9a6fb0;--ally:#4a90c2;--px:"Galmuri11","Galmuri9",monospace}
+:root{--bg:#0f1114;--grid:rgba(255,255,255,.018);--card:#171a1e;--line:#3f444b;--line-hi:#6a6f77;--ink:#f1ebde;--dim:#b9b1a1;--red:#d6463c;--gold:#e8b030;--wei:#d6463c;--wu:#4a90c2;--shu:#5c9a5a;--yuan:#b3984a;--ally:#4a90c2;--px:"Galmuri11","Galmuri9",monospace}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:15px/1.65 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;overflow-x:hidden}
@@ -151,7 +151,7 @@ img.spr{image-rendering:pixelated;display:block}
 .tug .rope i{display:block;height:100%}
 .shares{display:grid;gap:18px}.shr{display:grid;gap:6px}.shr+.shr{border-top:1px dashed var(--line);padding-top:14px}.sl{display:flex;justify-content:space-between;gap:12px;font-size:14px}.sl b{color:var(--gold);white-space:nowrap}.sl span{word-break:keep-all}
 .tug .rope .w{background:var(--side-b-fill)}.tug .rope .a{background:var(--side-a-fill)}
-.tug .rope::after{content:"";position:absolute;left:50%;top:-8px;bottom:-8px;width:3px;background:var(--gold)}
+.tug .rope::after{content:"";position:absolute;left:50%;top:-8px;bottom:-8px;width:3px;background:var(--ink)}
 .stepper{display:grid;gap:10px}
 .stepper .w{display:grid;grid-template-columns:5em auto;gap:10px;align-items:center;font-family:var(--px)}
 .stepper .ctl{display:inline-flex;align-items:center;border:2px solid var(--line)}
@@ -352,7 +352,7 @@ const duelHTML=()=>`<div class="arena"><div class="flags" id="fb">${flags(SB)}</
 /* 대화창 초상화가 있는 인물(한국어 이름 → assets/portraits/<id>.png). 규격: assets/PORTRAIT_BRIEF.md */
 const PORTRAITS={"기록관":"archivist","원소":"yuan-shao","조조":"cao-cao","주유":"zhou-yu","노숙":"lu-su","황개":"huang-gai","제갈량":"zhuge-liang","육손":"lu-xun","마량":"ma-liang","손권":"sun-quan","유비":"liu-bei",
  "순욱":"xun-yu","허유":"xu-you","장합":"zhang-he","관우":"guan-yu","조인":"cao-ren","왕보":"wang-fu","여몽":"lu-meng","관평":"guan-ping","위연":"wei-yan","사마의":"sima-yi","강유":"jiang-wei","양의":"yang-yi","연서":"yeonseo","사필":"sapil"};
-const pic=(who,cls="pt")=>PORTRAITS[who]?`<img class="${cls}" src="assets/portraits/${PORTRAITS[who]}.png?v=3" alt="">`:"";
+const pic=(who,cls="pt")=>PORTRAITS[who]?`<img class="${cls}" src="assets/portraits/${PORTRAITS[who]}.png?v=5" alt="">`:"";
 /* 이름 앞에 붙이는 작은 초상화. 그림이 없는 인물은 이름만 쓴다 */
 const mini=ko=>pic(ko,"mini");
 /* 초상화와 그 아래 이름. 대화창과 프롤로그가 함께 쓴다 */

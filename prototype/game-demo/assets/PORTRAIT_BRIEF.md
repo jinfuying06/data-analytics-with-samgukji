@@ -15,7 +15,7 @@
 
 16비트 RPG 상반신 초상화로, 어른스러운 얼굴 비율에 굵은 짙은 외곽선과 2~3단 셀 명암을 쓴다. 24명과 기록관(`archivist.png`)까지 모두 이 화풍이다. Figma 파일 '계책록 초상화'의 '초상화 v3 — 어른 화풍' 페이지에 원본이 있다.
 
-생성은 Figma `generate_image`, 모델 `gpt-image-2.5-flare`로 한다. 아래 프롬프트에서 `{세력색}`과 `Character:`만 인물마다 바꾼다. 세력색은 위 `deep crimson red`, 오 `royal blue and navy`, 촉 `forest green`, 원소군 `deep plum purple (dark, not pink)`이다.
+생성은 Figma `generate_image`, 모델 `gpt-image-2.5-flare`로 한다. 아래 프롬프트에서 `{세력색}`과 `Character:`만 인물마다 바꾼다. 세력색은 위 `deep crimson red`, 오 `royal blue and navy`, 촉 `forest green`, 원소군 `muted ochre yellow (dull, not bright gold, not olive green)`이다(2026-12-01 사용자 결정, 이전에는 자두색). 병사를 그릴 때도 갑옷의 주된 색을 같은 세력색으로 맞춘다. 아직 병사 그림은 없다.
 
 ```text
 16-bit retro RPG pixel art bust portrait, about 64x64 pixel grid upscaled with crisp hard square pixels, no anti-aliasing, no gradients, no blur. Every shape has a thick dark charcoal (#1b1b1f) pixel outline. Cel shading: 2-3 flat tones per material with a few bright highlight pixels. Large slightly chibi head filling the frame, head and shoulders only, slight three-quarter view facing right. Expressive face: thick angular dark eyebrows, small dark eyes with a single white highlight pixel, simple shaded nose, warm peach skin with orange-brown shadow. Muted rich palette around 24 colors with {세력색} as the main clothing color, warm browns and gold accents.
@@ -23,7 +23,7 @@ Character: {인물, 나이, 머리 장식, 수염, 옷, 대표 소품, 표정}
 Background: completely flat solid pure magenta #FF00FF, no shadow, no vignette. Do not use any magenta or pink on the character.
 ```
 
-처리는 `python scripts/portrait_from_jpg.py <원본> <저장 경로> 64`로 한다. 32색 이하로 줄이면 어두운 모자 주름이 뭉개진다. 보라 옷 인물은 안쪽의 진한 자홍을 지우는 단계가 옷에 구멍을 낸다. 이때는 그 기준을 순수 자홍(자홍도 200 이상)으로 높여 처리한다. 상반신은 화면 아래 끝까지 이어지므로 아래 모서리는 불투명해도 된다.
+처리는 `python scripts/portrait_from_jpg.py <원본> <저장 경로> 64`로 한다. 32색 이하로 줄이면 어두운 모자 주름이 뭉개진다. 2026-12-01에 원소·허유(노랑), 제갈량(흰옷에 초록 띠와 깃), 조인(무늬 없는 붉은 방패, 푸른 기 없는 회색 갑옷), 사필(회색 옷, 어느 세력과도 겹치지 않게)을 같은 프롬프트 틀로 다시 생성했다(Figma 노드 23:2~23:6). 원소와 허유는 생성한 노랑이 선명해서 옷 색만 색상 44도로 맞추고 채도를 78%로 낮췄다. 장식에 글자처럼 보이는 무늬가 생기면 다시 만든다. 보라 옷 인물은 안쪽의 진한 자홍을 지우는 단계가 옷에 구멍을 낸다. 이때는 그 기준을 순수 자홍(자홍도 200 이상)으로 높여 처리한다. 상반신은 화면 아래 끝까지 이어지므로 아래 모서리는 불투명해도 된다.
 
 ## 화풍 기준 v2 (2026-11-27, 이전)
 
@@ -49,7 +49,7 @@ No text, no logo, no border, no checkerboard.
 `config/sprite-agent/red-cliff-character-bible.json`에서 같은 id 항목을 읽고 따른다.
 
 - `colorPlan`, `silhouette`, `signature`, `face`, `avoid`
-- 세력색은 `factions`의 팔레트를 사용하고 머리·상체 두 구역 이상에서 반복한다. 위=적색·진홍, 오=남청·청색, 촉=녹색, 기타=독자색
+- 세력색은 `factions`의 팔레트를 사용하고 머리·상체 두 구역 이상에서 반복한다. 위=적색·진홍, 오=남청·청색, 촉=녹색, 원소군=탁한 황토빛 노랑, 기타=독자색
 - 바이블의 '초기 콘솔풍 전신·48×64' 규격은 전신 스프라이트용이므로, 이 초상화에서는 위 화풍 기준이 우선한다
 - 특정 삼국지 게임·애니메이션의 디자인을 복제하지 않는다
 

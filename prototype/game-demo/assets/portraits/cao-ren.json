@@ -9,5 +9,5 @@
  ],
  "background": "transparent",
  "status": "pass",
- "notes": "v3 어른 화풍(2026-11-30): Figma generate_image(gpt-image-2.5-flare), PORTRAIT_BRIEF v3 프롬프트, 자홍 배경 → scripts/portrait_from_jpg.py(64색). 위쪽 모서리 투명, 상반신은 아래 끝까지 이어짐. 인물 설정: 바이블대로 사각 어깨갑과 검푸른 탑방패, 짧은 중창."
+ "notes": "v3 어른 화풍(2026-12-01 다시 생성): Figma generate_image(gpt-image-2.5-flare), 노드 23:5, 자홍 배경 → scripts/portrait_from_jpg.py(64색). 위쪽 모서리 투명, 상반신은 아래 끝까지 이어짐. 인물 설정: 회색 투구와 어깨갑, 붉은 술과 옷, 무늬 없는 붉은 방패. 바이블의 검푸른 탑방패는 오나라 색과 헷갈려 사용자 결정으로 바꿈."
 }
