@@ -51,7 +51,11 @@
       return Math.max(0, Math.min(100, Math.round(i)));
     }
 
-    const verdict = i => i >= 65 ? `${B.sides.a.short}이 크게 앞섬` : i >= 45 ? "비슷함" : `${B.sides.b.short}이 앞섬`;
+    // 판정은 두 편에 같은 기준을 쓴다. 앞선 편의 몫이 57 이하면 비슷함, 65 이상이면 크게 앞섬
+    const verdict = i => {
+      const top = Math.max(i, 100 - i), s = (i > 50 ? B.sides.a : B.sides.b).short;
+      return top <= 57 ? "비슷함" : top >= 65 ? `${s}이 크게 앞섬` : `${s}이 앞섬`;
+    };
 
     // 편 a와 편 b의 점수 합계 (어느 편에도 없는 세력은 세지 않음)
     function lead(PP, r, w) {

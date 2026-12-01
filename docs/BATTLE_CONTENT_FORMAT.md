@@ -36,22 +36,24 @@
 window.CONTENT = {
   id: "red-cliff",
   saveKey: "gyechaek-zg",                    // localStorage 키
-  label: "『삼국지연의』 데이터 실험 01 · 赤壁",  // 타이틀 위 작은 글씨
-  mapTag: "赤壁 원정 지도",
   mission: "만약 제갈량이 조조의 편이었다면?",
-  chaptersLabel: "第四十三回 — 第五十回",
+  chaptersLabel: "『삼국지연의』 43–50회",
+  rule: { min: 1 },                        // 선택. 명단 기본 기준(기본 2회 이상). 명단 임무가 없는 전투는 이 기준으로 센다
   story: "프롤로그 요약 한 문단",
   storyNote: "『삼국지연의』 제43–50회의 이야기를 학습을 위해 요약했습니다.",
   vs: { a: ["손권", "유비"], b: ["조조"] },  // 프롤로그 대결 화면에 띄울 이름 패
   move: { label: "이야기 속 제갈량", from: "손권·유비 연합군", to: "조조군" },
   predictions: ["…", "…", "…"],           // 처음 짐작 3개
-  stages: [ /* 6개 */ {
-    short: "지도에 보일 짧은 이름",
+  stages: [ /* 전투마다 3~6개. 활동과 순서를 전투에 맞게 고른다 */ {
+    act: "roster",   // roster·average·weights·sensitivity·source·whatif·timeline·network·classify
+    tool: "brush",   // 완료하면 얻는 도구(엔진 TOOLS, assets/tools/<키>.png). 한 전투 안에서 겹치지 않게
+    short: "임무 목록에 보일 짧은 이름",
     q: "임무 제목(질문)",
     concept: ["분석 개념 이름", "설명"],
     why: "이 임무가 마지막 실험과 어떻게 이어지는지",
     say: ["말하는 사람(한국어)", "소속", "한자 한 글자", "대사"],
     check: { q, opts: [3개], ok: 정답 번호, good: "맞을 때 설명", bad: "틀릴 때 힌트" }
+                                           // good·bad 대신 why: [보기마다 설명]도 됨. say에 기록관은 쓰지 않는다
   }],
   q1: {
     title: "활동 1 제목",
@@ -70,30 +72,30 @@ window.CONTENT = {
         ask: { opts: [3개], ok, good, bad }, named: "…",
         ev: "{n}의 '{ind}' {v}회는 …" },        // 완료 창에 남는 기록. n=인물, ind=지표, v=횟수
   q6: { mover: "諸葛亮", to: "wei" | null,          // null이면 명단에서 빼기
-        moveButton: "⚑ 제갈량을 조조 편으로 옮기기", tokenLabel: "제갈량",
-        baseNote: "지금 기록대로 계산했다는 설명(보너스 포함)",
+        moveButton: "제갈량을 조조 편으로 옮기기", tokenLabel: "제갈량",
+        did: "제갈량을 옮기고",              // 결과 줄 이름: "제갈량을 옮기고, " + design.envShort
+        baseNote: "보너스 설명(명단·점수 설명은 엔진이 붙임)",
         movedNote: "옮긴 뒤 설명", askTitle: "두 번째 가정을 묻는 제목",
         env: { label: "보너스는 환경 조건이라는 보기", note: "…" },
         follow: { label: "보너스가 그 사람을 따라간다는 보기", note: "…" },
-        named: "{e}{ve}{z}{vz}를 쓰는 결론 문장",  // e=env 가정 지수, z=follow 가정 지수, ve/vz: 판정
+        named: "{e}{ve}{z}{vz}를 쓰는 결론 문장",  // {base}{e}{z}는 "조조군 32 : 68 연합군" 꼴로 들어간다. ve/vz: 판정
         ev: "기록대로 {base} → … {e} · … {z}"      // 완료 창에 남는 기록
   },
-  report: { result: "기록대로 {base} → … {e} · … {z}",
-            interpret: "{moved}…{ve}…{vz}… 해석 문장",
+  report: { interpret: "{moved}…{ve}…{vz}… 해석 문장",
             movedLean: "옮기면(빼면) 지수가 내려갈 때 {moved} 자리에 들어갈 말" }
 };
 ```
 
-판정 문구는 엔진이 `sides.a.short`, `sides.b.short`로 만든다(65 이상 '○○이 크게 앞섬', 45 미만 '○○이 앞섬', 그 사이 '비슷함').
+`q1`~`q5`는 그 활동(roster·average·weights·sensitivity·source)을 쓰는 전투에만 적는다. `weights`는 `q5`가 없으면 `q3.indicator`가 필요하다. `q6`과 `design`은 모든 전투에 있어야 한다.
+
+판정 문구는 엔진이 `sides.a.short`, `sides.b.short`로 만든다. 두 편에 같은 기준을 쓴다(앞선 편의 몫이 57 이하 '비슷함', 58~64 '○○이 앞섬', 65 이상 '○○이 크게 앞섬'). 화면 문구에 '지수'라는 말이나 어느 편인지 모를 숫자 하나를 쓰지 않는다(테스트가 확인).
 - `q5.evidAt`: 원문 문단을 EVID_ALL[person][indicator]의 몇 번째로 보여 줄지(선택). 없으면 그 지표가 나온 가장 짧은 번역 문단(EVID).
 
-## 3. 의뢰 (`CONTENT.requests`)
+## 3. 추가 질문 (`CONTENT.requests`)
 
-임무 6개를 마치면 원정 지도 아래 '질문 사다리'가 열린다. 그 전에는 사다리를 보여 주지 않는다. 종류는 `type: "compare"`(적벽 '정사로 센다면?'), `type: "classify"`(이릉 '불' 문단 나누기), `type: "timeline"`(관도 소속 타임라인), `type: "network"`(번성 관계망). 뒤의 셋은 4장 끝에 적는다.
+임무를 모두 마치면 질문 사다리에서 열린다. 종류는 `type: "compare"`(적벽 '정사로 센다면?') 하나다. 마치면 얻는 도구는 `tool`에 적는다.
 
-- `unlock`: 사다리가 열리는 순간 나오는 인물 대사 배열 `[[이름, 세력·직함, 한자 한 글자, 대사], …]`. 의뢰나 설계가 있으면 필수(테스트). ★★ 질문을 낸 인물이 자기 말투로 다음 할 일을 예고한다([CHARACTER_VOICE.md](CHARACTER_VOICE.md)).
-- 튜토리얼 전투(연표의 `first`)에서는 프롤로그가 끝날 때 한 번, ★★·★★★을 '임무 완료 후 공개'로 가린 예고 장면을 보여 준다(`S.teased`). 열림 장면은 `S.unlocked`로 한 번만 나온다.
-
+- `unlock`: 새로운 질문이 열릴 때 나오는 인물 대사 배열 `[[이름, 세력·직함, (쓰지 않음), 대사], …]`. 추가 질문이나 설계가 있으면 필수(테스트).
 - `guessPeople`: 짐작 후보(한자 이름). `cards`: 원문 카드 `{src, who, say, ko, zh?}`. 정사 문장은 `jeongsa_sentences`에서 찾은 원문과 직접 한 번역을 적는다.
 - `check`: `{q, opts, ok, why[보기마다 설명]}`. 정답을 고른 뒤에도 다른 보기를 눌러 이유를 볼 수 있다.
 - `conclusion`: `{who}{a}{b}{lens}` 자리표시. `who`는 연의 쪽 몫이 가장 크게 늘어난 사람.
@@ -103,14 +105,13 @@ window.CONTENT = {
 
 `{title, q, intro:[화자,소속,한자,대사], condTitle, env, follow, envShort, followShort, limit}`. `env`/`follow`는 보너스 조건의 두 보기(엔진의 `allyIndex` env/zg), `*Short`는 문장 속에 들어갈 짧은 꼴("바람을 날씨로 볼 때"), `limit`은 결론에 고를 수 있는 한계 문장. 후보 인물은 지금 명단에서 점수가 높은 12명을 엔진이 고른다.
 
-### 분류하기 의뢰 (`type: "classify"`)
+## 5. 고유 활동 (본 임무)
 
-`{person, indicator, keep, cats:[[키, 이름]...], cards:[{ch, zh, ko, ans:[정답 키...], why}], others:{인물: 고친 수}, othersNote, check, conclusion, named, outro, reward}`. 카드 수는 그 인물의 그 지표 문단 수와 같아야 한다(테스트가 확인). 학습자가 고른 분류 중 `keep`만 세어 그 인물의 지표 숫자를 바꾸고, `others`의 숫자도 바꿔 지수를 다시 계산한다. `conclusion` 자리표시: `{mine}{other}{before}{after}`. 숫자 뒤에 조사가 붙지 않게 괄호로 쓴다.
+짐작 질문과 결과, `named: [이름, 설명]`, 완료 창에 남는 `ev`를 함께 적는다. 확인 문제는 `stages[].check`에 둔다.
 
-### 소속 타임라인 의뢰 (`type: "timeline"`)
+- **`CONTENT.classify`** (`act: "classify"`, 이릉): `{line, person, indicator, keep, cats, cards:[{ch, zh, ko, ans:[정답 키...], why}], others:{인물: 고친 수}, othersNote, ev, named}`. 카드 수는 그 인물의 그 지표 문단 수와 같아야 한다. 모두 알맞게 나눠야 결과가 열리고, 나눈 숫자로 뒤 임무를 계산한다. `ev` 자리표시: `{mine}{other}{before}{after}`.
+- **`CONTENT.timeline`** (`act: "timeline"`, 관도·오장원): `{guessOpts, words:{guess, find, cut, early, late, split, pre, post, before, after, note}, cards:[{n, from, at:[회, 문단], why} | {n, drop: true, at, why}], ev, named}`. `from` 카드(관도)는 넘어간 첫 문단을 찾아 문단 수로 견주고, 뒤 임무의 점수도 나눠 센다. 자리표시 `{a0}{b0}{a1}{b1}{d0}{d1}`(a·b 편의 문단 수와 차이, 0은 나누기 전). `drop` 카드(오장원)는 그 문단 뒤를 빼고 두 진영의 몫으로 견준다. 자리표시 `{before}{after}{dropped}`. 인물은 battles.json의 `timeline`에 있어야 한다(`PARAS`).
+- **`CONTENT.network`** (`act: "network"`, 번성): `{guessQ, guessOpts, cats, cards:[{n, ans, fact, why, hint}], ev, named}`. battles.json의 `network` 인물과 함께 나온 횟수(`TIES`)를 선 굵기로 그린다. `cats`의 첫 키가 '그 인물의 편'이다. 자리표시: `{top5}{ally5}{allyNames}`와 `cats`의 키.
 
-`{title, sub, line, intro, words, cards:[{n, from, at:[회, 문단], why} | {n, drop: true, at, why}], check, conclusion, named, outro, reward}`. 사람마다 등장 문단을 순서대로 보여 주고, 학습자가 기준 문단을 고른다. `from` 카드는 넘어간 첫 문단(관도), `drop` 카드는 숨을 거둔 문단이고 그 뒤 문단을 빼고 센다(오장원). `words`는 화면 문구 `{guess({base}), find, cut, early, late, split, pre, post, before, after, note}`. 세 사람 모두 맞히면 그 문단 앞은 `from` 세력, 뒤는 지금 소속으로 나눠 지수를 다시 계산한다(`Core.split`). 문단 목록은 battles.json의 `timeline`에 적은 사람만 데이터 파일의 `PARAS`로 나온다(테스트가 `at` 문단이 있는지, 문단 합이 지표 숫자와 같은지 확인). `conclusion` 자리표시: `{before}{after}{vb}{va}{moved}{dropped}`(moved = 상대 편으로 넘어간 점수, dropped = 빠진 점수).
+새 전투는 `BATTLE_LIST`(index.html)에 일어난 해 순서로 넣고 `n`(임무 수)과 `x`(추가 질문 수)를 내용 파일과 맞춘다.
 
-### 관계망 의뢰 (`type: "network"`)
-
-`{title, sub, line, intro, guessQ, guessOpts:[[키, 보기]...], cats:[[키, 이름]...], cards:[{n, ans, fact, why, hint}], check, conclusion, named, outro, reward}`. battles.json의 `network` 인물과 같은 문단에 나온 횟수(데이터 파일의 `TIES`, 회차별)를 연결선 굵기로 그리고, 학습자가 카드마다 실제 관계(`cats`)를 붙인다. 모두 맞히면 관계별로 연결 수를 더한다. `cats`의 첫 키가 '그 인물의 편'이다. `conclusion` 자리표시: `{top5}{ally5}{allyNames}`와 `cats`의 키마다 그 관계의 연결 수.

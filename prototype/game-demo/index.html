@@ -20,7 +20,7 @@ h1,h2,h3{margin:0}
 .box{background:var(--card);border:2px solid var(--line);box-shadow:4px 4px 0 #000;padding:20px 22px}
 .box.gold{border-color:var(--gold)}.box.red{border-color:var(--line-hi)}
 .tag{font-size:13px;font-weight:700;color:var(--gold)}
-.logo{font-family:var(--px);font-weight:700;color:var(--gold);text-shadow:4px 4px 0 #000;line-height:1.15}
+.logo{word-break:keep-all;font-family:var(--px);font-weight:700;color:var(--gold);text-shadow:4px 4px 0 #000;line-height:1.15}
 .dim{color:var(--dim)}
 .num{font-family:var(--px);font-variant-numeric:tabular-nums}
 .btn{font-family:var(--px);background:var(--gold);color:#1a1205;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:10px 18px;font-size:15px;text-decoration:none;display:inline-block}
@@ -37,15 +37,14 @@ img.spr{image-rendering:pixelated;display:block}
 
 /* 대화창 */
 .dlg{position:relative;padding:14px 20px 22px;min-height:88px;cursor:pointer}
-.dlg .who{font-size:13px;font-weight:700;color:var(--gold);margin-bottom:4px}
 .dlg .say{font-size:16px;min-height:1.6em}
 .dlg .more{position:absolute;right:14px;bottom:10px;width:12px;height:8px;background:var(--gold);animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:0}}
-.talk{display:grid;grid-template-columns:132px 1fr;gap:18px;align-items:end}
-.face{aspect-ratio:1;display:grid;place-items:center;padding:0;overflow:hidden;background:#1b2530;font-family:var(--px);font-size:52px;color:var(--ink)}
-.face img{width:160%;max-width:none}
+.talk{display:grid;grid-template-columns:132px 1fr;gap:18px;align-items:start}.talk .dlg{min-height:132px}
+.fig{margin:0;text-align:center}.fig figcaption{margin-top:8px;font-weight:700;font-size:14px;color:var(--gold);line-height:1.35;word-break:keep-all}.fig figcaption span{display:block;font-weight:400;font-size:12px;color:var(--dim)}
+.mini{width:36px;height:36px;border:2px solid var(--line);background:#1b2530;image-rendering:pixelated;vertical-align:middle;flex:none}
+.face{aspect-ratio:1;display:grid;place-items:center;padding:0;overflow:hidden;background:#1b2530}
 .face img.pt{width:100%;max-width:100%;image-rendering:pixelated}
-.pcard .pt{width:64px;height:64px;border:2px solid var(--line);image-rendering:pixelated}
 
 /* 타이틀 */
 .title{display:grid;align-items:center;min-height:82vh;max-width:820px;margin:0 auto}
@@ -54,23 +53,25 @@ img.spr{image-rendering:pixelated;display:block}
 
 /* HUD */
 .hud{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.hnav{display:flex;gap:8px;margin-right:auto}.hnav button{background:var(--card);border:2px solid var(--line);padding:7px 12px;font-size:13px;font-weight:700;min-height:40px}.hnav button:hover{border-color:var(--line-hi)}
+.hnav button:focus-visible,.mrow:focus-visible,.hud .logo:focus-visible{outline:3px dashed var(--gold);outline-offset:3px}
 .hud .logo{font-size:26px;text-shadow:3px 3px 0 #000;background:none;border:0;padding:0}
 .stats{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;align-items:center}
 .bar{display:inline-block;width:130px;height:12px;border:2px solid var(--line);vertical-align:middle;margin-left:6px;background:#000}
 .bar i{display:block;height:100%;background:var(--gold);transition:width .4s steps(6)}
 .tools{display:inline-flex;gap:4px}
-.tl{display:inline-grid;place-items:center;width:26px;height:26px;border:2px solid var(--line);font-family:"Noto Serif KR","Batang",serif;font-size:14px;opacity:.3}
-.tl.on{opacity:1;border-color:var(--gold);color:var(--gold);background:#000}
-.tool-get{display:flex;gap:12px;align-items:center;justify-content:center;margin:10px 0 0}
-.tool-get .tl{width:44px;height:44px;font-size:24px}
+.tl{width:30px;height:30px;object-fit:contain;image-rendering:pixelated;flex:none}.tl:not(.on){filter:brightness(0) invert(.35)}
+.tl.get{display:block;width:168px;height:168px;margin:8px auto 4px;animation:get .6s steps(8) both}
+@keyframes get{from{opacity:0;transform:translateY(-50px) scale(.5)}70%{opacity:1;transform:scale(1.12)}}
+.tool-get{display:flex;gap:14px;align-items:center}.tool-get .tl{width:72px;height:72px}
 .skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:10px;padding:0;list-style:none}
 .skills li{display:flex;gap:10px;align-items:center}
-.skills .tl{width:36px;height:36px;font-size:20px;flex:none}
+.skills .tl{width:48px;height:48px}
 
 /* 프롤로그 */
 .vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;text-align:center}
-.vs .side{display:grid;justify-items:center;gap:6px;font-family:var(--px)}
-.vs .side img{width:min(260px,100%)}
+.vs .side{display:grid;justify-items:center;gap:8px;font-family:var(--px)}
+.vs .fig{width:84px}.vs .flags{width:100%}
 .vs .vsmark{font-family:var(--px);font-size:34px;color:var(--gold);text-shadow:3px 3px 0 #000}
 .flip{transform:scaleX(-1)}
 .opts{display:grid;gap:10px}
@@ -83,32 +84,29 @@ img.spr{image-rendering:pixelated;display:block}
 .move{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;text-align:center;font-family:var(--px)}
 .move b{display:block;font-size:18px;margin-top:4px}
 
-/* 지도 */
-.map{position:relative;padding:26px 22px 22px}
-.map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.nodes{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;height:190px}
-.node{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:13px;color:var(--dim)}
-.node .sq{position:relative;z-index:1;width:30px;height:30px;background:var(--line);border:3px solid #000;box-shadow:3px 3px 0 #000}
-.node.now .sq{background:var(--gold);animation:bob 1s steps(2) infinite}
-.node.clear .sq{background:var(--ink)}
-.node.lock{cursor:not-allowed;opacity:.45}
-.node.now,.node.clear{color:var(--ink)}
-.node:focus-visible .sq{outline:3px dashed var(--gold);outline-offset:5px}
-@keyframes bob{50%{transform:translateY(-4px)}}
+/* 임무 목록 */
+.mlist{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.mrow{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;text-align:left;background:transparent;border:2px solid var(--line);padding:10px 14px}
+.mrow .tl{width:44px;height:44px}.mrow b{display:block;font-size:16px;word-break:keep-all}.mrow .dim{font-size:12px}
+.mrow.now{border-color:var(--gold)}.mrow.lock{cursor:not-allowed}.mrow.lock b{color:var(--dim)}.mrow:not(.lock):hover{background:#20242a}
+.badge{font-size:12px;font-weight:700;padding:3px 9px;border:2px solid var(--line);color:var(--dim);white-space:nowrap}
+.badge.clear,.badge.done{background:var(--ink);border-color:var(--ink);color:#111}.badge.now,.badge.doing{border-color:var(--gold);color:var(--gold)}.badge.fresh{background:var(--gold);border-color:var(--gold);color:#111;animation:blink2 1.2s steps(2) infinite}
+@keyframes blink2{50%{box-shadow:0 0 0 4px rgba(232,176,48,.35)}}
 
 /* 임무 공통 */
-.qhead h1{font-family:var(--px);font-size:clamp(22px,3.2vw,34px);color:var(--ink);text-shadow:3px 3px 0 #000;margin:8px 0 10px;line-height:1.35}
-.concept{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline}
+.qhead h1{font-family:var(--px);font-size:clamp(22px,3.2vw,34px);color:var(--ink);text-shadow:3px 3px 0 #000;margin:8px 0 0;word-break:keep-all;line-height:1.35}
+.concept{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:baseline}
 .concept b{color:var(--gold)}
 .mission{font-size:13px;color:var(--dim)}
 .step{display:grid;gap:12px}
 .step>h2{font-family:var(--px);font-size:17px;display:flex;gap:10px;align-items:center}
-.step>h2 .sno{background:var(--gold);color:#111;padding:2px 8px;font-size:12px}
+.step>h2 .sno{white-space:nowrap;flex:none;background:var(--gold);color:#111;padding:2px 8px;font-size:12px}
 .named{border-color:var(--gold)}
 .named .tag{color:#111;background:var(--gold);padding:2px 8px;display:inline-block}
 .named h3{font-family:var(--px);font-size:18px;margin:10px 0 6px;color:var(--gold)}
 .named p{margin:0}
 .big{font-family:var(--px);font-size:28px}
+.note a{color:var(--ink)}
 .note{color:var(--dim);font-size:14px;margin:8px 0 0}
 .fb{margin:10px 0 0;padding:10px 14px;border-left:4px solid var(--gold);background:rgba(232,176,48,.08)}
 .fb.bad{border-color:var(--line-hi);background:rgba(255,255,255,.04)}
@@ -132,7 +130,7 @@ img.spr{image-rendering:pixelated;display:block}
 .side-n.b{border-color:var(--side-b)}.side-n.a{border-color:var(--side-a)}
 .side-n b{font-family:var(--px);font-size:34px}
 .seg{display:inline-flex;border:2px solid var(--line)}
-.seg button{border:0;background:transparent;padding:6px 10px;font-size:13px}
+.seg button{word-break:keep-all;border:0;background:transparent;padding:6px 10px;font-size:13px}
 .seg button[aria-pressed="true"]{background:var(--ink);color:#111}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{padding:6px 8px;font-size:13px;background:transparent;border:2px solid var(--line);border-bottom:6px solid var(--c)}.chips button[aria-pressed="true"]{outline:2px solid var(--gold);outline-offset:1px}
 
@@ -150,7 +148,8 @@ img.spr{image-rendering:pixelated;display:block}
 .tug .nums{display:flex;justify-content:space-between;font-family:var(--px);font-size:14px}
 .tug .nums b{font-size:22px}
 .tug .rope{display:flex;height:26px;border:3px solid var(--line);background:#000;position:relative}
-.tug .rope i{display:block;height:100%;transition:width .5s steps(10)}
+.tug .rope i{display:block;height:100%}
+.shares{display:grid;gap:18px}.shr{display:grid;gap:6px}.shr+.shr{border-top:1px dashed var(--line);padding-top:14px}.sl{display:flex;justify-content:space-between;gap:12px;font-size:14px}.sl b{color:var(--gold);white-space:nowrap}.sl span{word-break:keep-all}
 .tug .rope .w{background:var(--side-b-fill)}.tug .rope .a{background:var(--side-a-fill)}
 .tug .rope::after{content:"";position:absolute;left:50%;top:-8px;bottom:-8px;width:3px;background:var(--gold)}
 .stepper{display:grid;gap:10px}
@@ -179,38 +178,17 @@ img.spr{image-rendering:pixelated;display:block}
 blockquote.ev{margin:12px 0 0;padding:14px 16px;border:2px dashed var(--line);background:#0a0b0d;font-size:15px;line-height:1.8}
 .kw{color:#111;background:var(--gold);padding:0 2px}
 
-/* 6: 전장 */
-.arena{display:grid;grid-template-columns:1fr 1.4fr 1fr;align-items:end;gap:8px;text-align:center}
-.arena img{width:100%;max-width:240px;margin:0 auto}
-.arena .lbl{font-size:13px;font-weight:700}
-.gauge{display:grid;gap:8px}
-.gauge .head{display:flex;justify-content:space-between;align-items:baseline}
-.gauge .v{font-family:var(--px);font-size:40px;color:var(--gold)}
-.gauge .verd{font-family:var(--px)}
-.gauge .trk{position:relative;height:26px;border:3px solid var(--line);background:linear-gradient(90deg,rgba(79,127,214,.35),transparent 45%,transparent 55%,rgba(217,80,63,.35))}
-.gauge .pin{position:absolute;top:-10px;width:8px;height:40px;background:var(--gold);border:2px solid #000;transform:translateX(-50%);transition:left .7s steps(14)}
-.gauge .mid{position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--line);opacity:.5}
-.gauge .ghost{position:absolute;top:2px;width:6px;height:16px;background:var(--dim);transform:translateX(-50%)}
-.gauge .sc{display:flex;justify-content:space-between;font-size:12px;color:var(--dim)}
-
-/* 한자 이름 패와 깃발 (인물 그림 대신) */
-.hz{display:inline-grid;place-items:center;font-family:"Noto Serif KR","Batang",serif;font-weight:700;font-size:18px;padding:4px 8px;border:3px solid var(--line);background:#0a0b0d;color:var(--ink);box-shadow:3px 3px 0 #000;letter-spacing:.06em;line-height:1.1}
-.hz.wei{border-color:var(--wei)}.hz.wu{border-color:var(--wu)}.hz.shu{border-color:var(--shu)}.hz.yuan{border-color:var(--yuan)}
-.hz.big{width:100%;height:100%;border:0;box-shadow:none;background:transparent;font-size:clamp(26px,3.4vw,40px);writing-mode:vertical-rl;padding:0}
-.face:has(.hz.wei){background:#2a1214}.face:has(.hz.wu){background:#10202e}.face:has(.hz.shu){background:#132219}.face:has(.hz.yuan){background:#21162a}
-.pcard .hz{justify-self:start}
-.flags{display:flex;justify-content:center;gap:4px;transition:opacity .3s}
-.flag{width:100%;min-width:0;max-width:200px;image-rendering:pixelated;display:block}
-.flags .flag+.flag{margin-left:-8%}.flag.txt{width:76px;min-width:auto;aspect-ratio:1;display:grid;place-items:center;background:var(--c);border:4px solid #000;box-shadow:inset 0 0 0 4px rgba(0,0,0,.25);font-family:"Noto Serif KR","Batang",serif;font-weight:700;font-size:40px;color:#f1ebde;text-shadow:3px 3px 0 #000;margin:0 auto}
-.flags.win{animation:rally .4s steps(2) 3}
-.flags.lose{opacity:.45;filter:grayscale(.6)}
-@keyframes rally{50%{transform:translateY(-8px) scale(1.04)}}
-.vs .side .flag{max-width:180px}
-.arena .flags .flag{max-width:130px}
+/* 두 진영 깃발: 세력 수와 상관없이 깃발 하나의 크기는 같고, 앞서는 쪽이 크고 밀리는 쪽이 작다 */
+.arena{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:520px;margin:0 auto 8px}
+.flags{display:flex;justify-content:center;align-items:end;transform-origin:50% 100%;transition:transform .4s steps(6),opacity .4s}
+.flag{width:min(50%,120px);aspect-ratio:1;object-fit:cover;flex:none;image-rendering:pixelated;display:block}
+.flag.txt{display:grid;place-items:center}.flag.txt b{display:grid;place-items:center;height:52%;aspect-ratio:1.2;background:var(--c);border:3px solid #000;font-family:var(--px);font-size:clamp(20px,4vw,34px);color:#f1ebde;text-shadow:2px 2px 0 #000}
+.flags.win{transform:scale(1.15);animation:rally .4s steps(2) 3}
+.flags.lose{transform:scale(.62);opacity:.6;filter:grayscale(.5)}
+@keyframes rally{50%{transform:translateY(-6px) scale(1.2)}}
 .zg-token{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:14px}
-.zg-token .hz{border-color:var(--side-a);transition:transform .6s steps(6)}
-.zg-token.to-b .hz{border-color:var(--side-b);animation:hop .6s steps(3)}.zg-token.to-out .hz{border-color:var(--line);opacity:.5;animation:hop .6s steps(3)}
-.reqs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:10px}
+.zg-token .mini{width:56px;height:56px}
+.zg-token.to-b .mini{animation:hop .6s steps(3)}.zg-token.to-out .mini{opacity:.45;filter:grayscale(1);animation:hop .6s steps(3)}
 .pair{display:grid;grid-template-columns:128px 1fr 100px;gap:4px 10px;align-items:center;width:100%;text-align:left;background:transparent;border:2px solid var(--line);padding:8px 10px;color:var(--ink);margin:0 0 6px;font:inherit;cursor:pointer}
 .pair:hover{background:#20242a}.pair .bars2{display:grid;gap:4px}.pair .t{height:10px;background:#2a2e34;position:relative}.pair .t i{display:block;height:100%}
 .pair .d{font-size:13px;color:var(--dim);text-align:right}.pair.ok{border-color:var(--gold)}.pair.no{border-style:dashed}
@@ -222,56 +200,64 @@ blockquote.ev{margin:12px 0 0;padding:14px 16px;border:2px dashed var(--line);ba
 .choice b{font-family:var(--px);font-size:16px}.choice span{display:block;font-size:13px;color:var(--dim)}
 .choice:hover,.choice:focus{border-color:var(--gold);outline:none}
 .choice:hover::before,.choice:focus::before{content:"▶";position:absolute;left:9px;top:9px;color:var(--gold);animation:blink 1s steps(2) infinite}
-/* 연표: 전투를 일어난 해 순서로 */
-.chron{list-style:none;margin:16px 0 6px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:12px;position:relative}
-.chron::before{content:"";position:absolute;left:6%;right:6%;top:58px;border-top:3px dashed var(--line)}
-.cnode{position:relative;width:100%;display:grid;justify-items:center;gap:2px;background:var(--card);border:2px solid var(--line);padding:10px 6px}
-.cnode .yr{font-family:var(--px);font-size:13px;color:var(--dim)}.cnode .hz{font-family:var(--px);font-size:28px;line-height:1.3;color:var(--ink)}
-.cnode .nm{font-size:13px}.cnode .st{font-size:12px;color:var(--gold);min-height:1.5em}
-.cnode.sealed{border-style:dashed}.cnode.sealed .hz,.cnode.sealed .nm{color:#5b6068}.cnode.sealed .st{color:var(--dim)}
+/* 전투 고르기: 일어난 해 순서로 */
+.chron{list-style:none;margin:16px 0 6px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:12px}
+.cnode{position:relative;width:100%;height:100%;display:grid;justify-items:center;gap:4px;background:var(--card);border:2px solid var(--line);padding:14px 8px}
+.cnode .yr{font-family:var(--px);font-size:13px;color:var(--dim)}.cnode .nm{font-family:var(--px);font-size:18px}.cnode .st{font-size:12px;color:var(--gold);word-break:keep-all}
+.cnode.clear .st{color:var(--ink)}.cnode.sealed{border-style:dashed}.cnode.sealed .nm,.cnode.sealed .st{color:var(--dim)}
 .cnode[aria-pressed="true"]{border-color:var(--gold);box-shadow:4px 4px 0 #000;transform:translateY(-4px)}
 .cnode:focus-visible{outline:3px dashed var(--gold);outline-offset:4px}
 /* 시스템 문구: 인물의 말이 아닌 안내. 점선으로 나누고 작은 회색 글씨로 */
 .sys{color:var(--dim);font-size:13px;margin:10px 0 0;padding-top:8px;border-top:1px dashed var(--line)}.sys:empty{display:none}
 .dlg.chat{cursor:default}.dlg.chat .row{margin-top:12px}
 @media (hover:none){.keyhint{display:none}}
-/* 사다리 예고·열림 */
-.pcard.lit{border-color:var(--gold)}
-.pcard.sealed{border-style:dashed;opacity:.75}.pcard.sealed .tag{color:var(--dim)}
-.seal{font-family:var(--px);font-size:15px;color:var(--dim);word-break:keep-all}
-.pcard.unseal{border-color:var(--gold);animation:unseal .7s steps(6) both}.pcard.unseal+.pcard.unseal{animation-delay:.5s}
-@keyframes unseal{from{opacity:0;transform:scale(.7)}}
+/* 질문 사다리: 세로로 오르는 계단. 완료는 차분하게, 새 질문은 금색으로 */
+.ladder{list-style:none;margin:14px 0 0;padding:0}
+.lstep{display:grid;grid-template-columns:40px 1fr;gap:14px;position:relative;padding-bottom:18px}.lstep:last-child{padding-bottom:0}
+.lstep:not(:last-child)::before{content:"";position:absolute;left:18px;top:40px;bottom:0;border-left:4px solid var(--line)}.lstep.done:not(:last-child)::before{border-color:var(--ink)}
+.lno{width:40px;height:40px;display:grid;place-items:center;font-family:var(--px);border:3px solid var(--line);background:#000}
+.lstep.done .lno{background:var(--ink);border-color:var(--ink);color:#111}.lstep.fresh .lno{background:var(--gold);border-color:var(--gold);color:#111}.lstep.doing .lno{border-color:var(--gold);color:var(--gold)}
+.lbody{border:2px solid var(--line);padding:12px 16px;min-width:0}.lbody h3{font-family:var(--px);font-size:18px;margin:6px 0;word-break:keep-all}.lbody p{margin:0 0 12px;font-size:14px}.lbody>p:last-child{margin:0}
+.lstep.done .lbody h3,.lstep.done .lbody p{color:var(--dim)}.lstep.fresh .lbody,.lstep.doing .lbody{border-color:var(--gold)}.lstep.fresh .lbody{background:rgba(232,176,48,.1);box-shadow:4px 4px 0 #000}
+.reveal .lstep.fresh{animation:unseal .7s steps(6) .4s both}.reveal .lstep.fresh+.lstep.fresh{animation-delay:1s}
+@keyframes unseal{from{opacity:0;transform:translateY(16px)}}
+.nextb{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}.nextb h3{font-size:18px;margin-top:4px}
+/* 도구 모으기 장면: 하나씩 나타난 뒤(--k) 다 같이 책으로 들어간다(--t) */
+.gather{text-align:center}.ring{position:relative;width:min(320px,100%);height:320px;margin:10px auto;cursor:pointer}
+.gbook{position:absolute;left:50%;top:50%;width:104px;margin:-52px 0 0 -52px;image-rendering:pixelated;animation:glow .5s steps(4) calc(var(--t) + .5s) 2}
+.gt{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;transform:translate(var(--x),var(--y));animation:pin .4s steps(6) calc(var(--k)*.45s) backwards,suck .6s steps(8) var(--t) forwards}
+.gt .tl{width:72px;height:72px}.gather.end .ring{height:130px}.gather.end .gt{display:none}.gather.end .gbook{animation:glow .5s steps(4) 2}
+.gather #gdone .tl{width:44px;height:44px}
+@keyframes pin{from{opacity:0;transform:translate(var(--x),calc(var(--y) - 40px)) scale(.4)}}
+@keyframes suck{to{opacity:0;transform:translate(0,0) scale(.2)}}
+@keyframes glow{50%{transform:scale(1.2);filter:drop-shadow(0 0 14px var(--gold))}}
 @keyframes hop{50%{transform:translateY(-12px)}}
-.clear-pt{width:160px!important;border:3px solid var(--line);margin:4px auto}
 
 /* 확인 문제 */
 .quiz h2{font-family:var(--px);font-size:16px;margin:6px 0 12px}
 
 /* 결과 창 */
-.pop{position:fixed;inset:0;display:grid;place-items:center;z-index:5;background:rgba(0,0,0,.6);padding:16px}
+.pop{position:fixed;inset:0;overflow:auto;display:grid;place-items:center;z-index:5;background:rgba(0,0,0,.6);padding:16px}
 .pop .box{text-align:center;padding:28px 32px;max-width:520px}
-.pop .logo{font-size:52px}
-.pop img{width:220px;margin:0 auto}
 .report{display:grid;gap:16px}
 .report ol{margin:0;padding-left:1.4em;display:grid;gap:8px}
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .cmp>div{border:3px solid var(--line);padding:14px}
-.cmp b{font-family:var(--px);display:block;font-size:17px;margin-top:4px}
+.cmp>div>b{font-family:var(--px);display:block;font-size:17px;margin-top:4px}
 
 @media (max-width:760px){
  .title{min-height:auto;padding-top:12px}
- .chron{grid-template-columns:1fr}.chron::before{display:none}
- .cnode{grid-template-columns:40px 92px 1fr;justify-items:start;align-items:center;text-align:left;padding:6px 10px}.cnode .hz{font-size:22px;white-space:nowrap}.cnode .st{grid-column:3;letter-spacing:-.4px;word-break:keep-all}.cnode[aria-pressed="true"]{transform:translateX(6px)}
+ .chron{grid-template-columns:1fr;gap:8px}
+ .cnode{grid-template-columns:52px 1fr;justify-items:start;align-items:center;text-align:left;padding:10px 12px}.cnode .yr{grid-row:span 2}.cnode[aria-pressed="true"]{transform:translateX(4px)}
+ .hud{gap:10px}.hnav{margin:0}.hnav button{padding:7px 10px}.stats{width:100%;justify-content:space-between;gap:8px}.tl{width:26px;height:26px}
+ .box:not(.face){padding:16px}.vs{gap:4px}.vs .fig{width:60px}.vs .vsmark{font-size:22px}.vs .row{gap:6px}.lstep{grid-template-columns:32px 1fr;gap:10px}.lno{width:32px;height:32px}.lstep:not(:last-child)::before{left:14px;top:32px}
+ .pair{grid-template-columns:1fr 1fr}.pair .d{grid-column:1/-1;text-align:left}
  .pcards{grid-template-columns:1fr 1fr}
  .friends,.cols,.cmp,.kcount{grid-template-columns:1fr}
- .nodes{grid-template-columns:repeat(3,1fr);height:auto;row-gap:24px}
- .map svg{display:none}
- .node{padding-top:0!important}
  .kcount{grid-template-columns:repeat(3,1fr)}
- .talk{grid-template-columns:80px 1fr}.face{font-size:32px}
- .bar{width:80px}
+ .talk{grid-template-columns:88px 1fr;gap:12px}.talk .dlg{min-height:88px;padding:12px 14px 20px}
+ .bar{width:64px}
  .waffle{grid-template-columns:repeat(18,1fr)}
- .arena{grid-template-columns:1fr 1fr}.arena .gauge{grid-column:1/-1;order:-1}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.waffle i{opacity:1}}
 </style>
@@ -283,15 +269,15 @@ blockquote.ev{margin:12px 0 0;padding:14px 16px;border:2px dashed var(--line);ba
 <!-- 전투 데이터와 내용: ?b=<전투 id>, 기본은 적벽. 적벽 데이터는 기존 화면(red-cliff-lab)과 같은 파일. 형식: docs/BATTLE_CONTENT_FORMAT.md -->
 <script src="core.js"></script>
 <script>
-/* 연표: 일어난 해 순서. id가 없는 전투는 아직 만들지 않은 '봉인된 기록'. key는 그 전투 내용 파일의 saveKey와 같아야 한다.
-   after: 이 전투의 ★(임무 6개)를 마쳐야 열린다(적벽 → 이릉 → 관도 → 번성 → 오장원). 이미 진행 기록이 있으면 그대로 열어 둔다 */
+/* 전투 목록: 일어난 해 순서이자 열리는 순서. 바로 앞 전투의 임무를 마쳐야 열린다. 이미 진행 기록이 있으면 그대로 열어 둔다.
+   key는 그 전투 내용 파일의 saveKey, n은 임무 수, x는 추가 질문 수(requests + design)와 같아야 한다(테스트가 확인) */
 const BATTLE_LIST=[
- {id:"guandu",name:"관도대전",hz:"官渡",year:200,key:"gyechaek-guandu",after:"yiling",mission:"만약 허유가 원소 곁에 남았다면?"},
- {id:"red-cliff",name:"적벽대전",hz:"赤壁",year:208,key:"gyechaek-zg",mission:"만약 제갈량이 조조의 편이었다면?",first:1},
- {id:"fancheng",name:"번성·맥성",hz:"樊城",year:219,key:"gyechaek-fancheng",after:"guandu",mission:"만약 여몽이 형주를 치지 않았다면?"},
- {id:"yiling",name:"이릉대전",hz:"夷陵",year:222,key:"gyechaek-yiling",after:"red-cliff",mission:"만약 육손이 오의 대도독이 아니었다면?"},
- {id:"wuzhangyuan",name:"오장원",hz:"五丈原",year:234,key:"gyechaek-wuzhangyuan",after:"fancheng",mission:"만약 사마의가 나서지 않았다면?"}];
-const BATTLE_ID=(q=>BATTLE_LIST.some(b=>b.id&&b.id===q)?q:"red-cliff")(new URLSearchParams(location.search).get("b"));
+ {id:"guandu",name:"관도대전",year:200,key:"gyechaek-guandu-2",n:4,x:1,mission:"만약 허유가 원소 곁에 남았다면?"},
+ {id:"red-cliff",name:"적벽대전",year:208,key:"gyechaek-zg",n:6,x:2,mission:"만약 제갈량이 조조의 편이었다면?"},
+ {id:"fancheng",name:"번성·맥성",year:219,key:"gyechaek-fancheng-2",n:3,x:1,mission:"만약 여몽이 형주를 치지 않았다면?"},
+ {id:"yiling",name:"이릉대전",year:222,key:"gyechaek-yiling-2",n:3,x:1,mission:"만약 육손이 오의 대도독이 아니었다면?"},
+ {id:"wuzhangyuan",name:"오장원",year:234,key:"gyechaek-wuzhangyuan-2",n:3,x:1,mission:"만약 사마의가 나서지 않았다면?"}];
+const BT=BATTLE_LIST.find(b=>b.id===new URLSearchParams(location.search).get("b"))||BATTLE_LIST[0],BATTLE_ID=BT.id;
 const DATA_SRC={"red-cliff":"../red-cliff-lab/src/30-data.js"};
 document.write(`<script src="${DATA_SRC[BATTLE_ID]||`battles/${BATTLE_ID}-data.js`}"><\/script><script src="battles/${BATTLE_ID}.js"><\/script>`);
 </script>
@@ -300,34 +286,42 @@ document.write(`<script src="${DATA_SRC[BATTLE_ID]||`battles/${BATTLE_ID}-data.j
 const K=CONTENT,SA=BATTLE.sides.a,SB=BATTLE.sides.b;
 document.title=`계책록 — ${K.mission.replace(/^만약 |\?$/g,"")}`;
 const C=Core.battle(BATTLE),PP=C.people(DB);
-const NAMES=DB.map(r=>r[0]);
 const FN={wei:"위",wu:"오",shu:"촉",yuan:"원소군"};
 const {avg,median}=Core;
 const IND=BATTLE.indicators,SKEYS=BATTLE.score,at=k=>Object.keys(IND).indexOf(k),indKo=k=>IND[k].ko;
 const TOTAL=6**SKEYS.length-1;
 const f1=x=>Number.isInteger(x)?String(x):x.toFixed(1);
-const fresh=()=>({rule:{min:2,dead:1},w:Object.fromEntries(SKEYS.map((k,i)=>[k,[3,3,2][i]])),done:{},t:{},req:{},design:{},pred:null,stage:0});
-/* 임무를 마치면 얻는 도구. 도구 하나가 분석 기술 하나다. pro는 보고서에서만 보여 주는 실무 용어 */
-const TOOLS=[
- {ch:"筆",name:"붓",does:"셀 대상 정하기",pro:"분석 대상 정의 · 필터"},
- {ch:"算",name:"주판",does:"모아 세고 대표값 구하기",pro:"집계 · 평균과 중앙값"},
- {ch:"衡",name:"저울",does:"기록에 무게 달기",pro:"지표 설계 · 가중치"},
- {ch:"篩",name:"체",does:"규칙을 바꿔 걸러 보기",pro:"민감도 분석"},
- {ch:"鏡",name:"돋보기",does:"숫자 뒤의 원문 보기",pro:"근거 확인 · 타당도"},
- {ch:"扇",name:"부채",does:"조건 하나 바꿔 보기",pro:"What-if 시뮬레이션 · 가정"}];
-const toolTile=(i,on)=>`<span class="tl${on?" on":""}" aria-hidden="true">${TOOLS[i].ch}</span>`;
+const fresh=()=>({rule:{min:2,dead:1,...K.rule},w:Object.fromEntries(SKEYS.map((k,i)=>[k,[3,3,2][i]])),done:{},t:{},req:{},design:{},pred:null});
+/* 임무를 마치면 얻는 도구. 도구 하나가 분석 기술 하나다(그림: assets/tools/<키>.png). pro는 보고서에서만 보여 주는 실무 용어 */
+const TOOLS={
+ brush:{name:"붓",does:"셀 대상 정하기",pro:"분석 대상 정의 · 필터"},
+ abacus:{name:"주판",does:"모아 세고 대표값 구하기",pro:"집계 · 평균과 중앙값"},
+ scale:{name:"저울",does:"기록에 무게 달기",pro:"지표 설계 · 가중치"},
+ sieve:{name:"체",does:"규칙을 바꿔 걸러 보기",pro:"민감도 분석"},
+ lens:{name:"돋보기",does:"숫자 뒤의 원문 보기",pro:"근거 확인 · 타당도"},
+ fan:{name:"부채",does:"조건 하나 바꿔 보기",pro:"가정 시뮬레이션"},
+ clock:{name:"물시계",does:"때에 따라 나눠 세기",pro:"시점 기준 집계"},
+ box:{name:"나눔 상자",does:"기준을 정해 데이터 나누기",pro:"데이터 정제 · 라벨링"},
+ net:{name:"그물",does:"함께 나온 사람 잇기",pro:"네트워크 분석"},
+ stone:{name:"경계석",does:"셀 기간 정하기",pro:"관찰 기간 설정"},
+ bookmark:{name:"책갈피",does:"자료 골라 세기",pro:"출처 비교 · 자료 편향"}};
+const toolImg=(id,on=true,cls="")=>`<img class="tl${on?" on":""} ${cls}" src="assets/tools/${id}.png" alt="">`;
 let S=fresh();try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(K.saveKey)||"{}"))}catch{}
 const save=()=>{try{localStorage.setItem(K.saveKey,JSON.stringify(S))}catch{}};
 const roster=()=>C.roster(PP,S.rule);
-const scoreOf=(n,w=S.w)=>C.score(PP,n,w);
-const fs=(w=S.w,r=roster(),mut)=>C.factionScores(PP,w,r,mut);
+/* 점수를 셀 기록. 앞 임무에서 고친 것이 뒤 임무의 점수에 이어진다:
+   편을 바꾼 사람은 넘어가기 전후로 나누고(관도), 직접 분류한 문단은 고친 숫자로 센다(이릉) */
+const SPLIT=(K.timeline?.cards||[]).filter(c=>c.from);
+const cleaned=()=>{const X=K.classify,fi=at(X.indicator),Q=JSON.parse(JSON.stringify(PP));
+ Q[X.person].yy[fi]=X.cards.filter((_,k)=>S.t.cl.pick[k]===X.keep).length;for(const [n,v] of Object.entries(X.others))Q[n].yy[fi]=v;return Q};
+const dataset=()=>{const r=roster();return SPLIT.length?C.split(PP,r,PARAS,SPLIT):K.classify&&S.t.cl?.ok?{PP:cleaned(),roster:r}:{PP,roster:r}};
+const idx=(mut,wmode,w=S.w,D=dataset())=>C.allyIndex(D.PP,w,D.roster,mut,wmode);
 /* 두 편: a는 지수가 재는 쪽, b는 상대. 화면에서는 b를 왼쪽, a를 오른쪽에 둔다 */
 const sideOf=f=>SA.factions.includes(f)?"a":SB.factions.includes(f)?"b":null;
-const sideSum=(s=fs())=>({a:SA.factions.reduce((x,f)=>x+(s[f]||0),0),b:SB.factions.reduce((x,f)=>x+(s[f]||0),0)});
+const sideSum=()=>{const D=dataset();return C.lead(D.PP,D.roster,S.w)};
 const sideCount=(r=roster())=>({a:r.filter(n=>sideOf(PP[n].f)==="a").length,b:r.filter(n=>sideOf(PP[n].f)==="b").length,all:r.length});
 const facMembers=f=>roster().filter(n=>PP[n].f===f);
 const MOVED={[K.q6.mover]:K.q6.to};
-const idx=(mut,wmode)=>C.allyIndex(PP,S.w,roster(),mut,wmode);
 const verdict=C.verdict;
 const fill=(t,o)=>t.replace(/\{(\w+)\}/g,(m,k)=>k in o?o[k]:m);
 {const col=s=>s.factions.length>1?"var(--ally)":`var(--${s.factions[0]})`,
@@ -341,73 +335,85 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],app
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const jo=(w,a,b)=>{const c=w.charCodeAt(w.length-1)-44032;return c>=0&&c<11172&&c%28?a:b};
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
-/* 이미지는 기록관 그림과 세력 깃발만 씁니다. 그 밖의 인물은 한자 이름 패로 표시합니다. */
 const FLAG_DIR="../../frontend/public/sprites/factions/";
-/* 깃발 그림이 없는 세력(원소)은 세력색 바탕에 한자 한 글자로 그린다 */const FLAG_KO=FN,FLAG_HZ={yuan:"袁"};
-const flag=(f,cls="")=>FLAG_HZ[f]?`<span class="flag txt ${cls}" style="--c:var(--${f})" role="img" aria-label="${FLAG_KO[f]} 깃발">${FLAG_HZ[f]}</span>`:`<img class="flag ${cls}" src="${FLAG_DIR}${f}-flag.${RM?"png":"gif"}" alt="${FLAG_KO[f]} 깃발">`;
-const flags=s=>s.factions.map(f=>flag(f)).join("");
-const ARCHIVIST="assets/portraits/archivist.png?v=3";
-const BY_KO={};DB.forEach(r=>BY_KO[r[1]]=r[0]);
-/* 한자 이름 패: 세력색 테두리 */
-const nameTile=(ko,cls="")=>{const h=BY_KO[ko],f=h&&PP[h].f;return `<span class="hz ${f||""} ${cls}" lang="zh-Hant">${esc(h||ko)}</span>`};
+/* 깃발 그림이 없는 세력(원소)은 세력색 바탕에 글자로 그린다 */const FLAG_TXT={yuan:"원"};
+const flag=f=>FLAG_TXT[f]?`<span class="flag txt" style="--c:var(--${f})" role="img" aria-label="${FN[f]} 깃발"><b>${FLAG_TXT[f]}</b></span>`:`<img class="flag" src="${FLAG_DIR}${f}-flag.${RM?"png":"gif"}" alt="${FN[f]} 깃발">`;
+const flags=s=>s.factions.map(flag).join("");
 const PREDICTIONS=K.predictions;
 const REPORT_LIMIT="이 숫자는 기록에 이름과 낱말이 나온 횟수로 만든 지표입니다. 이 결과만으로 실제 전투의 승패를 단정할 수는 없습니다.";
 const hiKw=(t,ko)=>esc(t).replace(ko==="불"?/불(?![러렀구과평만안편어었])/g:new RegExp(ko,"g"),m=>`<b class="kw">${m}</b>`);
 
 let typing=null;
-function type(el,text){clearInterval(typing);el.dataset.full=text;if(RM){el.textContent=text;return}let i=0;el.textContent="";typing=setInterval(()=>{el.textContent=text.slice(0,++i);if(i>=text.length)clearInterval(typing)},26)}
+function type(el,text){clearInterval(typing);el.dataset.full=text;if(RM){el.textContent=text;return}let i=0;el.textContent=text;el.style.minHeight=el.offsetHeight+"px";el.textContent="";typing=setInterval(()=>{el.textContent=text.slice(0,++i);if(i>=text.length)clearInterval(typing)},26)}
 function skipType(){const el=$(".dlg .say");if(el&&el.dataset.full&&el.textContent!==el.dataset.full){clearInterval(typing);el.textContent=el.dataset.full;return true}return false}
-/* 두 편 깃발: 앞서는 쪽은 들썩이고, 밀리는 쪽은 흐려집니다 */
-const duel=(bSel,aSel,winner)=>{const w=$(bSel),a=$(aSel);if(!w||!a)return;
- [[w,"b"],[a,"a"]].forEach(([el,k])=>{el.classList.remove("win","lose");void el.offsetWidth;if(winner!=="tie")el.classList.add(winner===k?"win":"lose")})};
+/* 두 편 깃발: 앞서는 쪽은 커지고, 밀리는 쪽은 작고 흐려진다 */
+const duel=winner=>[["#fb","b"],["#fa","a"]].forEach(([s,k])=>{const el=$(s);if(!el)return;el.classList.remove("win","lose");void el.offsetWidth;if(winner!=="tie")el.classList.add(winner===k?"win":"lose")});
+const duelHTML=()=>`<div class="arena"><div class="flags" id="fb">${flags(SB)}</div><div class="flags" id="fa">${flags(SA)}</div></div>`;
 /* 대화창 초상화가 있는 인물(한국어 이름 → assets/portraits/<id>.png). 규격: assets/PORTRAIT_BRIEF.md */
-const PORTRAITS={"원소":"yuan-shao","조조":"cao-cao","주유":"zhou-yu","노숙":"lu-su","황개":"huang-gai","제갈량":"zhuge-liang","육손":"lu-xun","마량":"ma-liang","손권":"sun-quan","유비":"liu-bei",
+const PORTRAITS={"기록관":"archivist","원소":"yuan-shao","조조":"cao-cao","주유":"zhou-yu","노숙":"lu-su","황개":"huang-gai","제갈량":"zhuge-liang","육손":"lu-xun","마량":"ma-liang","손권":"sun-quan","유비":"liu-bei",
  "순욱":"xun-yu","허유":"xu-you","장합":"zhang-he","관우":"guan-yu","조인":"cao-ren","왕보":"wang-fu","여몽":"lu-meng","관평":"guan-ping","위연":"wei-yan","사마의":"sima-yi","강유":"jiang-wei","양의":"yang-yi","연서":"yeonseo","사필":"sapil"};
-const portrait=who=>who==="기록관"?`<img class="pt" src="${ARCHIVIST}" alt="">`:PORTRAITS[who]?`<img class="pt" src="assets/portraits/${PORTRAITS[who]}.png?v=3" alt="">`:nameTile(who,"big");
-const talk=(who,side,hz,text)=>`<div class="talk"><div class="box face" aria-hidden="true">${portrait(who)}</div><div class="box dlg" role="status"><div class="who">${esc(who)} · ${esc(side)}</div><div class="say" data-text="${esc(text)}"></div><span class="more"></span></div></div>`;
+const pic=(who,cls="pt")=>PORTRAITS[who]?`<img class="${cls}" src="assets/portraits/${PORTRAITS[who]}.png?v=3" alt="">`:"";
+/* 이름 앞에 붙이는 작은 초상화. 그림이 없는 인물은 이름만 쓴다 */
+const mini=ko=>pic(ko,"mini");
+/* 초상화와 그 아래 이름. 대화창과 프롤로그가 함께 쓴다 */
+const fig=(who,side="")=>`<figure class="fig"><div class="box face" aria-hidden="true">${pic(who)}</div><figcaption>${esc(who)}${side?`<span>${esc(side)}</span>`:""}</figcaption></figure>`;
+const talk=([who,side,,text])=>`<div class="talk">${fig(who,side)}<div class="box dlg" role="status"><div class="say" data-text="${esc(text)}"></div><span class="more"></span></div></div>`;
+const sayBox=([who,side,,text])=>`<div class="talk">${fig(who,side)}<div class="box dlg"><div class="say">${esc(text)}</div></div></div>`;
 const startTalk=()=>{const el=$(".dlg .say[data-text]");if(el)type(el,el.dataset.text)};
 const stepH=(n,t)=>`<h2><span class="sno">활동 ${n}</span>${t}</h2>`;
 const named=(term,text)=>`<section class="box named"><span class="tag">방금 한 것</span><h3>${term}</h3><p>${text}</p></section>`;
 const seg=(id,opts,v)=>`<span class="seg" id="${id}">${opts.map(([k,l])=>`<button data-v="${k}" aria-pressed="${String(k)===String(v)}">${l}</button>`).join("")}</span>`;
 const onSeg=(id,fn)=>$("#"+id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$$(`#${id} button`).forEach(x=>x.setAttribute("aria-pressed",String(x===b)));fn(b.dataset.v)});
 function barsHTML(items,max,unit=""){return `<div class="bars">${items.map(it=>`<div class="brow"><span>${esc(it.label)}</span><span class="track"><span class="fill" style="width:${max?it.v/max*100:0}%;background:${it.c}"></span></span><b>${f1(it.v)}${unit}</b></div>`).join("")}</div>`}
-function tugHTML(w,a,unit="점"){const t=(w+a)||1,p=w/t*100;return `<div class="tug" role="img" aria-label="${SB.name} ${w}${unit}, ${SA.name} ${a}${unit}"><div class="nums"><span>${SB.short} <b>${w.toLocaleString()}</b>${unit}</span><span>${SA.short} <b>${a.toLocaleString()}</b>${unit}</span></div><div class="rope"><i class="w" style="width:${p}%"></i><i class="a" style="width:${100-p}%"></i></div><div class="nums dim"><span>${Math.round(p)}%</span><span>${100-Math.round(p)}%</span></div></div>`}
-function gaugeHTML(i,ghost){return `<div class="gauge"><div class="head"><span class="v">${i}</span><span class="verd">${verdict(i)}</span></div><div class="trk" aria-hidden="true"><i class="mid"></i>${ghost!=null?`<i class="ghost" style="left:${ghost}%"></i>`:""}<i class="pin" style="left:${i}%"></i></div><div class="sc"><span>${SB.short} 앞섬</span><span>비슷함</span><span>${SA.short} 앞섬</span></div></div>`}
+function tugHTML(w,a,unit="점"){const t=(w+a)||1,p=w/t*100;return `<div class="tug" role="img" aria-label="${SB.name} ${w}${unit}, ${SA.name} ${a}${unit}"><div class="nums"><span>${SB.short} <b>${w.toLocaleString()}</b>${unit}</span><span>${SA.short} <b>${a.toLocaleString()}</b>${unit}</span></div><div class="rope"><i class="w" style="width:${p}%"></i><i class="a" style="width:${100-p}%"></i></div></div>`}
+/* 지수(0~100, 편 a의 몫)는 숫자 하나로 보여 주지 않는다. 늘 두 진영 이름과 함께 100을 나눈 몫으로 적는다 */
+const lab=i=>`${SB.short} ${100-i} : ${i} ${SA.short}`;
+const shares=rows=>`<div class="shares">${rows.map(([l,i])=>`<div class="shr"><div class="sl"><span>${esc(l)}</span><b>${verdict(i)}</b></div>${tugHTML(100-i,i,"")}</div>`).join("")}</div>`;
+const SHARE_NOTE="두 진영이 100을 나눠 가진 몫입니다. 몫이 클수록 그 진영이 기록에서 앞섭니다.";
+const basis=()=>`명단은 ${S.rule.min}회 이상 나온 사람${S.rule.dead?"(이미 죽은 사람은 뺌)":""}, 점수는 문단마다 ${SKEYS.map(k=>`${indKo(k)} ${S.w[k]}점`).join(" · ")}입니다.`;
 
-/* ===== 6단계: 문구는 CONTENT.stages, 완료 창에 남는 기록(ev)만 여기서 계산 ===== */
-const MISSION=K.mission;
+/* ===== 임무: 문구는 CONTENT.stages, 활동은 stage.act(아래 ACT), 완료 창에 남는 기록은 여기서 계산 ===== */
+const MISSION=K.mission,STAGES=K.stages,N=STAGES.length;
 const avgOf=(f,drop)=>{let v=facMembers(f).map(n=>PP[n].pa).sort((a,b)=>b-a);if(drop)v=v.slice(1);return avg(v)};
 const focusTop=f=>facMembers(f).sort((a,b)=>PP[b].pa-PP[a].pa)[0];
-const EV=[
- ()=>{const c=sideCount();return `내 기준: ${S.rule.min}회 이상 · 죽은 사람 ${S.rule.dead?"뺌":"셈"} → ${SB.short} ${c.b}명, ${SA.short} ${c.a}명`},
- ()=>{const f=K.q2.faction,t=focusTop(f);return `${FN[f]} 평균 ${f1(avgOf(f))} → ${PP[t].ko} 빼면 ${f1(avgOf(f,1))} · 중앙값 ${FN[f]} ${f1(median(facMembers(f).map(n=>PP[n].pa)))}`},
- ()=>{const s=sideSum();return `점수(${SKEYS.map(k=>`${indKo(k)} ${S.w[k]}`).join("·")}): ${SA.short} ${s.a} vs ${SB.short} ${s.b}`},
- ()=>`${TOTAL}가지 점수 규칙 중 ${S.t.win}가지에서 ${SA.short} 점수가 더 높음`,
- ()=>fill(K.q5.ev,{n:PP[K.q5.person].ko,ind:indKo(K.q5.indicator),v:PP[K.q5.person].yy[at(K.q5.indicator)]}),
- ()=>fill(K.q6.ev,{base:idx(null,"env"),e:idx(MOVED,"env"),z:idx(MOVED,"zg")})];
-const STAGES=K.stages.map((s,i)=>({...s,check:{...s.check,ev:EV[i]}}));
+const whatifVals=()=>{const b=idx(null,"env"),e=idx(MOVED,"env"),z=idx(MOVED,"zg");return {base:lab(b),e:lab(e),z:lab(z),ve:verdict(e),vz:verdict(z),moved:z<b||e<b?K.report.movedLean:""}};
+const whatifRows=()=>[["기록대로",idx(null,"env")],[`${K.q6.did}, ${K.design.envShort}`,idx(MOVED,"env")],[`${K.q6.did}, ${K.design.followShort}`,idx(MOVED,"zg")]];
+const EV={
+ roster:()=>{const c=sideCount();return `내 기준: ${S.rule.min}회 이상 · 죽은 사람 ${S.rule.dead?"뺌":"셈"} → ${SB.short} ${c.b}명, ${SA.short} ${c.a}명`},
+ average:()=>{const f=K.q2.faction,t=focusTop(f);return `${FN[f]} 평균 ${f1(avgOf(f))} → ${PP[t].ko} 빼면 ${f1(avgOf(f,1))} · 중앙값 ${FN[f]} ${f1(median(facMembers(f).map(n=>PP[n].pa)))}`},
+ weights:()=>{const s=sideSum();return `점수(${SKEYS.map(k=>`${indKo(k)} ${S.w[k]}`).join("·")}): ${SB.short} ${s.b} : ${s.a} ${SA.short}`},
+ sensitivity:()=>`${TOTAL}가지 점수 규칙 중 ${S.t.win}가지에서 ${SA.short} 점수가 더 높음`,
+ source:()=>fill(K.q5.ev,{n:PP[K.q5.person].ko,ind:indKo(K.q5.indicator),v:PP[K.q5.person].yy[at(K.q5.indicator)]}),
+ whatif:()=>fill(K.q6.ev,whatifVals()),
+ timeline:()=>fill(K.timeline.ev,S.t.tl.vals),
+ network:()=>fill(K.network.ev,S.t.net.vals),
+ classify:()=>fill(K.classify.ev,S.t.cl.vals)};
 
 /* ===== 공통 틀 ===== */
-let onAdvance=null,onBack=null,fxLevel=0; // 배경 세기. 0이면 격자만(첫 화면·연표)
+let onAdvance=null,onBack=null,fxLevel=0; // 배경 세기. 0이면 격자만(첫 화면·전투 고르기)
+/* 화면이 바뀌면(#app 바로 아래가 새로 그려지면) 늘 맨 위부터 보여 준다 */
+new MutationObserver(()=>scrollTo(0,0)).observe(app,{childList:true});
 const doneCount=()=>Object.keys(S.done).length;
-const nextStage=()=>{const i=STAGES.findIndex((_,k)=>!S.done[k+1]);return i<0?6:i};
-function hud(){const n=doneCount();return `<header class="hud"><button class="logo" id="toMap" aria-label="원정 지도로">계책록</button>
- <div class="stats"><span>진행 ${n}/6<span class="bar"><i style="width:${n/6*100}%"></i></span></span><span class="tools" role="img" aria-label="얻은 도구: ${TOOLS.filter((_,k)=>S.done[k+1]).map(t=>t.name).join(", ")||"없음"}">${TOOLS.map((_,k)=>toolTile(k,S.done[k+1])).join("")}</span></div></header>`}
-const wireHud=()=>{$("#toMap").onclick=()=>map()};
+const nextStage=()=>{const i=STAGES.findIndex((_,k)=>!S.done[k+1]);return i<0?N:i};
+function hud(){const n=doneCount();return `<header class="hud"><button class="logo" id="home" aria-label="계책록 첫 화면으로">계책록</button>
+ <nav class="hnav">${S.pred==null?"":`<button id="toList">임무 목록</button>`}<button id="toBattles">전투 바꾸기</button></nav>
+ <div class="stats"><span>${esc(BT.name)} ${n}/${N}<span class="bar"><i style="width:${n/N*100}%"></i></span></span><span class="tools" role="img" aria-label="얻은 도구: ${STAGES.filter((_,k)=>S.done[k+1]).map(e=>TOOLS[e.tool].name).join(", ")||"없음"}">${STAGES.map((e,k)=>toolImg(e.tool,!!S.done[k+1])).join("")}</span></div></header>`}
+const wireHud=()=>{$("#home").onclick=title;$("#toBattles").onclick=chronicle;$("#toList")&&($("#toList").onclick=()=>map())};
 
-/* ===== 타이틀 ===== */
+/* ===== 전투 진행과 잠금 ===== */
 /* 다른 전투의 진행은 그 전투의 저장 칸에서 읽는다 */
-const progressOf=b=>{if(!b?.id)return null;if(b.id===BATTLE_ID)return S;try{return JSON.parse(localStorage.getItem(b.key)||"null")}catch{return null}};
+const progressOf=b=>{if(b.id===BATTLE_ID)return S;try{return JSON.parse(localStorage.getItem(b.key)||"null")}catch{return null}};
 const doneOf=s=>Object.keys(s?.done||{}).length;
-const started=b=>{const s=progressOf(b);return !!s&&(s.pred!=null||doneOf(s)>0)};
-/* 잠근 전투: 앞 전투(after)의 ★를 마치지 않았고 이 전투에 진행 기록도 없으면 그 앞 전투를 돌려준다 */
-const lockedBy=b=>{const p=b?.after&&BATTLE_LIST.find(x=>x.id===b.after);return p&&doneOf(progressOf(p))<6&&!started(b)?p:null};
+const cleared=b=>doneOf(progressOf(b))>=b.n;
+const started=b=>{const s=b&&progressOf(b);return !!s&&(s.pred!=null||doneOf(s)>0)};
+/* 시간순으로 하나씩: 바로 앞 전투의 임무를 마치지 않았고 이 전투에 진행 기록도 없으면 그 앞 전투를 돌려준다 */
+const lockedBy=b=>{const p=BATTLE_LIST[BATTLE_LIST.indexOf(b)-1];return p&&!cleared(p)&&!started(b)?p:null};
 function statusOf(b){
- if(!b.id)return "봉인된 기록";
  const lk=lockedBy(b);if(lk)return `${lk.name} 완료 후 시작 가능`;
  const s=progressOf(b),n=doneOf(s);
- if(n<6)return n||s?.pred!=null?`진행 ${n}/6`:b.first?"첫 기록":"아직 펼치지 않음";
- return ["임무 완료","추가 질문 1/2 완료","모두 완료"][Object.values(s.req||{}).some(r=>r.done)+!!s.design?.done];
+ if(n<b.n)return started(b)?`진행 ${n}/${b.n}`:"시작 가능";
+ const k=Object.values(s.req||{}).filter(r=>r.done).length+!!s.design?.done;
+ return !k?"임무 완료":k<b.x?`추가 질문 ${k}/${b.x} 완료`:"모두 완료";
 }
 function enter(b){
  if(lockedBy(b)){chronicle();return}
@@ -417,135 +423,123 @@ function enter(b){
 function choiceHTML(list){return `<div class="choices" data-nav>${list.map(([t,s],i)=>`<button class="choice" data-i="${i}"><b>${esc(t)}</b><span>${esc(s)}</span></button>`).join("")}</div>`}
 function wireChoices(list){$$(".choice").forEach(b=>b.onclick=e=>{e.stopPropagation();list[+b.dataset.i][2]()});$(".choice")?.focus()}
 
-/* 미연시처럼 대사 상자 왼쪽에 작은 초상화 (.talk 틀은 임무 대사와 같다) */
-const archFace=`<div class="box face"><img class="pt" src="assets/portraits/archivist.png?v=3" alt="돋보기를 든 기록관"></div>`;
-/* ===== 타이틀: 기록관 대사 상자 안에서 고른다. 선택지는 늘 두 개, 전투 목록은 연표에서 ===== */
+/* ===== 첫 화면: 기록관 대사 상자 안에서 고른다. 선택지는 늘 두 개 ===== */
 function title(){
  fxLevel=0;onBack=null;
- let last=null;try{last=BATTLE_LIST.find(b=>b.id&&b.id===localStorage.getItem("gyechaek-last"))}catch{}
+ let last=null;try{last=BATTLE_LIST.find(b=>b.id===localStorage.getItem("gyechaek-last"))}catch{}
  if(!started(last))last=BATTLE_LIST.find(started)||null;
- const first=BATTLE_LIST.find(b=>b.first);
- const list=[last?[`이어서 하기 — ${last.hz} ${last.name}`,`${statusOf(last)} · ${last.mission}`,()=>enter(last)]
-   :[`${first.hz} ${first.name}부터 펼치기`,`첫 기록 · ${first.mission}`,()=>enter(first)],
-  ["다른 기록 고르기","연표에서 전투를 골라 그 '만약'을 펼칩니다",()=>chronicle()]];
+ const first=BATTLE_LIST[0];
+ const list=[last?[`이어서 하기: ${last.name}`,`${statusOf(last)} · ${last.mission}`,()=>enter(last)]
+   :[`${first.year}년 ${first.name}부터 시작하기`,first.mission,()=>enter(first)],
+  ["전투 고르기","일어난 순서대로 놓인 다섯 전투를 봅니다",()=>chronicle()]];
  app.innerHTML=`<section class="title">
   <div><div class="tag">『삼국지연의』 데이터 실험</div>
    <h1 class="logo">계책록</h1>
    <h2>삼국지로 배우는 데이터 분석</h2>
-   <div class="talk" style="margin-top:22px;align-items:start">${archFace}<div class="box dlg chat"><div class="who">기록관</div><div class="say"></div>${choiceHTML(list)}</div></div>
+   <div class="talk" style="margin-top:22px">${fig("기록관")}<div class="box dlg chat"><div class="say"></div>${choiceHTML(list)}</div></div>
    <p class="dim keyhint" style="font-size:13px">↑↓ 고르기 · Enter 펼치기</p></div></section>`;
  type($(".say"),last?`다시 오셨군요. ${last.name}의 계책을 이어서 살펴볼까요?`:"어서 오세요. 오늘은 어느 전투의 계책을 파헤쳐 볼까요?");
  wireChoices(list);
  onAdvance=()=>skipType();
 }
 
-/* ===== 연표: 전투를 일어난 해 순서로 놓고, 고르면 기록관이 그 '만약'을 읽어 준다 ===== */
+/* ===== 전투 고르기: 전투를 일어난 해 순서로 놓고, 고르면 기록관이 그 '만약'을 읽어 준다 ===== */
 function chronicle(){
  fxLevel=0;onBack=title;onAdvance=()=>skipType();
- let sel=Math.max(0,BATTLE_LIST.findIndex(b=>started(b)&&b.id===BATTLE_ID));
- if(!started(BATTLE_LIST[sel]))sel=BATTLE_LIST.findIndex(b=>b.first);
+ let sel=BATTLE_LIST.findIndex(b=>started(b)&&b.id===BATTLE_ID);
+ if(sel<0)sel=Math.max(0,BATTLE_LIST.findIndex(b=>!lockedBy(b)&&!cleared(b)));
  app.innerHTML=`<section class="stack">
-  <div class="box"><div class="tag">연표 · 『삼국지연의』의 큰 전투</div>
-   <ol class="chron" data-nav>${BATTLE_LIST.map((b,i)=>`<li><button class="cnode${b.id&&!lockedBy(b)?"":" sealed"}" data-i="${i}" aria-pressed="false" aria-label="${b.year}년 ${b.name}, ${statusOf(b)}"><span class="yr">${b.year}</span><span class="hz">${b.hz}</span><span class="nm">${b.name}</span><span class="st">${statusOf(b)}</span></button></li>`).join("")}</ol></div>
-  <div class="talk">${archFace}<div class="box dlg chat"><div class="who">기록관</div><div class="say" aria-live="polite"></div><p class="sys" id="csys"></p><div class="row" id="cgo"></div></div></div>
-  <div class="row sb"><button class="btn ghost" id="back">◀ 타이틀</button><span class="dim keyhint" style="font-size:13px">←→ 고르기 · Enter 펼치기 · Esc 타이틀</span></div></section>`;
+  <div class="box"><div class="tag">전투 고르기 · 일어난 순서</div>
+   <p class="note" style="margin:6px 0 0">한 전투의 임무를 마치면 다음 전투가 열립니다. 추가 질문은 하지 않아도 됩니다.</p>
+   <ol class="chron" data-nav>${BATTLE_LIST.map((b,i)=>`<li><button class="cnode${lockedBy(b)?" sealed":cleared(b)?" clear":""}" data-i="${i}" aria-pressed="false"><span class="yr">${b.year}년</span><b class="nm">${b.name}</b><span class="st">${statusOf(b)}</span></button></li>`).join("")}</ol></div>
+  <div class="talk">${fig("기록관")}<div class="box dlg chat"><div class="say" aria-live="polite"></div><p class="sys" id="csys"></p><div class="row" id="cgo"></div></div></div>
+  <div class="row sb"><button class="btn ghost" id="back">◀ 첫 화면</button><span class="dim keyhint" style="font-size:13px">←→ 고르기 · Enter 시작 · Esc 첫 화면</span></div></section>`;
  const pick=i=>{if(i===sel&&$("#cgo").dataset.i==i)return;sel=i;const b=BATTLE_LIST[i];$("#cgo").dataset.i=i;
   $$(".cnode").forEach(x=>x.setAttribute("aria-pressed",String(+x.dataset.i===i)));
-  const lk=lockedBy(b),open=b.id&&!lk;
+  const lk=lockedBy(b);
   type($(".say"),`${b.year}년, ${b.name}. ${b.mission.replace("?"," 어떻게 되었을까요?")}`);
-  $("#csys").textContent=!b.id?"봉인된 기록입니다.":lk?`봉인된 기록입니다. ${lk.name}의 임무 여섯 개를 마치면 열립니다.`:"";
+  $("#csys").textContent=lk?`${lk.name}의 임무 ${lk.n}개를 마치면 열립니다.`:"";
   $(`.cnode[data-i="${i}"]`).setAttribute("aria-describedby","csys");
-  $("#cgo").innerHTML=open?`<button class="btn" id="open">${started(b)?"이어서 펼치기":"이 기록 펼치기"} ▶</button>`:"";
-  if(open)$("#open").onclick=()=>enter(b)};
+  $("#cgo").innerHTML=lk?"":`<button class="btn" id="open">${started(b)?"이어서 하기":"이 전투 시작하기"} ▶</button>`;
+  if(!lk)$("#open").onclick=()=>enter(b)};
  $$(".cnode").forEach(x=>{const i=+x.dataset.i;x.onfocus=()=>pick(i);x.onclick=()=>pick(i);
-  x.onkeydown=e=>{if(e.key==="Enter"&&BATTLE_LIST[i].id&&!lockedBy(BATTLE_LIST[i])){e.preventDefault();enter(BATTLE_LIST[i])}}});
+  x.onkeydown=e=>{if(e.key==="Enter"&&!lockedBy(BATTLE_LIST[i])){e.preventDefault();enter(BATTLE_LIST[i])}}});
  $("#back").onclick=title;
- pick(sel);$(`.cnode[data-i="${sel}"]`).focus();
+ pick(sel);$(`.cnode[data-i="${sel}"]`).focus({preventScroll:true});
 }
 
 /* ===== 프롤로그: 이야기와 처음 짐작 ===== */
 function prologue(){
  fxLevel=1;onBack=title;
- const mf=PP[K.q6.mover].f;
+ const mf=PP[K.q6.mover].f,vsSide=(s,k)=>`<div class="side"><div class="flags">${flags(s)}</div><div class="row" style="justify-content:center">${K.vs[k].map(n=>fig(n)).join("")}</div><span style="color:var(--side-${k})">${esc(s.name)}</span></div>`;
  app.innerHTML=`${hud()}<section class="stack">
-  <div class="box"><div class="tag">PROLOGUE · ${esc(K.chaptersLabel)}</div><h1 class="logo" style="font-size:clamp(26px,4vw,40px);margin:8px 0">${MISSION}</h1>
+  <div class="box"><div class="tag">${esc(K.chaptersLabel)}</div><h1 class="logo" style="font-size:clamp(26px,4vw,40px);margin:8px 0">${MISSION}</h1>
    <p style="margin:0">${esc(K.story)}</p>
    <p class="note">${esc(K.storyNote)}</p></div>
-  <div class="box vs" aria-label="${esc(SB.name)}과 ${esc(SA.name)}">
-   <div class="side"><div class="flags">${flags(SB)}</div><span class="row" style="justify-content:center;gap:6px">${K.vs.b.map(n=>nameTile(n)).join("")}</span><span style="color:var(--side-b)">${esc(SB.name)}</span></div>
-   <span class="vsmark">VS</span>
-   <div class="side"><div class="flags">${flags(SA)}</div><span class="row" style="justify-content:center;gap:6px">${K.vs.a.map(n=>nameTile(n)).join("")}</span><span style="color:var(--side-a)">${esc(SA.name)}</span></div></div>
-  <div class="box move"><div><span class="dim">${esc(K.move.label)}</span><b style="color:${sideColor(mf)}">${esc(K.move.from)}</b></div><span class="big" aria-hidden="true">→</span><div><span class="dim">바꾸어 볼 소속</span><b style="color:${sideColor(K.q6.to)}">${esc(K.move.to)}</b></div></div>
+  <div class="box vs" aria-label="${esc(SB.name)}과 ${esc(SA.name)}">${vsSide(SB,"b")}<span class="vsmark">VS</span>${vsSide(SA,"a")}</div>
+  <div class="box move"><div><span class="dim">${esc(K.move.label)}</span><b style="color:${sideColor(mf)}">${esc(K.move.from)}</b></div><span class="big" aria-hidden="true">→</span><div><span class="dim">바꾸어 볼 조건</span><b style="color:${sideColor(K.q6.to)}">${esc(K.move.to)}</b></div></div>
   <div class="box red"><div class="tag">어떤 결과가 나올지 먼저 짐작해 보시겠습니까?</div>
    <div class="opts" id="pred" style="margin-top:10px">${PREDICTIONS.map((p,i)=>`<button class="opt" data-i="${i}" aria-pressed="${S.pred===i}">${p}</button>`).join("")}</div>
    <p class="note">짐작은 마지막에 계산 결과와 비교합니다.</p></div>
-  <div class="row sb"><button class="btn ghost" id="back">◀ 타이틀</button><button class="btn" id="go" ${S.pred==null?"disabled":""}>원정 시작 ▶</button></div></section>`;
+  <div class="row sb"><button class="btn ghost" id="back">◀ 첫 화면</button><button class="btn" id="go" ${S.pred==null?"disabled":""}>${doneCount()?"임무 목록으로":"원정 시작"} ▶</button></div></section>`;
  wireHud();
  $("#pred").onclick=e=>{const b=e.target.closest(".opt");if(!b)return;S.pred=+b.dataset.i;save();$$("#pred .opt").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));$("#go").disabled=false};
- $("#back").onclick=title;$("#go").onclick=()=>BATTLE_LIST.find(b=>b.first).id===BATTLE_ID&&hasLadder()&&!S.teased?tease():map();
+ $("#back").onclick=title;$("#go").onclick=()=>map();
  onAdvance=null;
 }
 
-/* ===== 원정 지도 ===== */
+/* ===== 임무 목록 ===== */
 function map(focus){
- if(doneCount()===6&&hasLadder()&&!S.unlocked)return unlock(); /* 사다리가 생기기 전에 ★를 마친 저장도 한 번 보여 준다 */
+ if(doneCount()===N&&hasLadder()&&!S.unlocked)return collect(); /* 임무를 다 마친 저장을 열면 완성 장면을 한 번 보여 준다 */
  fxLevel=1;
- const cur=nextStage();
- app.innerHTML=`${hud()}
- <section class="box map" aria-label="원정 지도">
-  <div class="tag">${esc(K.mapTag)} · ${MISSION}</div>
-  <svg aria-hidden="true"><polyline fill="none" stroke="#e8b030" stroke-width="3" stroke-dasharray="6 6"/></svg>
-  <div class="nodes">${STAGES.map((e,i)=>{const st=S.done[i+1]?"clear":i===cur?"now":"lock";
-   return `<button class="node ${st}" data-i="${i}" style="padding-top:${[52,24,72,32,80,44][i]}px" ${st==="lock"?'aria-disabled="true"':""} aria-label="순서 ${i+1}: ${esc(e.short)}${st==="lock"?" (잠김)":st==="clear"?" (완료)":""}"><span class="sq"></span>${i+1}. ${esc(e.short)}</button>`}).join("")}</div>
- </section>
- <section class="box gold" style="margin-top:22px">${cur<6?`<div class="tag">다음 임무 · 순서 ${cur+1}</div><h2 class="px" style="font-size:20px;margin:6px 0">${esc(STAGES[cur].q)}</h2><p class="note" style="margin:0 0 14px">${esc(STAGES[cur].why)}</p><button class="btn" id="goNext">임무 시작 ▶</button>`
-  :`<div class="tag">원정 완료</div><h2 class="px" style="font-size:20px;margin:6px 0">여섯 임무를 모두 마쳤습니다</h2>${REQS.length||K.design?`<p class="note" style="margin:0 0 14px">더 어려운 질문이 열렸습니다. 아래 질문 사다리에서 골라 보시지요.</p>`:""}<button class="btn" id="goNext">계책 보고서 보기 ▶</button>`}</section>
- ${ladderBoard()}
- <p class="row sb" style="margin-top:22px"><button class="btn ghost" id="prol">내 첫 짐작 보기</button>${doneCount()?`<button class="btn ghost" id="reset">이 전투 기록 지우기</button>`:""}</p>`;
- wireHud();
- $$(".node").forEach(b=>b.onclick=()=>{if(!b.classList.contains("lock"))quest(+b.dataset.i)});
- $("#goNext").onclick=()=>cur<6?quest(cur):report();
+ const cur=nextStage(),end=cur>=N;
+ const list=`<section class="box"><div class="tag">임무 목록 · ${esc(BT.name)}</div><ol class="mlist">${STAGES.map((e,i)=>{const st=S.done[i+1]?"clear":i===cur?"now":"lock",ko={clear:"완료",now:"지금 할 임무",lock:"잠김"}[st];
+   return `<li><button class="mrow ${st}" data-i="${i}" ${st==="lock"?'aria-disabled="true"':""}>${toolImg(e.tool,st==="clear")}<span><span class="dim">임무 ${i+1}</span><b>${esc(e.short)}</b></span><span class="badge ${st}">${ko}</span></button></li>`}).join("")}</ol></section>`;
+ app.innerHTML=`${hud()}<section class="stack">
+ <section class="box gold">${!end?`<div class="tag">다음 임무 · ${cur+1} / ${N}</div><h2 class="px" style="font-size:20px;margin:6px 0">${esc(STAGES[cur].q)}</h2><p class="note" style="margin:0 0 14px">${esc(STAGES[cur].why)}</p><button class="btn" id="goNext">임무 시작 ▶</button>`
+  :`<div class="tag">원정 완료</div><h2 class="px" style="font-size:20px;margin:6px 0 14px">임무 ${N}개를 모두 마쳤습니다</h2><button class="btn" id="goNext">계책 보고서 보기 ▶</button>`}</section>
+ ${end?ladder()+nextBattle()+list:list}
+ <p class="row sb" style="margin:0"><button class="btn ghost" id="prol">내 첫 짐작 보기</button>${doneCount()?`<button class="btn ghost" id="reset">이 전투 기록 지우기</button>`:""}</p></section>`;
+ wireHud();wireLadder();
+ $$(".mrow").forEach(b=>b.onclick=()=>{if(!b.classList.contains("lock"))quest(+b.dataset.i)});
+ $("#goNext").onclick=()=>end?report():quest(cur);
  $("#prol").onclick=prologue;
- $$("[data-req]").forEach(b=>b.onclick=()=>request(+b.dataset.req));
- $("#toDesign")&&($("#toDesign").onclick=design);
  $("#reset")&&($("#reset").onclick=askReset);
- drawPath();
- if(focus!=null)$(`.node[data-i="${focus}"]`)?.focus();
+ if(focus!=null)$(`.mrow[data-i="${focus}"]`)?.focus({preventScroll:true});
  onAdvance=()=>$("#goNext").click();onBack=null;
 }
-function drawPath(){const m=$(".map"),pl=m&&m.querySelector("polyline");if(!pl)return;const b=m.getBoundingClientRect();
- pl.setAttribute("points",[...m.querySelectorAll(".sq")].map(s=>{const r=s.getBoundingClientRect();return `${r.left-b.left+r.width/2},${r.top-b.top+r.height/2}`}).join(" "))}
-addEventListener("resize",drawPath);
 
-/* ===== 임무 틀: 머리글 + 대사 + 활동 + 확인 문제 ===== */
+/* ===== 임무 틀: 제목 → 임무를 이끄는 인물 → 분석 개념·왜 → 활동 → 확인 문제 ===== */
 function quest(i){
- const e=STAGES[i];fxLevel=i===5?2.2:i===4?1.6:1;
+ const e=STAGES[i],ck=e.check;fxLevel=e.act==="whatif"?2.2:i===N-1?1.6:1;
  app.innerHTML=`${hud()}<section class="stack">
-  <div class="box qhead"><div class="tag">임무 ${i+1} / 6 · ${esc(e.short)}</div><h1>${esc(e.q)}</h1>
-   <div class="concept"><b>분석 개념</b><span><b style="color:var(--ink)">${esc(e.concept[0])}</b> — ${esc(e.concept[1])}</span><b>왜</b><span>${esc(e.why)}</span></div></div>
-  ${talk(...e.say.slice(0,2),e.say[2],e.say[3])}
+  <div class="box qhead"><div class="tag">임무 ${i+1} / ${N} · ${esc(e.short)}</div><h1>${esc(e.q)}</h1></div>
+  ${talk(e.say)}
+  <div class="box concept"><b>분석 개념</b><span><b style="color:var(--ink)">${esc(e.concept[0])}</b>: ${esc(e.concept[1])}</span><b>왜</b><span>${esc(e.why)}</span></div>
   <div id="act" class="stack"></div>
-  <section class="box red quiz" id="quiz" hidden><div class="tag">확인 문제</div><h2>${esc(e.check.q)}</h2><div class="opts" id="qopts">${e.check.opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join("")}</div><p class="fb" id="qfb" hidden></p></section>
-  <div class="row sb"><button class="btn ghost" id="back">◀ 지도로</button><span class="mission">${MISSION} · Esc: 지도로</span></div></section>`;
+  <section class="box red quiz" id="quiz" hidden><div class="tag">확인 문제</div><h2>${esc(ck.q)}</h2><div class="opts" id="qopts">${ck.opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join("")}</div><p class="fb" id="qfb" hidden></p></section>
+  <div class="row sb"><button class="btn ghost" id="back">◀ 임무 목록</button><span class="mission keyhint">Esc: 임무 목록</span></div></section>`;
  wireHud();startTalk();
  $("#back").onclick=()=>map(i);onBack=()=>map(i);
  onAdvance=()=>skipType();
- // 늦게 도는 타이머(임무 4의 계산 연출)가 다른 화면에서 부르면 아무것도 하지 않는다
- const q=$("#quiz"),unlock=()=>{if(q.isConnected&&q.hidden){q.hidden=false;if(!RM)q.scrollIntoView({behavior:"smooth",block:"nearest"})}};
- ACT[i]($("#act"),unlock);
- $("#qopts").onclick=ev=>{const b=ev.target.closest(".opt");if(!b||b.disabled)return;const k=+b.dataset.k,fb=$("#qfb");fb.hidden=false;
+ // 이미 한 활동을 다시 열 때는 화면이 저절로 아래로 내려가지 않게, 직접 누른 뒤에만 확인 문제로 옮긴다.
+ // 늦게 도는 타이머(민감도 계산 연출)가 다른 화면에서 부르면 아무것도 하지 않는다
+ let touched=false;$("#act").addEventListener("click",()=>touched=true,true);
+ const q=$("#quiz"),open=()=>{if(q.isConnected&&q.hidden){q.hidden=false;if(touched&&!RM)q.scrollIntoView({behavior:"smooth",block:"nearest"})}};
+ ACT[e.act]($("#act"),open);
+ $("#qopts").onclick=ev=>{const b=ev.target.closest(".opt");if(!b||b.disabled)return;const k=+b.dataset.k,fb=$("#qfb"),why=ck.why?ck.why[k]:k===ck.ok?ck.good:ck.bad;fb.hidden=false;
   // 정답을 골라도 바로 완료하지 않는다: 설명을 읽고 '임무 완료'를 직접 누른다. 정답 뒤에도 다른 보기를 눌러 이유를 볼 수 있다
-  if(k===e.check.ok){b.classList.add("ok");fb.className="fb";fb.innerHTML=`<b>맞습니다.</b> ${esc(e.check.good)}`;
+  if(k===ck.ok){b.classList.add("ok");fb.className="fb";fb.innerHTML=`<b>맞습니다.</b> ${esc(why)}`;
    if(!$("#clearBtn")){$("#quiz").insertAdjacentHTML("beforeend",`<p style="margin:14px 0 0"><button class="btn" id="clearBtn">임무 ${i+1} 완료 ▶</button></p>`);$("#clearBtn").onclick=()=>clearStage(i)}
    onAdvance=()=>clearStage(i)}
-  else{b.classList.add("no");fb.className="fb bad";fb.innerHTML=`<b>다시 생각해 보시지요.</b> ${esc(e.check.bad)}`;if(!$("#clearBtn")){const q=$("#quiz");q.classList.remove("shake");void q.offsetWidth;q.classList.add("shake")}}};
+  else{b.classList.add("no");fb.className="fb bad";fb.innerHTML=`<b>다시 생각해 보시지요.</b> ${esc(why)}`;if(!$("#clearBtn")){const q=$("#quiz");q.classList.remove("shake");void q.offsetWidth;q.classList.add("shake")}}};
 }
 
 /* 기록 지우기는 되돌릴 수 없으니 한 번 더 묻는다. 기본 초점은 '그만두기' */
 function askReset(){
- const name=BATTLE_LIST.find(b=>b.id===BATTLE_ID).name,pa=onAdvance,pb=onBack;
+ const pa=onAdvance,pb=onBack;
  const pop=document.createElement("div");pop.className="pop";pop.setAttribute("role","alertdialog");pop.setAttribute("aria-modal","true");pop.setAttribute("aria-label","기록 지우기 확인");
- pop.innerHTML=`<div class="box"><div class="tag">기록 지우기</div><p style="margin:10px 0 0"><b>${esc(name)}</b> 기록(임무 ${doneCount()}/6, 처음 짐작, 의뢰와 설계)을 모두 지울까요?</p><p class="note">지운 기록은 되돌릴 수 없습니다. 다른 전투의 기록은 그대로입니다.</p>
+ pop.innerHTML=`<div class="box"><div class="tag">기록 지우기</div><p style="margin:10px 0 0"><b>${esc(BT.name)}</b> 기록(임무 ${doneCount()}/${N}, 처음 짐작, 추가 질문)을 모두 지울까요?</p><p class="note">지운 기록은 되돌릴 수 없습니다. 다른 전투의 기록은 그대로입니다.</p>
   <p class="row" style="justify-content:center;margin-top:16px"><button class="btn" id="keep">그만두기</button><button class="btn ghost" id="wipe">지우기</button></p></div>`;
  document.body.append(pop);$("#keep").focus();
  const cancel=()=>{pop.remove();onAdvance=pa;onBack=pb};
@@ -553,29 +547,47 @@ function askReset(){
  $("#wipe").onclick=()=>{pop.remove();S=fresh();save();title()};
 }
 
+/* 임무 완료 창: 이번 임무에서 얻은 도구를 크게 보여 준다 */
 function clearStage(i){
- const e=STAGES[i];S.done[i+1]=e.check.ev();save();
- const last=doneCount()===6;
+ if($(".pop"))return;
+ const e=STAGES[i],t=TOOLS[e.tool];S.done[i+1]=EV[e.act]();save();
+ const end=doneCount()===N,scene=end&&hasLadder()&&!S.unlocked;
  const pop=document.createElement("div");pop.className="pop";pop.setAttribute("role","dialog");pop.setAttribute("aria-modal","true");pop.setAttribute("aria-label",`임무 ${i+1} 완료`);
- pop.innerHTML=`<div class="box gold"><div class="tag">임무 ${i+1}</div><p class="logo" style="margin:6px 0">완료</p><img class="pt clear-pt" src="${ARCHIVIST}" alt=""><div class="tool-get">${toolTile(i,true)}<div style="text-align:left"><span class="dim">새 도구</span><br><b class="px">${TOOLS[i].name}</b> · ${TOOLS[i].does}</div></div><p style="margin:14px 0 4px"><b class="px">획득한 기록</b></p><p style="margin:0">${esc(S.done[i+1])}</p><p class="row" style="margin-top:18px;justify-content:center">${last?`<button class="btn" id="ok">${hasLadder()&&!S.unlocked?"다음 ▶":"계책 보고서 보기 ▶"}</button>`
-  :`<button class="btn" id="ok">다음 임무 ▶</button><button class="btn ghost" id="toMap2">지도 보기</button>`}</p></div>`;
+ pop.innerHTML=`<div class="box gold"><div class="tag">임무 ${i+1} 완료</div>${toolImg(e.tool,true,"get")}<p style="margin:0"><span class="dim">새 도구를 얻었습니다</span><br><b class="px" style="font-size:24px;color:var(--gold)">${t.name}</b><br>${t.does}</p><p style="margin:16px 0 4px"><b class="px">남긴 기록</b></p><p style="margin:0">${esc(S.done[i+1])}</p><p class="row" style="margin:18px 0 0;justify-content:center"><button class="btn" id="ok">${scene?"모은 도구 보기":end?"계책 보고서 보기":"다음 임무"} ▶</button>${scene?"":`<button class="btn ghost" id="toList2">임무 목록</button>`}</p></div>`;
  document.body.append(pop);$("#ok").focus();
- /* 끝나면 바로 다음 임무로. 지도는 고를 수 있게만 둔다 */
- const next=()=>{pop.remove();last?(hasLadder()&&!S.unlocked?unlock():report()):quest(nextStage())};
- const toMap=()=>{pop.remove();map(Math.min(i+1,5))};
- $("#ok").onclick=next;$("#toMap2")&&($("#toMap2").onclick=toMap);onAdvance=next;onBack=last?next:toMap;
+ /* 끝나면 바로 다음 임무로. 임무 목록은 고를 수 있게만 둔다 */
+ const next=()=>{pop.remove();scene?collect():end?report():quest(nextStage())};
+ const toList=()=>{pop.remove();map(Math.min(i+1,N-1))};
+ $("#ok").onclick=next;$("#toList2")&&($("#toList2").onclick=toList);onAdvance=next;onBack=scene?next:toList;
+}
+
+/* 마지막 임무 뒤: 도구가 하나씩 나타나 계책록으로 모인 다음, 새로운 질문이 열린다. 그림을 누르면 건너뛴다 */
+function collect(){
+ fxLevel=2.2;onBack=null;
+ const t=N*450+700;
+ app.innerHTML=`${hud()}<section class="box gold gather" style="--t:${t}ms">
+  <div class="tag">${esc(BT.name)} · 임무 ${N}개 완료</div>
+  <div class="ring" aria-hidden="true"><img class="gbook" src="assets/tools/book.png" alt="">${STAGES.map((e,k)=>{const a=k/N*2*Math.PI-Math.PI/2;return `<span class="gt" style="--k:${k};--x:${Math.round(Math.cos(a)*112)}px;--y:${Math.round(Math.sin(a)*112)}px">${toolImg(e.tool)}</span>`}).join("")}</div>
+  <div id="gdone" aria-live="polite"></div></section>`;
+ wireHud();
+ const box=$("#gdone"),show=()=>{if(!box.isConnected||box.firstChild)return;
+  $(".gather").classList.add("end");
+  box.innerHTML=`<h1 class="logo" style="font-size:clamp(24px,4vw,38px);margin:0 0 8px">도구를 모두 모았습니다</h1><p class="row" style="justify-content:center;margin:0 0 6px">${STAGES.map(e=>`<span>${toolImg(e.tool)}<br>${TOOLS[e.tool].name}</span>`).join("")}</p><p class="dim" style="margin:0 0 16px">계책록에 ${esc(BT.name)} 편이 채워졌습니다.</p><button class="btn" id="go">새로운 질문 보기 ▶</button>`;
+  $("#go").onclick=unlock;$("#go").focus({preventScroll:true});onAdvance=unlock};
+ onAdvance=show;$(".ring").onclick=show;
+ setTimeout(show,RM?0:t+900);
 }
 
 /* ===== 단계별 활동 (계산은 core.js) ===== */
-const ACT=[];
+const ACT={};
 
 /* 1. 명단에 올릴 네 사람. 카드의 sets: 넣었을 때 명단 기준이 이렇게 바뀜 */
-const PEOPLE1=K.q1.cards;
+const PEOPLE1=K.q1?.cards||[];
 const wrong1=(p,v)=>p.ok!==null&&v!==undefined&&v!==p.ok;
-ACT[0]=(el,unlock)=>{
+ACT.roster=(el,unlock)=>{
  const L=S.t.p1=S.t.p1||{};
  el.innerHTML=`<section class="step">${stepH(1,esc(K.q1.title))}
-  <div class="pcards" id="pc">${PEOPLE1.map(p=>`<div class="box pcard" data-n="${p.n}">${nameTile(PP[p.n].ko)}<h3>${PP[p.n].ko}<span class="chip ${PP[p.n].f}">${FN[PP[p.n].f]}</span></h3><p class="fact">${p.fact}</p><div class="pick" role="group" aria-label="${PP[p.n].ko}"><button data-v="1">넣기</button><button data-v="0">빼기</button></div><p class="tip fb" hidden></p></div>`).join("")}</div></section>
+  <div class="pcards" id="pc">${PEOPLE1.map(p=>`<div class="box pcard" data-n="${p.n}"><h3>${mini(PP[p.n].ko)}${PP[p.n].ko}<span class="chip ${PP[p.n].f}">${FN[PP[p.n].f]}</span></h3><p class="fact">${p.fact}</p><div class="pick" role="group" aria-label="${PP[p.n].ko}"><button data-v="1">넣기</button><button data-v="0">빼기</button></div><p class="tip fb" hidden></p></div>`).join("")}</div></section>
   <div id="r1" class="stack" hidden></div>`;
  const draw=()=>{
   $$("#pc .pcard").forEach(c=>{const v=L[c.dataset.n];c.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(v!==undefined&&+b.dataset.v===v)));c.classList.toggle("in",v===1);c.classList.toggle("out",v===0);
@@ -601,7 +613,7 @@ ACT[0]=(el,unlock)=>{
 };
 
 /* 2. 평균의 함정: K.q2.faction에서 한 사람이 평균을 끌어올린다 */
-ACT[1]=(el,unlock)=>{
+ACT.average=(el,unlock)=>{
  const F=K.q2.faction,FK=FN[F],fac=[F,...SA.factions,...SB.factions].filter((f,k,a)=>a.indexOf(f)===k).map(f=>[f,FN[f]]);
  const top=focusTop(F),mem=facMembers(F).sort((a,b)=>PP[b].pa-PP[a].pa),mx=Math.max(...fac.map(([f])=>avgOf(f)));
  const avgBars=drop=>barsHTML(fac.map(([f,l])=>({label:l,v:avgOf(f,drop&&f===F),c:`var(--${f})`})),mx,"");
@@ -625,19 +637,19 @@ ACT[1]=(el,unlock)=>{
 };
 
 /* 3. 지표 점수 만들기 */
-ACT[2]=(el,unlock)=>{
- const X=K.q3.example,zy=PP[X].yy,EI=K.q5.indicator,ex=(EVID[X]||{})[EI];
+ACT.weights=(el,unlock)=>{
+ const X=K.q3.example,zy=PP[X].yy,EI=K.q3.indicator||K.q5.indicator,ex=(EVID[X]||{})[EI];
  el.innerHTML=`<section class="step">${stepH(1,`기록에서 '${SKEYS.map(indKo).join("·")}'${jo(indKo(SKEYS.at(-1)),"을","를")} 셉니다`)}<div class="box">
    <p style="margin-top:0">번역문의 낱말이 아니라 <b>원문(한문)의 글자</b>를 셉니다. 인물의 이름이 나온 문단에 아래 글자가 하나라도 있으면 그 문단을 1로 셉니다. 예: ${PP[X].ko}의 이름이 나온 문단 중에</p>
    <div class="kcount">${SKEYS.map(k=>`<div><b>${zy[at(k)]}</b><span>${indKo(k)} · ${IND[k].chars.join(" ")}</span></div>`).join("")}</div>
    ${ex?`<details style="margin-top:12px"><summary class="px" style="cursor:pointer">'${indKo(EI)}' 글자가 나온 문단 하나 보기</summary><blockquote class="ev">${hiKw(ex[1],indKo(EI))}</blockquote></details>`:""}</div></section>
   <section class="step">${stepH(2,"무엇에 무게를 둘지 정해 보시지요")}<div class="cols">
    <div class="box"><div class="stepper" id="wts"></div><p><button class="btn" id="fix">이 점수로 계산하기</button></p></div>
-   <div class="box"><div class="tag">두 진영의 점수</div><div class="arena duel" style="grid-template-columns:1fr 1fr;margin:6px 0"><div class="flags" id="a3w">${flags(SB)}</div><div class="flags" id="a3a">${flags(SA)}</div></div><div id="tug"></div><p class="note" id="ratio"></p></div></div></section>
+   <div class="box"><div class="tag">두 진영의 점수</div>${duelHTML()}<div id="tug"></div><p class="note" id="ratio"></p></div></div></section>
   <div id="n3"></div>`;
  const drawW=()=>{$("#wts").innerHTML=SKEYS.map(k=>{const l=indKo(k);return `<div class="w"><span>${l} 1번에</span><span><span class="ctl"><button data-w="${k}" data-d="-1" aria-label="${l} 점수 내리기">−</button><output class="num">${S.w[k]}점</output><button data-w="${k}" data-d="1" aria-label="${l} 점수 올리기">+</button></span><span class="pips" aria-hidden="true">${[1,2,3,4,5].map(n=>`<i class="${n<=S.w[k]?"on":""}"></i>`).join("")}</span></span></div>`}).join("")};
- const calc=()=>{const s=sideSum();$("#tug").innerHTML=tugHTML(s.b,s.a);$("#ratio").textContent=s.b?`${SA.short} 점수가 ${SB.short}의 약 ${(s.a/s.b).toFixed(1)}배`:"";
-  duel("#a3w","#a3a",s.b>s.a?"b":"a")};
+ const calc=()=>{const s=sideSum();$("#tug").innerHTML=tugHTML(s.b,s.a);const [hi,lo,x,y]=s.a>=s.b?[SA,SB,s.a,s.b]:[SB,SA,s.b,s.a];$("#ratio").textContent=y?`${hi.short} 점수가 ${lo.short}의 약 ${(x/y).toFixed(1)}배입니다.`:"";
+  duel(s.a===s.b?"tie":s.b>s.a?"b":"a")};
  $("#wts").onclick=e=>{const b=e.target.closest("button[data-w]");if(!b)return;const k=b.dataset.w;S.w[k]=Math.max(0,Math.min(5,S.w[k]+ +b.dataset.d));if(SKEYS.every(x=>!S.w[x]))S.w[k]=1;save();drawW();$("#fix").textContent="바뀐 점수로 계산하기"};
  $("#fix").onclick=()=>{calc();$("#fix").textContent="이 점수로 계산하기";S.t.fixed=1;save();
   $("#n3").innerHTML=named("지표 만들기",K.q3.named);unlock()};
@@ -646,15 +658,15 @@ ACT[2]=(el,unlock)=>{
 };
 
 /* 4. 가능한 점수 규칙 전부 */
-ACT[3]=(el,unlock)=>{
- const r=roster(),lead=w=>C.lead(PP,r,w);
- const order=[K.q5.indicator,...SKEYS.filter(k=>k!==K.q5.indicator)];
+ACT.sensitivity=(el,unlock)=>{
+ const D=dataset(),lead=w=>C.lead(D.PP,D.roster,w),top=K.q5?.indicator||SKEYS[0];
+ const order=[top,...SKEYS.filter(k=>k!==top)];
  const FR=order.map((k,i)=>[`${indKo(k)}에만 무게를 두겠습니다`,Object.fromEntries(SKEYS.map(x=>[x,x===k?5:0])),`규칙 ${"ABC"[i]}`]);
  const wtxt=w=>SKEYS.map(k=>`${indKo(k)} ${w[k]}`).join(" · ");
  el.innerHTML=`<section class="step">${stepH(1,"이런 점수 규칙도 생각해 볼 수 있지요")}<div class="friends" id="fr">${FR.map(([t,w,who],k)=>`<div class="box pcard"><span class="tag">${who}</span><h3 style="font-size:15px">“${t}”</h3><p class="fact">${wtxt(w)}</p><button class="btn ghost" data-k="${k}">계산해 보기</button><div class="tip" hidden></div></div>`).join("")}</div></section>
   <section class="step">${stepH(2,"가능한 점수 규칙을 모두 살펴보시지요")}<div class="box"><p style="margin-top:0">${SKEYS.map(indKo).join("·")}에 0~5점을 주는 모든 경우는 ${TOTAL}가지입니다.</p><button class="btn" id="run">${TOTAL}가지 전부 계산하기</button><div id="all"></div></div></section><div id="n4"></div>`;
- $("#fr").onclick=e=>{const b=e.target.closest("button[data-k]");if(!b)return;const [,w]=FR[+b.dataset.k],x=lead(w),tip=b.nextElementSibling;tip.hidden=false;tip.innerHTML=tugHTML(x.b,x.a)+`<p class="px" style="margin:6px 0 0;color:var(--gold)">${x.a>x.b?`그래도 ${SA.short}${jo(SA.short,"이","가")} 앞섭니다`:`${SB.short}${jo(SB.short,"이","가")} 앞섭니다`}</p>`};
- const run=()=>{const sv=C.sensitivity(PP,r),win=sv.win;
+ $("#fr").onclick=e=>{const b=e.target.closest("button[data-k]");if(!b)return;const [,w]=FR[+b.dataset.k],x=lead(w),tip=b.nextElementSibling;tip.hidden=false;tip.innerHTML=tugHTML(x.b,x.a)+`<p class="px" style="margin:6px 0 0;color:var(--gold)">${x.a>x.b?`${SA.short}${jo(SA.short,"이","가")} 앞섭니다`:`${SB.short}${jo(SB.short,"이","가")} 앞섭니다`}</p>`};
+ const run=()=>{const sv=C.sensitivity(D.PP,D.roster),win=sv.win;
   const cells=sv.cells.map(({w,ok},k)=>`<i class="${ok?"a":"w"}" style="--k:${k}" title="${wtxt(w)} → ${ok?SA.short:SB.short} 앞섬"></i>`);
   S.t.win=win;save();$("#run").hidden=true;
   $("#all").innerHTML=`<p class="big">${win} <span class="dim" style="font-size:18px">/ ${TOTAL}가지에서 ${SA.short}${jo(SA.short,"이","가")} 앞섭니다</span></p><div class="waffle" role="img" aria-label="점수 규칙 ${TOTAL}가지 중 ${win}가지에서 ${SA.short}${jo(SA.short,"이","가")} 앞섬">${cells.join("")}</div><p class="key"><span><i style="background:var(--side-a)"></i>${SA.short} 앞섬 ${win}</span><span><i style="background:var(--side-b)"></i>${SB.short} 앞섬 ${TOTAL-win}</span><span>칸 하나가 점수 규칙 하나입니다.</span></p>`;
@@ -663,12 +675,12 @@ ACT[3]=(el,unlock)=>{
 };
 
 /* 5. 원문 확인: K.q5.person의 K.q5.indicator 숫자 */
-ACT[4]=(el,unlock)=>{
+ACT.source=(el,unlock)=>{
  const I=K.q5.indicator,P=K.q5.person,ko=indKo(I),top=roster().map(n=>({n,v:PP[n].yy[at(I)]})).sort((a,b)=>b.v-a.v).slice(0,4),ASK=K.q5.ask;
  // evidAt: 보여 줄 문단을 EVID_ALL에서 직접 고름(기본은 EVID의 가장 짧은 번역 문단)
  const all=K.q5.evidAt!=null&&EVID_ALL[P]?.[I]?.[K.q5.evidAt],e=all?[all[0],all[2]]:(EVID[P]||{})[I];
  el.innerHTML=`<section class="step">${stepH(1,`'${ko}' 글자와 함께 나온 횟수`)}<div class="box">${barsHTML(top.map(x=>({label:PP[x.n].ko,v:x.v,c:`var(--${PP[x.n].f})`})),top[0].v,"회")}<p class="note">${esc(K.q5.note)}</p></div></section>
-  <section class="step">${stepH(2,"원문을 먼저 읽어 보시지요")}<div class="box"><button class="btn" id="open">📜 원문 펼치기</button><div id="txt"></div></div></section>
+  <section class="step">${stepH(2,"원문을 먼저 읽어 보시지요")}<div class="box"><button class="btn" id="open">원문 펼치기</button><div id="txt"></div></div></section>
   <section class="step" id="ask" hidden>${stepH(3,esc(K.q5.askTitle))}<div class="box"><div class="opts" id="aopts">${ASK.opts.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join("")}</div><p class="fb" id="afb" hidden></p></div></section><div id="n5"></div>`;
  const open=()=>{$("#open").hidden=true;$("#txt").innerHTML=e?`<p class="note" style="margin-top:0">『삼국지연의』 ${e[0]}회 · ${PP[P].ko}${jo(PP[P].ko,"과","와")} '${ko}'${jo(ko,"이","가")} 함께 나온 문단</p><blockquote class="ev">${hiKw(e[1],ko)}</blockquote>`:"";$("#ask").hidden=false;S.t.opened=1;save()};
  $("#open").onclick=open;
@@ -678,165 +690,138 @@ ACT[4]=(el,unlock)=>{
  if(S.t.opened)open();
 };
 
-/* 6. 한 사람의 소속 바꾸기(또는 빼기) + 보너스 가정 */
-ACT[5]=(el,unlock)=>{
- const Q=K.q6,D=S.t.d6=S.t.d6||{tried:[]},base=idx(null,"env"),mf=PP[Q.mover].f;
- el.innerHTML=`<section class="step">${stepH(1,"지금 기록대로 계산하면")}<div class="box">
-   <div class="arena"><div><div class="flags" id="aw">${flags(SB)}</div><div class="lbl" style="color:var(--side-b)">${esc(SB.name)}</div></div>
-   <div id="g6">${gaugeHTML(base)}</div>
-   <div><div class="flags" id="aa">${flags(SA)}</div><div class="lbl" style="color:var(--side-a)">${esc(SA.name)}</div></div></div>
-   <div class="zg-token" id="zg">${nameTile(Q.tokenLabel)}<span class="dim">${esc(Q.tokenLabel)} · 지금 소속: <b id="zgside" style="color:${sideColor(mf)}">${esc(sideShort(mf))}</b></span></div>
-   <p class="note">${esc(Q.baseNote)}</p>
-   <p><button class="btn" id="mv">${esc(Q.moveButton)}</button></p><div id="mvres"></div></div></section>
+/* 한 사람의 소속 바꾸기(또는 빼기) + 보너스 가정. 바꿀 때마다 두 진영의 몫을 한 줄씩 더해 앞 줄과 견준다 */
+ACT.whatif=(el,unlock)=>{
+ const Q=K.q6,D=S.t.d6=S.t.d6||{tried:[]},mf=PP[Q.mover].f,rows=whatifRows();
+ el.innerHTML=`<section class="step">${stepH(1,"지금 기록대로 계산하면")}<div class="box">${duelHTML()}<div id="g6"></div>
+   <p class="note">${SHARE_NOTE} ${esc(basis())} ${esc(Q.baseNote)}</p>
+   <div class="zg-token" id="zg">${mini(Q.tokenLabel)}<span>${esc(Q.tokenLabel)} · 지금 소속: <b id="zgside" style="color:${sideColor(mf)}">${esc(sideShort(mf))}</b></span></div>
+   <p style="text-align:center"><button class="btn" id="mv">${esc(Q.moveButton)}</button></p><p class="note" id="mvres" hidden>${esc(Q.movedNote)}</p></div></section>
   <section class="step" id="w6" hidden>${stepH(2,esc(Q.askTitle))}<div class="box"><div class="opts" id="wopts"><button class="opt" data-v="env">${esc(Q.env.label)}</button><button class="opt" data-v="zg">${esc(Q.follow.label)}</button></div><div id="wres"></div></div></section>
   <div id="n6"></div>`;
- const anim=i=>duel("#aw","#aa",i<45?"b":i>=65?"a":"tie");
- const setG=(i,ghost)=>{$("#g6").innerHTML=gaugeHTML(ghost??i,ghost);requestAnimationFrame(()=>requestAnimationFrame(()=>{const g=$("#g6");if(!g)return;g.querySelector(".pin").style.left=i+"%";g.querySelector(".v").textContent=i;g.querySelector(".verd").textContent=verdict(i)}));anim(i)};
- const moved=()=>{const m=idx(MOVED,"env");$("#mv").hidden=true;setG(m,base);
+ const show=k=>{$("#g6").innerHTML=shares(rows.slice(0,k));const i=rows[k-1][1];duel(verdict(i)==="비슷함"?"tie":i>50?"a":"b")};
+ const moved=()=>{$("#mv").hidden=true;$("#mvres").hidden=false;show(2);
   const zs=$("#zgside");zs.textContent=sideShort(Q.to);zs.style.color=sideColor(Q.to);$("#zg").classList.add(Q.to?"to-b":"to-out");
-  $("#mvres").innerHTML=`<p class="big">${base} → <span style="color:var(--gold)">${m}</span></p><p class="note">${esc(Q.movedNote)}</p>`;$("#w6").hidden=false;S.t.moved=1;save();drawWind(true)};
- const drawWind=quiet=>{$$("#wopts .opt").forEach(b=>b.setAttribute("aria-pressed",String(D.w===b.dataset.v)));if(!D.w)return;
-  const v=idx(MOVED,D.w);if(!quiet)setG(v,base);
-  $("#wres").innerHTML=`<p class="big" style="margin-bottom:0">${v} · ${verdict(v)}</p><p class="note">${esc(D.w==="zg"?Q.follow.note:Q.env.note)}${D.tried.length<2?" 다른 가정도 눌러 보시지요.":""}</p>`;
-  if(D.tried.length>=2){const e=idx(MOVED,"env"),z=idx(MOVED,"zg");
-   $("#n6").innerHTML=named("가정 실험과 전제",fill(Q.named,{e,z,ve:verdict(e),vz:verdict(z)}));unlock()}};
+  $("#w6").hidden=false;S.t.moved=1;save();drawWind()};
+ const drawWind=()=>{$$("#wopts .opt").forEach(b=>b.setAttribute("aria-pressed",String(D.w===b.dataset.v)));if(!D.w)return;
+  const pick=rows[D.w==="zg"?2:1];
+  $("#wres").innerHTML=`<div style="margin-top:14px">${shares(D.tried.length<2?[rows[0],pick]:rows)}</div><p class="note">${esc(D.w==="zg"?Q.follow.note:Q.env.note)}${D.tried.length<2?" 다른 가정도 눌러 보시지요.":""}</p>`;
+  if(D.tried.length>=2){$("#n6").innerHTML=named("가정 실험과 전제",fill(Q.named,whatifVals()));unlock()}};
  $("#mv").onclick=moved;
  $("#wopts").onclick=e=>{const b=e.target.closest(".opt");if(!b)return;D.w=b.dataset.v;if(!D.tried.includes(D.w))D.tried.push(D.w);save();drawWind()};
- if(S.t.moved)moved();
+ show(1);if(S.t.moved)moved();
 };
 
-/* ===== 의뢰 게시판: 임무 6개를 마친 뒤 여는 추가 의뢰 (내용은 CONTENT.requests) ===== */
-const REQS=K.requests||[];
-const sayBox=([who,side,hz,text])=>`<div class="talk"><div class="box face" aria-hidden="true">${PORTRAITS[who]||who==="기록관"?portrait(who):`<span class="hz big">${hz}</span>`}</div><div class="box dlg"><div class="who">${esc(who)} · ${esc(side)}</div><div class="say">${esc(text)}</div></div></div>`;
+/* 먼저 짐작하기: 맞고 틀림은 매기지 않고 결과 옆에 나란히 둔다 */
+const guessBox=(id,q,opts,v)=>`<section class="step">${stepH(1,esc(q))}<div class="box"><p class="note" style="margin-top:0">짐작은 맞고 틀림을 매기지 않습니다. 마지막에 결과와 나란히 놓습니다.</p><div class="row">${seg(id,opts,v||"")}</div></div></section>`;
+const guessed=(opts,v)=>`<p class="note">처음 짐작: ${esc((opts.find(o=>o[0]===v)||[])[1]||"없음")}</p>`;
+const mark=(box,ok,text)=>{box.hidden=false;box.className=ok?"fb":"fb bad";box.innerHTML=`<b>${ok?"맞습니다.":"다시 생각해 보시지요."}</b> ${esc(text)}`};
 
-/* 정사 대조 의뢰: 같은 명단, 같은 이름 표로 연의(문단)와 정사(문장)를 세어 비중(%)으로 견준다 */
-function request(i){
- const r=REQS[i],Rq=S.req[r.id]=S.req[r.id]||{};save();fxLevel=1;onBack=()=>map();onAdvance=null;
- ({classify:reqClassify,timeline:reqTimeline,network:reqNetwork}[r.type]||reqCompare)(r,Rq);
-}
-/* 관계망 의뢰: BATTLE.network 인물과 같은 문단에 나온 횟수(TIES)를 연결선으로 그리고, 학습자가 각 사람의 실제 관계를 붙인다 */
+/* 관계망: BATTLE.network 인물과 같은 문단에 나온 횟수(TIES)를 연결선으로 그리고, 학습자가 각 사람의 실제 관계를 붙인다 */
 const tieOf=n=>(TIES[n]||[]).reduce((a,b)=>a+b,0);
 function netSVG(cards,pick,catKo){
  const C0=BATTLE.network,W=360,H=300,cx=W/2,cy=H/2,R=115,mx=Math.max(...cards.map(c=>tieOf(c.n)));
  const pos=cards.map((c,k)=>{const a=-Math.PI/2+k*2*Math.PI/cards.length;return [cx+R*Math.cos(a),cy+R*Math.sin(a)]});
  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:520px;display:block;margin:0 auto" role="img" aria-label="${esc(PP[C0].ko)}${jo(PP[C0].ko,"과","와")} 함께 나온 사람의 연결선. 굵을수록 같은 문단에 자주 나옴">
   ${cards.map((c,k)=>`<line x1="${cx}" y1="${cy}" x2="${pos[k][0]}" y2="${pos[k][1]}" stroke="var(--${PP[c.n].f})" stroke-opacity=".7" stroke-width="${1+tieOf(c.n)/mx*9}"${pick[k]==="left"?' stroke-dasharray="6 4"':""}/>`).join("")}
-  <circle cx="${cx}" cy="${cy}" r="24" fill="var(--${PP[C0].f})"/><text x="${cx}" y="${cy+6}" text-anchor="middle" font-size="17" fill="#fff" lang="zh-Hant">${esc(C0)}</text>
+  <circle cx="${cx}" cy="${cy}" r="24" fill="var(--${PP[C0].f})"/><text x="${cx}" y="${cy+5}" text-anchor="middle" font-size="15" fill="#fff">${esc(PP[C0].ko)}</text>
   ${cards.map((c,k)=>{const [x,y]=pos[k];return `<circle cx="${x}" cy="${y}" r="17" fill="#111" stroke="var(--${PP[c.n].f})" stroke-width="3"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" fill="var(--ink)">${esc(PP[c.n].ko)}</text><text x="${x}" y="${y+32}" text-anchor="middle" font-size="11" fill="var(--dim)">${tieOf(c.n)}${pick[k]?" · "+esc(catKo[pick[k]]):""}</text>`}).join("")}</svg>`}
-function reqNetwork(r,Rq){
- const pick=Rq.pick=Rq.pick||{},catKo=Object.fromEntries(r.cats),C0=BATTLE.network;
+ACT.network=(el,unlock)=>{
+ const r=K.network,T=S.t.net=S.t.net||{pick:{}},pick=T.pick,catKo=Object.fromEntries(r.cats),who=PP[BATTLE.network].ko,gwa=who+jo(who,"과","와");
  const top5=[...r.cards].sort((a,b)=>tieOf(b.n)-tieOf(a.n)).slice(0,5);
- app.innerHTML=`${hud()}<section class="stack">
-  <div class="box qhead"><div class="tag">숫자 의심하기 · ${esc(r.sub)}</div><h1>${esc(r.title)}</h1><p class="note" style="margin:0">${esc(r.line)}</p></div>
-  ${r.intro.map(sayBox).join("")}
-  <section class="step">${stepH(1,esc(r.guessQ))}<div class="box"><p class="note" style="margin-top:0">짐작은 맞고 틀림을 매기지 않습니다. 마지막에 계산 결과와 나란히 놓습니다.</p><div class="row">${seg("nguess",r.guessOpts,Rq.guess||"")}</div></div></section>
-  <section class="step" id="n2" hidden>${stepH(2,`${esc(PP[C0].ko)}의 연결선에 관계를 붙여 보시지요`)}<div class="box"><div id="nsvg"></div><p class="note">선이 굵을수록 ${esc(PP[C0].ko)}${jo(PP[C0].ko,"과","와")} 같은 문단에 자주 나왔습니다. 숫자는 함께 나온 문단 수, 색은 데이터에 적힌 소속입니다.</p></div>
-   <div class="stack" id="ncards" style="margin-top:14px">${r.cards.map((c,k)=>`<div class="box" data-k="${k}"><p style="margin-top:0">${nameTile(PP[c.n].ko)} <b>${esc(PP[c.n].ko)}</b> <span class="dim">· 데이터 소속 ${esc(FN[PP[c.n].f])} · 함께 나온 문단 ${tieOf(c.n)}</span></p><p class="note" style="margin:0 0 8px">${esc(c.fact)}</p><div class="row">${seg("nc"+k,r.cats,pick[k]||"")}</div><p class="fb" hidden></p></div>`).join("")}</div></section>
-  <section class="step" id="n3" hidden>${stepH(3,"관계별로 연결선을 모아 보면")}<div class="box" id="n3box"></div></section>
-  <section class="step" id="n4" hidden>${stepH(4,esc(r.check.q))}<div class="box"><div class="opts" id="ncheck">${r.check.opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join("")}</div><p class="fb" id="ncfb" hidden></p></div></section>
-  <div id="n5" class="stack" hidden></div>
-  <div class="row sb"><button class="btn ghost" id="back">◀ 지도로</button><span class="mission">의뢰 · ${esc(r.title)} · Esc: 지도로</span></div></section>`;
- wireHud();$("#back").onclick=()=>map();
+ el.innerHTML=`${guessBox("nguess",r.guessQ,r.guessOpts,T.guess)}
+  <section class="step" id="n2" hidden>${stepH(2,`${esc(who)}의 연결선에 관계를 붙여 보시지요`)}<div class="box"><div id="nsvg"></div><p class="note">선이 굵을수록 ${esc(gwa)} 같은 문단에 자주 나왔습니다. 숫자는 함께 나온 문단 수, 색은 데이터에 적힌 소속입니다.</p></div>
+   <div class="stack" id="ncards">${r.cards.map((c,k)=>`<div class="box" data-k="${k}"><p class="row" style="margin-top:0">${mini(PP[c.n].ko)}<b>${esc(PP[c.n].ko)}</b><span class="dim">데이터 소속 ${esc(FN[PP[c.n].f])} · 함께 나온 문단 ${tieOf(c.n)}</span></p><p class="note" style="margin:0 0 8px">${esc(c.fact)}</p><div class="row">${seg("nc"+k,r.cats,pick[k]||"")}</div><p class="fb" hidden></p></div>`).join("")}</div></section>
+  <section class="step" id="n3" hidden>${stepH(3,"관계별로 연결선을 모아 보면")}<div class="box" id="n3box"></div>${named(...r.named)}</section>`;
  const ok=k=>pick[k]===r.cards[k].ans;
- const fb=k=>{const c=r.cards[k],box=$(`#ncards [data-k="${k}"] .fb`);if(!pick[k]){box.hidden=true;return}
-  box.hidden=false;box.className=ok(k)?"fb":"fb bad";box.innerHTML=`<b>${ok(k)?"맞습니다.":"다시 생각해 보시지요."}</b> ${esc(ok(k)?c.why:c.hint)}`};
- const recount=()=>{$("#nsvg").innerHTML=netSVG(r.cards,pick,catKo);const all=r.cards.every((_,k)=>ok(k));$("#n3").hidden=!all;$("#n4").hidden=!all;if(!all)return;
-  const sum=Object.fromEntries(r.cats.map(([k])=>[k,r.cards.filter(c=>c.ans===k).reduce((x,c)=>x+tieOf(c.n),0)])),mx=Math.max(...Object.values(sum),1);
-  const ally5=top5.filter(c=>c.ans===r.cats[0][0]);
-  Rq.vals={ally5:ally5.length,top5:top5.map(c=>PP[c.n].ko).join("·"),allyNames:ally5.map(c=>PP[c.n].ko).join("·")||"없음",...sum};save();
-  $("#n3box").innerHTML=`${barsHTML(r.cats.map(([k,l],i)=>({label:l,v:sum[k],c:["var(--shu)","var(--wei)","var(--dim)"][i]})),mx,"")}
-   <p class="big" style="margin-bottom:0">가장 굵은 다섯 줄 중 ${esc(catKo[r.cats[0][0]])} <span style="color:var(--gold)">${ally5.length}명</span></p><p class="note">다섯 줄: ${esc(Rq.vals.top5)}. 숫자는 ${esc(PP[C0].ko)}${jo(PP[C0].ko,"과","와")} 같은 문단에 함께 나온 횟수를 관계별로 더한 것입니다.</p>`};
- const conclude=()=>{Rq.text=fill(r.conclusion,Rq.vals);Rq.done=1;save();const g=(r.guessOpts.find(o=>o[0]===Rq.guess)||[])[1];
-  $("#n5").hidden=false;$("#n5").innerHTML=`<section class="box gold"><div class="tag">결론</div><p style="margin:8px 0 0">${esc(Rq.text)}</p><p class="note">처음 짐작: ${esc(g||"없음")} · 계산 결과: ${Rq.vals.ally5}명</p></section>${named(r.named[0],r.named[1])}${r.outro.map(sayBox).join("")}
-   <section class="box"><div class="tool-get"><span class="tl on" aria-hidden="true">${r.reward.ch}</span><div><span class="dim">의뢰 보상</span><br><b class="px">${esc(r.reward.name)}</b> · ${esc(r.reward.does)}</div></div><p style="margin-top:14px"><button class="btn" id="ndone">지도로 ▶</button></p></section>`;
-  $("#ndone").onclick=()=>map()};
- onSeg("nguess",v=>{Rq.guess=v;save();$("#n2").hidden=false});
+ const fb=k=>{if(pick[k])mark($(`#ncards [data-k="${k}"] .fb`),ok(k),ok(k)?r.cards[k].why:r.cards[k].hint)};
+ const recount=()=>{$("#nsvg").innerHTML=netSVG(r.cards,pick,catKo);const all=r.cards.every((_,k)=>ok(k));$("#n3").hidden=!all;if(!all)return;
+  const sum=Object.fromEntries(r.cats.map(([k])=>[k,r.cards.filter(c=>c.ans===k).reduce((x,c)=>x+tieOf(c.n),0)]));
+  const ally5=top5.filter(c=>c.ans===r.cats[0][0]),ko=L=>L.map(c=>PP[c.n].ko).join("·");
+  T.vals={ally5:ally5.length,top5:ko(top5),allyNames:ko(ally5),...sum};save();
+  $("#n3box").innerHTML=`${barsHTML(r.cats.map(([k,l],i)=>({label:l,v:sum[k],c:["var(--shu)","var(--wei)","var(--dim)"][i]})),Math.max(...Object.values(sum),1))}
+   <p class="note">숫자는 ${esc(gwa)} 같은 문단에 함께 나온 횟수를 관계별로 더한 것입니다.</p>
+   <p class="big" style="margin-bottom:0">가장 굵은 다섯 줄 중 ${esc(catKo[r.cats[0][0]])} <span style="color:var(--gold)">${ally5.length}명</span></p>${guessed(r.guessOpts,T.guess)}<p class="note">다섯 줄: ${esc(T.vals.top5)}</p>`;
+  unlock()};
+ onSeg("nguess",v=>{T.guess=v;save();$("#n2").hidden=false});
  r.cards.forEach((_,k)=>{onSeg("nc"+k,v=>{pick[k]=v;save();fb(k);recount()});fb(k)});
- $("#ncheck").onclick=e=>{const b=e.target.closest(".opt");if(!b)return;const k=+b.dataset.k,good=k===r.check.ok,f=$("#ncfb");f.hidden=false;$$("#ncheck .opt").forEach(x=>x.classList.remove("ok","no"));
-  b.classList.add(good?"ok":"no");f.className=good?"fb":"fb bad";f.innerHTML=`<b>${good?"맞습니다.":"다시 생각해 보시지요."}</b> ${esc(r.check.why[k])}`;if(good)conclude()};
- $("#n2").hidden=!Rq.guess;recount();if(Rq.done)conclude();
-}
-/* 소속 타임라인 의뢰: 편을 바꾼 사람의 문단(PARAS)을 넘어간 문단 앞뒤로 나눠, 앞은 r.from 세력으로 센다 */
+ $("#n2").hidden=!T.guess;recount();
+};
+
+/* 타임라인: 사람마다 나온 문단(PARAS)을 순서대로 놓고 기준이 되는 문단을 찾는다.
+   from 카드(관도)는 넘어간 첫 문단 앞을 from 세력으로, 점수를 배우기 전이므로 나온 문단 수로 견준다.
+   drop 카드(오장원)는 at 문단 뒤를 빼고 두 진영의 몫으로 견준다. 화면 문구는 K.timeline.words */
 const tlKey=p=>p[0]+"."+p[1];
-function reqTimeline(r,Rq){
- // 화면 문구는 r.words(형식: docs/BATTLE_CONTENT_FORMAT.md). drop 카드는 at 문단 뒤를 빼고 센다
- const pick=Rq.pick=Rq.pick||{},base=idx(null,"env"),open={},W=r.words;
+ACT.timeline=(el,unlock)=>{
+ const r=K.timeline,W=r.words,T=S.t.tl=S.t.tl||{pick:{}},pick=T.pick,open={},drop=r.cards[0].drop;
  const ok=k=>pick[k]===tlKey(r.cards[k].at);
- app.innerHTML=`${hud()}<section class="stack">
-  <div class="box qhead"><div class="tag">숫자 의심하기 · ${esc(r.sub)}</div><h1>${esc(r.title)}</h1><p class="note" style="margin:0">${esc(r.line)}</p></div>
-  ${r.intro.map(sayBox).join("")}
-  <section class="step">${stepH(1,esc(fill(W.guess,{base})))}<div class="box"><p class="note" style="margin-top:0">짐작은 맞고 틀림을 매기지 않습니다. 마지막에 계산 결과와 나란히 놓습니다.</p><div class="row">${seg("tguess",[["up","올라간다"],["same","비슷하다"],["down","내려간다"]],Rq.guess||"")}</div></div></section>
-  <section class="step" id="t2" hidden>${stepH(2,esc(W.find))}<div class="stack">${r.cards.map((c,k)=>`<div class="box" data-k="${k}"><p style="margin-top:0">${nameTile(PP[c.n].ko)} <b>${esc(PP[c.n].ko)}</b> <span class="dim">· 등장 문단 ${PARAS[c.n].length}개</span></p><div class="chips" id="tc${k}"></div><div class="tx"></div><p class="fb" hidden></p></div>`).join("")}</div></section>
-  <section class="step" id="t3" hidden>${stepH(3,esc(W.split))}<div class="box" id="t3box"></div></section>
-  <section class="step" id="t4" hidden>${stepH(4,esc(r.check.q))}<div class="box"><div class="opts" id="tcheck">${r.check.opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join("")}</div><p class="fb" id="tcfb" hidden></p></div></section>
-  <div id="t5" class="stack" hidden></div>
-  <div class="row sb"><button class="btn ghost" id="back">◀ 지도로</button><span class="mission">의뢰 · ${esc(r.title)} · Esc: 지도로</span></div></section>`;
- wireHud();$("#back").onclick=()=>map();
- const drawCard=k=>{const c=r.cards[k],L=PARAS[c.n],box=$(`#t2 [data-k="${k}"]`),cut=L.findIndex(p=>tlKey(p)===pick[k]);
-  $("#tc"+k).innerHTML=L.map((p,i)=>`<button data-i="${i}" aria-pressed="${tlKey(p)===open[k]}" style="--c:${cut<0?"var(--line)":c.drop?(i<=cut?"var(--gold)":"var(--dim)"):i<cut?"var(--side-b)":"var(--side-a)"}">${p[0]}회 ${p[1]}</button>`).join("");
-  const p=L.find(p=>tlKey(p)===open[k]),fb=box.querySelector(".fb");
+ el.innerHTML=`${guessBox("tguess",W.guess,r.guessOpts,T.guess)}
+  <section class="step" id="t2" hidden>${stepH(2,esc(W.find))}<p class="note" style="margin:0">숫자 칸은 그 사람이 나온 문단입니다(예: 30회 15번째 문단). 눌러서 읽어 보시지요.</p>${r.cards.map((c,k)=>`<div class="box" data-k="${k}"><p class="row" style="margin-top:0">${mini(PP[c.n].ko)}<b>${esc(PP[c.n].ko)}</b><span class="dim">나온 문단 ${PARAS[c.n].length}개</span></p><div class="chips" id="tc${k}"></div><div class="tx"></div><p class="fb" hidden></p></div>`).join("")}</section>
+  <section class="step" id="t3" hidden>${stepH(3,esc(W.split))}<div class="box" id="t3box"></div>${named(...r.named)}</section>`;
+ const drawCard=k=>{const c=r.cards[k],P=PARAS[c.n],box=$(`#t2 [data-k="${k}"]`),cut=P.findIndex(p=>tlKey(p)===pick[k]);
+  $("#tc"+k).innerHTML=P.map((p,i)=>`<button data-i="${i}" aria-pressed="${tlKey(p)===open[k]}" style="--c:${cut<0?"var(--line)":c.drop?(i<=cut?"var(--gold)":"var(--dim)"):i<cut?"var(--side-b)":"var(--side-a)"}">${p[0]}회 ${p[1]}</button>`).join("");
+  const p=P.find(p=>tlKey(p)===open[k]);
   box.querySelector(".tx").innerHTML=p?`<blockquote class="ev">${esc(p[3]||"번역이 없는 문단입니다.")}</blockquote><p><button class="btn" data-cut="${tlKey(p)}">${esc(W.cut)}</button></p>`:"";
-  if(!pick[k]){fb.hidden=true;return}
-  const [ch,ix]=pick[k].split(".").map(Number),[ach,aix]=c.at,early=ch*1000+ix<ach*1000+aix;fb.hidden=false;fb.className=ok(k)?"fb":"fb bad";
-  fb.innerHTML=ok(k)?`<b>맞습니다.</b> ${esc(c.why)}`:`<b>다시 생각해 보시지요.</b> ${esc(PP[c.n].ko)}${jo(PP[c.n].ko,"은","는")} ${esc(early?W.early:W.late)}`};
- const recount=()=>{const all=r.cards.every((_,k)=>ok(k));$("#t3").hidden=!all;$("#t4").hidden=!all;if(!all)return;
-  const {PP:Q,roster:ro}=C.split(PP,roster(),PARAS,r.cards),after=C.allyIndex(Q,S.w,ro,null,"env"),parts={};
-  r.cards.forEach(c=>{if(Q[c.n+"·前"])parts[c.n]={pre:C.score(Q,c.n+"·前",S.w),post:C.score(Q,c.n,S.w)};
-   else if(c.drop&&ro.includes(c.n)){const kept=C.score(Q,c.n,S.w);parts[c.n]={pre:kept,post:C.score(PP,c.n,S.w)-kept}}});
-  const sum=(P,R)=>({a:R.filter(n=>sideOf(P[n].f)==="a").reduce((x,n)=>x+C.score(P,n,S.w),0),b:R.filter(n=>sideOf(P[n].f)==="b").reduce((x,n)=>x+C.score(P,n,S.w),0)});
-  const s0=sum(PP,roster()),s1=sum(Q,ro),moved=s1.b-s0.b;
-  Rq.vals={before:base,after,vb:verdict(base),va:verdict(after),moved,dropped:s0.a+s0.b-s1.a-s1.b};save();
-  $("#t3box").innerHTML=`${r.cards.filter(c=>parts[c.n]).map(c=>`<p style="margin:0 0 6px">${nameTile(PP[c.n].ko)} ${esc(PP[c.n].ko)}: <span style="color:${c.drop?"var(--gold)":"var(--side-b)"}">${esc(W.pre)} ${parts[c.n].pre}점</span> · <span style="color:${c.drop?"var(--dim)":"var(--side-a)"}">${esc(W.post)} ${parts[c.n].post}점</span></p>`).join("")}
-   <div class="cols" style="margin-top:12px"><div><div class="tag">${esc(W.before)}</div>${tugHTML(s0.b,s0.a)}</div><div><div class="tag">${esc(W.after)}</div>${tugHTML(s1.b,s1.a)}</div></div>
-   <p class="big" style="margin-bottom:0">지수 ${base} → <span style="color:var(--gold)">${after}</span> <span class="dim" style="font-size:16px">${esc(verdict(base))} → ${esc(verdict(after))}</span></p><p class="note">${esc(W.note)}</p>`};
- const conclude=()=>{Rq.text=fill(r.conclusion,Rq.vals);Rq.done=1;save();const g={up:"올라간다",same:"비슷하다",down:"내려간다"}[Rq.guess];
-  $("#t5").hidden=false;$("#t5").innerHTML=`<section class="box gold"><div class="tag">결론</div><p style="margin:8px 0 0">${esc(Rq.text)}</p><p class="note">처음 짐작: ${g||"없음"} · 계산 결과: ${Rq.vals.before} → ${Rq.vals.after}</p></section>${named(r.named[0],r.named[1])}${r.outro.map(sayBox).join("")}
-   <section class="box"><div class="tool-get"><span class="tl on" aria-hidden="true">${r.reward.ch}</span><div><span class="dim">의뢰 보상</span><br><b class="px">${esc(r.reward.name)}</b> · ${esc(r.reward.does)}</div></div><p style="margin-top:14px"><button class="btn" id="tdone">지도로 ▶</button></p></section>`;
-  $("#tdone").onclick=()=>map()};
- onSeg("tguess",v=>{Rq.guess=v;save();$("#t2").hidden=false});
+  if(!pick[k])return;
+  const [ch,ix]=pick[k].split(".").map(Number),[ach,aix]=c.at,name=PP[c.n].ko;
+  mark(box.querySelector(".fb"),ok(k),ok(k)?c.why:`${name}${jo(name,"은","는")} ${ch*1000+ix<ach*1000+aix?W.early:W.late}`)};
+ const recount=()=>{const all=r.cards.every((_,k)=>ok(k));$("#t3").hidden=!all;if(!all)return;
+  // 앞 몫과 뒤 몫: from은 문단 수, drop은 점수
+  const cutAt=c=>PARAS[c.n].findIndex(p=>tlKey(p)===tlKey(c.at)),ro=roster(),pa={a:0,b:0};
+  ro.forEach(n=>{const s=sideOf(PP[n].f);if(s)pa[s]+=PP[n].pa});
+  let parts,body;
+  if(drop){
+   const Q=C.split(PP,ro,PARAS,r.cards).PP,before=C.allyIndex(PP,S.w,ro,null,"env"),after=C.allyIndex(Q,S.w,ro,null,"env");
+   parts=r.cards.map(c=>{const pre=C.score(Q,c.n,S.w);return [c,pre,C.score(PP,c.n,S.w)-pre]});
+   T.vals={before:lab(before),after:lab(after),dropped:parts.reduce((x,[,,post])=>x+post,0)};
+   body=shares([[W.before,before],[W.after,after]])+`<p class="note">${SHARE_NOTE}</p>`;
+  }else{
+   parts=r.cards.map(c=>[c,cutAt(c),PARAS[c.n].length-cutAt(c)]);
+   const q={...pa};parts.forEach(([c,pre])=>{q[sideOf(PP[c.n].f)]-=pre;q[sideOf(c.from)]+=pre});
+   T.vals={a0:pa.a,b0:pa.b,a1:q.a,b1:q.b,d0:pa.a-pa.b,d1:q.a-q.b};
+   body=[[W.before,pa],[W.after,q]].map(([l,s])=>`<div class="shr"><div class="sl"><span>${esc(l)}</span><b>${SA.short} ${s.a-s.b}문단 많음</b></div>${tugHTML(s.b,s.a,"문단")}</div>`).join("");
+   body=`<div class="shares">${body}</div>`;
+  }
+  save();const u=drop?"점":"문단";
+  $("#t3box").innerHTML=`${parts.map(([c,pre,post])=>`<p class="row" style="margin:0 0 6px">${mini(PP[c.n].ko)}<span>${esc(PP[c.n].ko)}: <b style="color:${c.drop?"var(--gold)":"var(--side-b)"}">${esc(W.pre)} ${pre}${u}</b> · <b style="color:${c.drop?"var(--dim)":"var(--side-a)"}">${esc(W.post)} ${post}${u}</b></span></p>`).join("")}
+   <div style="margin-top:14px">${body}</div>${guessed(r.guessOpts,T.guess)}<p class="note">${esc(W.note)}</p>`;
+  unlock()};
+ onSeg("tguess",v=>{T.guess=v;save();$("#t2").hidden=false});
  $("#t2").onclick=e=>{const b=e.target.closest("button");if(!b)return;const k=+b.closest("[data-k]").dataset.k;
   if(b.dataset.i!=null)open[k]=tlKey(PARAS[r.cards[k].n][+b.dataset.i]);else if(b.dataset.cut){pick[k]=b.dataset.cut;save()}else return;drawCard(k);recount()};
- $("#tcheck").onclick=e=>{const b=e.target.closest(".opt");if(!b)return;const k=+b.dataset.k,good=k===r.check.ok,f=$("#tcfb");f.hidden=false;$$("#tcheck .opt").forEach(x=>x.classList.remove("ok","no"));
-  b.classList.add(good?"ok":"no");f.className=good?"fb":"fb bad";f.innerHTML=`<b>${good?"맞습니다.":"다시 생각해 보시지요."}</b> ${esc(r.check.why[k])}`;if(good)conclude()};
- $("#t2").hidden=!Rq.guess;r.cards.forEach((_,k)=>{open[k]=pick[k];drawCard(k)});recount();if(Rq.done)conclude();
-}
-/* 분류하기 의뢰: 지표가 센 문단을 학습자가 직접 읽고 나눠, 재려던 것만 남긴 숫자로 다시 계산한다 */
-function reqClassify(r,Rq){
- const pick=Rq.pick=Rq.pick||{},fi=at(r.indicator),ko=indKo(r.indicator),P=r.person;
- const catKo=Object.fromEntries(r.cats);
- app.innerHTML=`${hud()}<section class="stack">
-  <div class="box qhead"><div class="tag">숫자 의심하기 · ${esc(r.sub)}</div><h1>${esc(r.title)}</h1><p class="note" style="margin:0">${esc(r.line)}</p></div>
-  ${r.intro.map(sayBox).join("")}
-  <section class="step">${stepH(1,`${esc(PP[P].ko)}의 '${esc(ko)}' 문단 ${r.cards.length}개를 나눠 보시지요`)}<div class="stack" id="ccards">${r.cards.map((c,k)=>`<div class="box" data-k="${k}"><p class="note" style="margin-top:0">『삼국지연의』 ${c.ch}회</p><blockquote class="ev">${hiKw(c.ko,ko)}<br><span class="dim" lang="zh-Hant">${esc(c.zh)}</span></blockquote>
-   <div class="row" style="margin-top:8px">${seg("cc"+k,r.cats,pick[k]||"")}</div><p class="fb" hidden></p></div>`).join("")}</div></section>
-  <section class="step" id="c2" hidden>${stepH(2,"내가 나눈 대로 다시 세면")}<div class="box" id="c2box"></div></section>
-  <section class="step" id="c3" hidden>${stepH(3,esc(r.check.q))}<div class="box"><div class="opts" id="ccheck">${r.check.opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join("")}</div><p class="fb" id="ccfb" hidden></p></div></section>
-  <div id="c4" class="stack" hidden></div>
-  <div class="row sb"><button class="btn ghost" id="back">◀ 지도로</button><span class="mission">의뢰 · ${esc(r.title)} · Esc: 지도로</span></div></section>`;
- wireHud();$("#back").onclick=()=>map();
- const ro=roster();
- const fixed=()=>{const Q=JSON.parse(JSON.stringify(PP)),mine=r.cards.filter((_,k)=>pick[k]===r.keep).length;
-  Q[P].yy[fi]=mine;for(const [n,v] of Object.entries(r.others||{}))if(Q[n])Q[n].yy[fi]=v;return {Q,mine}};
- const fb=k=>{const c=r.cards[k],box=$(`#ccards [data-k="${k}"] .fb`),v=pick[k];if(!v){box.hidden=true;return}
-  const ok=c.ans.includes(v);box.hidden=false;box.className=ok?"fb":"fb bad";box.innerHTML=`<b>${ok?"맞습니다.":"다시 생각해 보시지요."}</b> ${esc(c.why)}`};
+ $("#t2").hidden=!T.guess;r.cards.forEach((_,k)=>{open[k]=pick[k];drawCard(k)});recount();
+};
+
+/* 분류하기: 지표가 센 문단을 학습자가 직접 읽고 나눠, 재려던 것만 남긴다. 고친 숫자는 뒤 임무의 점수에도 쓴다(dataset) */
+ACT.classify=(el,unlock)=>{
+ const r=K.classify,T=S.t.cl=S.t.cl||{pick:{}},pick=T.pick,fi=at(r.indicator),ko=indKo(r.indicator),P=r.person,who=PP[P].ko,ro=roster(),catKo=Object.fromEntries(r.cats);
+ const bars=Q=>{const top=[...ro].sort((a,b)=>Q[b].yy[fi]-Q[a].yy[fi]).slice(0,5);return barsHTML(top.map(n=>({label:PP[n].ko,v:Q[n].yy[fi],c:`var(--${PP[n].f})`})),Math.max(Q[top[0]].yy[fi],1))};
+ el.innerHTML=`<section class="step">${stepH(1,`'${esc(ko)}' 글자와 함께 나온 횟수`)}<div class="box">${bars(PP)}<p class="note">${esc(r.line)}</p></div></section>
+  <section class="step">${stepH(2,`${esc(who)}의 '${esc(ko)}' 문단 ${r.cards.length}개를 나눠 보시지요`)}<div class="stack" id="ccards">${r.cards.map((c,k)=>`<div class="box" data-k="${k}"><p class="note" style="margin-top:0">『삼국지연의』 ${c.ch}회</p><blockquote class="ev">${hiKw(c.ko,ko)}<br><span class="dim" lang="zh-Hant">${esc(c.zh)}</span></blockquote>
+   <div class="row" style="margin-top:8px">${seg("cc"+k,r.cats,pick[k]||"")}</div><p class="fb" hidden></p></div>`).join("")}</div><p class="note" id="cleft"></p></section>
+  <section class="step" id="c2" hidden>${stepH(3,"내가 나눈 대로 다시 세면")}<div class="box" id="c2box"></div>${named(...r.named)}</section>`;
+ const ok=k=>r.cards[k].ans.includes(pick[k]);
+ const fb=k=>{if(pick[k])mark($(`#ccards [data-k="${k}"] .fb`),ok(k),r.cards[k].why)};
  const recount=()=>{
-  const all=r.cards.every((_,k)=>pick[k]);$("#c2").hidden=!all;$("#c3").hidden=!all;if(!all)return;
-  const {Q,mine}=fixed(),top=(T)=>[...ro].sort((a,b)=>T[b].yy[fi]-T[a].yy[fi]).slice(0,5);
-  const before=idx(null,"env"),after=C.allyIndex(Q,S.w,ro,null,"env");
-  const bars=T=>{const t=top(T);return barsHTML(t.map(n=>({label:PP[n].ko,v:T[n].yy[fi],c:`var(--${PP[n].f})`})),Math.max(T[t[0]].yy[fi],1),"")};
-  Rq.vals={mine,other:Object.values(r.others||{})[0],before,after};save();
-  $("#c2box").innerHTML=`<p style="margin-top:0">'${esc(catKo[r.keep])}'만 남기면 ${esc(PP[P].ko)}의 '${esc(ko)}'은 <b>${PP[P].yy[fi]} → ${mine}</b>입니다.</p>
+  const left=r.cards.filter((_,k)=>!ok(k)).length;T.ok=left?0:1;
+  $("#cleft").textContent=left?`아직 ${left}개가 남았습니다.`:"";$("#c2").hidden=!!left;if(left)return;
+  const Q=cleaned(),mine=Q[P].yy[fi],before=C.allyIndex(PP,S.w,ro,null,"env"),after=C.allyIndex(Q,S.w,ro,null,"env");
+  T.vals={mine,other:Object.values(r.others)[0],before:lab(before),after:lab(after)};save();
+  $("#c2box").innerHTML=`<p style="margin-top:0">'${esc(catKo[r.keep])}'만 남기면 ${esc(who)}의 '${esc(ko)}'은 <b>${PP[P].yy[fi]} → ${mine}</b>입니다.</p>
    <div class="cols"><div><div class="tag">기계로 센 '${esc(ko)}'</div>${bars(PP)}</div><div><div class="tag">내가 나눈 '${esc(ko)}'</div>${bars(Q)}</div></div>
-   <p class="note">${esc(r.othersNote||"")}</p>
-   <p class="big" style="margin-bottom:0">지수 ${before} → <span style="color:var(--gold)">${after}</span></p><p class="note">같은 명단과 점수 규칙으로, 고친 '${esc(ko)}' 숫자만 바꿔 다시 계산했습니다.</p>`};
- const conclude=()=>{const v=Rq.vals;Rq.text=fill(r.conclusion,v);Rq.done=1;save();
-  $("#c4").hidden=false;$("#c4").innerHTML=`<section class="box gold"><div class="tag">결론</div><p style="margin:8px 0 0">${esc(Rq.text)}</p></section>${named(r.named[0],r.named[1])}${r.outro.map(sayBox).join("")}
-   <section class="box"><div class="tool-get"><span class="tl on" aria-hidden="true">${r.reward.ch}</span><div><span class="dim">의뢰 보상</span><br><b class="px">${esc(r.reward.name)}</b> · ${esc(r.reward.does)}</div></div><p style="margin-top:14px"><button class="btn" id="cdone">지도로 ▶</button></p></section>`;
-  $("#cdone").onclick=()=>map()};
- r.cards.forEach((_,k)=>{onSeg("cc"+k,v=>{pick[k]=v;save();fb(k);recount()});fb(k)});
- $("#ccheck").onclick=e=>{const b=e.target.closest(".opt");if(!b)return;const k=+b.dataset.k,ok=k===r.check.ok,f=$("#ccfb");f.hidden=false;$$("#ccheck .opt").forEach(x=>x.classList.remove("ok","no"));
-  b.classList.add(ok?"ok":"no");f.className=ok?"fb":"fb bad";f.innerHTML=`<b>${ok?"맞습니다.":"다시 생각해 보시지요."}</b> ${esc(r.check.why[k])}`;if(ok)conclude()};
- recount();if(Rq.done)conclude();
+   <p class="note">${esc(r.othersNote)}</p>
+   <div class="tag" style="margin:16px 0 8px">두 진영의 몫은 얼마나 바뀌었을까요?</div>${shares([["기계로 셌을 때",before],["내가 나눴을 때",after]])}
+   <p class="note">${SHARE_NOTE} ${esc(basis())} 다음 임무부터는 내가 나눈 숫자로 계산합니다.</p>`;
+  unlock()};
+ r.cards.forEach((_,k)=>{onSeg("cc"+k,v=>{pick[k]=v;recount();save();fb(k)});fb(k)});
+ recount();
+};
+
+/* ===== 추가 질문: 임무를 모두 마친 뒤 고르는 질문 (내용은 CONTENT.requests) ===== */
+const REQS=K.requests||[];
+function request(i){
+ const r=REQS[i],Rq=S.req[r.id]=S.req[r.id]||{};save();fxLevel=1;onBack=()=>map();onAdvance=null;
+ reqCompare(r,Rq);
 }
 
 /* 정사 대조 의뢰 */
@@ -847,10 +832,10 @@ function reqCompare(r,Rq){
  const people=[...ro].sort((a,b)=>YY[b]-YY[a]).slice(0,8);
  const color=n=>`var(--${PP[n].f})`;
  app.innerHTML=`${hud()}<section class="stack">
-  <div class="box qhead"><div class="tag">의뢰 · ${esc(r.sub)}</div><h1>${esc(r.title)}</h1><p class="note" style="margin:0">${esc(r.line)}</p></div>
+  <div class="box qhead"><div class="tag">숫자 의심하기 · ${esc(r.sub)}</div><h1>${esc(r.title)}</h1><p class="note" style="margin:0">${esc(r.line)}</p></div>
   ${r.intro.map(sayBox).join("")}
   <section class="step">${stepH(1,esc(r.guessQ))}<div class="box"><p class="note" style="margin-top:0">짐작은 맞고 틀림을 매기지 않습니다. 마지막에 계산 결과와 나란히 놓습니다.</p>
-   <div class="opts" id="rguess" style="grid-template-columns:repeat(auto-fill,minmax(120px,1fr))">${r.guessPeople.map(n=>`<button class="opt" data-n="${n}" aria-pressed="${Rq.guess===n}">${nameTile(PP[n].ko)} ${PP[n].ko}</button>`).join("")}</div></div></section>
+   <div class="opts" id="rguess" style="grid-template-columns:repeat(auto-fill,minmax(120px,1fr))">${r.guessPeople.map(n=>`<button class="opt" data-n="${n}" aria-pressed="${Rq.guess===n}">${mini(PP[n].ko)} ${PP[n].ko}</button>`).join("")}</div></div></section>
   <section class="step" id="r2" hidden>${stepH(2,"연의에서 각자의 몫")}<div class="box"><p class="note" style="margin-top:0">${esc(r.yyNote)}</p>
    ${barsHTML(people.map(n=>({label:PP[n].ko,v:+YY[n].toFixed(1),c:color(n)})),YY[people[0]],"%")}
    <p class="note">기준: 적벽 명단 ${ro.length}명의 등장 문단 합계 ${ro.reduce((x,n)=>x+PP[n].pa,0)}개</p>
@@ -862,7 +847,7 @@ function reqCompare(r,Rq){
   <section class="step" id="r5" hidden>${stepH(5,"두 책의 원문을 펼쳐 보시지요")}<div class="box">${r.cards.map(c=>`<div class="card-ev"><p class="src">${esc(c.src)} · ${esc(c.who)}: ${esc(c.say)}</p><blockquote class="ev">${esc(c.ko)}${c.zh?`<br><span class="dim" lang="zh-Hant">${esc(c.zh)}</span>`:""}</blockquote></div>`).join("")}</div></section>
   <section class="step" id="r6" hidden>${stepH(6,esc(r.check.q))}<div class="box"><div class="opts" id="rcheck">${r.check.opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join("")}</div><p class="fb" id="rcfb" hidden></p></div></section>
   <div id="r7" class="stack" hidden></div>
-  <div class="row sb"><button class="btn ghost" id="back">◀ 지도로</button><span class="mission">의뢰 · ${esc(r.title)} · Esc: 지도로</span></div></section>`;
+  <div class="row sb"><button class="btn ghost" id="back">◀ 임무 목록</button><span class="mission keyhint">Esc: 임무 목록</span></div></section>`;
  wireHud();$("#back").onclick=()=>map();
  const lens=()=>Rq.lens||"body";
  const diffOf=n=>YY[n]-JS(lens())[n];
@@ -873,13 +858,13 @@ function reqCompare(r,Rq){
  const pct=x=>f1(+x.toFixed(1));
  const drawJs=()=>{const B=JS(lens()),mx=Math.max(...people.map(n=>B[n]),1);$("#rjsbars").innerHTML=barsHTML(people.map(n=>({label:PP[n].ko,v:+B[n].toFixed(1),c:color(n)})),mx,"%")+`<p class="note">기준: 같은 명단 ${ro.length}명이 정사 ${lensKo(lens())}에서 이름이 나온 문장 합계</p>`};
  const drawPairs=()=>{const B=JS(lens()),mx=Math.max(...people.map(n=>Math.max(YY[n],B[n])),1);
-  $("#rpairs").innerHTML=people.map(n=>`<button class="pair${Rq.pair&&isTop(n)?" ok":""}" data-n="${n}"><span>${nameTile(PP[n].ko)} ${PP[n].ko}</span><span class="bars2"><span class="t"><i style="width:${YY[n]/mx*100}%;background:var(--ink)"></i></span><span class="t"><i style="width:${B[n]/mx*100}%;background:var(--dim)"></i></span></span><span class="d">${Rq.pair?`${diffOf(n)>0?"연의 쪽이 큼":"정사 쪽이 큼"}<br>${pct(Math.abs(diffOf(n)))}%p`:""}</span></button>`).join("")};
+  $("#rpairs").innerHTML=people.map(n=>`<button class="pair${Rq.pair&&isTop(n)?" ok":""}" data-n="${n}"><span>${mini(PP[n].ko)} ${PP[n].ko}</span><span class="bars2"><span class="t"><i style="width:${YY[n]/mx*100}%;background:var(--ink)"></i></span><span class="t"><i style="width:${B[n]/mx*100}%;background:var(--dim)"></i></span></span><span class="d">${Rq.pair?`${diffOf(n)>0?"연의 쪽이 큼":"정사 쪽이 큼"}<br>${pct(Math.abs(diffOf(n)))}%p`:""}</span></button>`).join("")};
  const conclude=()=>{const n=novelTop(),B=JS(lens());
   Rq.text=fill(r.conclusion,{who:PP[n].ko,a:pct(YY[n]),b:pct(B[n]),lens:lensKo(lens())});Rq.done=1;save();
   $("#r7").hidden=false;$("#r7").innerHTML=`<section class="box gold"><div class="tag">결론</div><p style="margin:8px 0 0">${esc(Rq.text)}</p><p class="note">처음 짐작: ${Rq.guess?esc(PP[Rq.guess].ko):"없음"} · 계산 결과: 소설에서 몫이 가장 크게 늘어난 사람은 ${esc(PP[n].ko)}입니다.</p></section>
    ${named(r.named[0],r.named[1])}${r.outro.map(sayBox).join("")}
-   <section class="box"><div class="tool-get"><span class="tl on" aria-hidden="true">${r.reward.ch}</span><div><span class="dim">의뢰 보상</span><br><b class="px">${esc(r.reward.name)}</b> · ${esc(r.reward.does)}</div></div><p style="margin-top:14px"><button class="btn" id="rdone">지도로 ▶</button></p></section>`;
-  $("#rdone").onclick=()=>map()};
+   <section class="box"><div class="tool-get">${toolImg(r.tool)}<div><span class="dim">새 도구를 얻었습니다</span><br><b class="px">${TOOLS[r.tool].name}</b> · ${TOOLS[r.tool].does}</div></div>${doneBtn()}</section>`;
+  wireDone()};
  const show=()=>{$("#r2").hidden=!Rq.guess;$("#r3").hidden=!Rq.js;$("#r4").hidden=!Rq.js;$("#r5").hidden=!Rq.pair;$("#r6").hidden=!Rq.pair;
   if(Rq.js){drawJs();drawPairs()}
   if(Rq.pair){const tops=people.filter(isTop),fb=$("#rpfb");fb.hidden=false;fb.className="fb";const who=tops.length>1?`${tops.map(n=>esc(PP[n].ko)).join("·")} 두 사람이`:`${esc(PP[tops[0]].ko)}${jo(PP[tops[0]].ko,"이","가")}`;
@@ -896,95 +881,86 @@ function reqCompare(r,Rq){
  show();
 }
 
-/* ===== 질문 사다리: ★ 세어 보기(임무 6개) · ★★ 숫자 의심하기(의뢰) · ★★★ 가정 설계하기 ===== */
-function ladderBoard(){
- /* ★(임무 6개)를 마치기 전에는 보이지 않는다. 미리 보이면 갈 길이 길게 느껴진다 */
- if(!REQS.length&&!K.design||doneCount()<6)return "";
- const card=(star,title,line,state,btn="")=>`<div class="box pcard"><span class="tag">${star}</span><h3 style="font-size:17px;margin:0">${title}</h3><p style="margin:0">${line}</p><p class="fact">${state}</p>${btn}</div>`;
- return `<section class="box" style="margin-top:22px"><div class="tag">질문 사다리</div><div class="reqs">
-  ${card("세어 보기",esc(MISSION),"기록관의 안내를 따라 임무 6개를 풀었습니다.","완료")}
-  ${REQS.map((r,i)=>{const R=S.req[r.id];return card("숫자 의심하기",esc(r.title),esc(r.line),R?.done?"완료":R?"진행 중":"진행 전",
-   `<button class="btn" data-req="${i}">${R?.done?"다시 보기":"의뢰 받기"}</button>`)}).join("")}
-  ${K.design?card("가정 설계하기",esc(K.design.q),"바꿀 사람과 조건을 직접 고르고, 근거를 골라 결론을 씁니다.",S.design?.done?"완료":"진행 전",
-   `<button class="btn" id="toDesign">${S.design?.done?"다시 설계하기":"설계 시작"}</button>`):""}
- </div></section>`}
-
-/* 사다리 예고와 열림: 튜토리얼 전투의 프롤로그 끝에서 한 번 질문을 가린 채 예고하고, ★를 마친 순간 봉인을 풀어 보여 준다 */
+/* ===== 질문 사다리: 마친 질문은 '완료'로 가라앉히고, 새로 열린 질문은 금색으로 띄워 그 자리에서 바로 시작한다 ===== */
 const hasLadder=()=>REQS.length>0||!!K.design;
-function ladderPeek(open){
- const up=[...REQS.map(r=>["숫자 의심하기",r.title]),...(K.design?[["가정 설계하기",K.design.q]]:[])];
- const c=(star,t,cls)=>`<div class="box pcard ${cls}"><span class="tag">${star}</span><h3 style="font-size:17px;margin:0">${t}</h3></div>`;
- return `<div class="reqs">${c("세어 보기",esc(MISSION),open?"":"lit")}${up.map(([s,t],i)=>open?c(s,esc(t),"unseal"):c(i?"세 번째 질문":"두 번째 질문",`<span class="seal">임무 완료 후 공개</span>`,"sealed")).join("")}</div>`}
-function tease(){
- S.teased=1;save();fxLevel=1;onBack=null;onAdvance=null;
- app.innerHTML=`${hud()}<section class="stack">
-  ${sayBox(["기록관","안내","記","이 기록에는 질문이 세 겹으로 숨어 있습니다. 첫 겹을 다 펼치면 다음 봉인이 풀리지요. 오늘은 첫 겹부터 펼쳐 보시지요."])}
-  <section class="box"><div class="tag">질문 사다리</div>${ladderPeek(false)}</section>
-  <div class="row" style="justify-content:flex-end"><button class="btn" id="go">첫 겹부터 펼치기 ▶</button></div></section>`;
- wireHud();$("#go").onclick=()=>map();$("#go").focus();
-}
+const extras=()=>[...REQS.map((r,i)=>({kind:"숫자 의심하기",title:r.title,line:r.line,s:S.req[r.id],go:()=>request(i)})),
+ ...(K.design?[{kind:"가정 설계하기",title:K.design.q,line:"바꿀 사람과 조건을 직접 고르고, 근거를 골라 결론을 씁니다.",s:S.design?.seen||S.design?.who?S.design:null,go:design}]:[])];
+function ladder(){
+ const step=(n,st,kind,title,line,btn="")=>`<li class="lstep ${st}"><span class="lno">${n}</span><div class="lbody"><div class="row sb"><span class="dim">${kind}</span><span class="badge ${st}">${{done:"완료",fresh:"새 질문",doing:"푸는 중"}[st]}</span></div><h3>${esc(title)}</h3><p>${esc(line)}</p>${btn}</div></li>`;
+ return `<section class="box"><div class="tag">질문 사다리</div><ol class="ladder">${step(1,"done","세어 보기",MISSION,`임무 ${N}개를 모두 풀었습니다.`)}
+  ${extras().map((x,i)=>{const st=x.s?.done?"done":x.s?"doing":"fresh";return step(i+2,st,x.kind,x.title,st==="done"?x.s.text:x.line,
+   `<button class="btn${st==="done"?" ghost":""}" data-x="${i}">${{done:"다시 보기",doing:"이어서 풀기 ▶",fresh:"이 질문 풀기 ▶"}[st]}</button>`)}).join("")}</ol></section>`}
+/* 다음 전투로 바로 가는 칸. 추가 질문을 풀지 않아도 갈 수 있다 */
+const nextB=BATTLE_LIST[BATTLE_LIST.indexOf(BT)+1];
+const nextBattle=()=>nextB?`<section class="box nextb"><div><div class="tag">다음 전투 · ${nextB.year}년</div><h3 class="px">${esc(nextB.name)}</h3><p class="note" style="margin:4px 0 0">${esc(nextB.mission)} 추가 질문을 풀지 않아도 갈 수 있습니다.</p></div><button class="btn ghost" id="toNext">${started(nextB)?"이어서 하기":"다음 전투로"} ▶</button></section>`:"";
+const wireLadder=()=>{$$("[data-x]").forEach(b=>b.onclick=()=>extras()[+b.dataset.x].go());$("#toNext")&&($("#toNext").onclick=()=>enter(nextB))};
+/* 추가 질문을 마친 뒤: 남은 질문이 있으면 바로 이어서, 없으면 보고서로 */
+const doneBtn=()=>{const x=extras().find(x=>!x.s?.done);return `<p class="row" style="margin:14px 0 0"><button class="btn" id="xnext">${x?"다음 질문 풀기":"계책 보고서 보기"} ▶</button><button class="btn ghost" id="xlist">임무 목록</button></p>`};
+const wireDone=()=>{$("#xnext").onclick=()=>{const x=extras().find(x=>!x.s?.done);x?x.go():report()};$("#xlist").onclick=()=>map()};
+
 function unlock(){
  S.unlocked=1;save();fxLevel=2;onBack=()=>map();onAdvance=null;
  app.innerHTML=`${hud()}<section class="stack">
-  <div class="box gold"><div class="tag">봉인 해제</div><h1 class="logo" style="font-size:clamp(26px,4vw,40px);margin:8px 0">다음 질문이 열렸습니다</h1><p style="margin:0">첫 겹, 임무 여섯 개를 모두 펼쳤습니다.${(n=>n?` 연표에서 ${esc(n.name)}의 봉인도 풀렸습니다.`:"")(BATTLE_LIST.find(x=>x.after===BATTLE_ID))}</p></div>
-  <section class="box"><div class="tag">질문 사다리</div>${ladderPeek(true)}</section>
+  <div class="box gold"><h1 class="logo" style="font-size:clamp(24px,4vw,38px);margin:0">새로운 질문이 열렸습니다</h1></div>
   ${(K.unlock||[]).map(sayBox).join("")}
-  <div class="row sb"><button class="btn ghost" id="rep">계책 보고서 먼저 보기</button><button class="btn" id="go">질문 사다리로 ▶</button></div></section>`;
- wireHud();$("#go").onclick=()=>map();$("#rep").onclick=report;$("#go").focus();
+  <div class="reveal">${ladder()}</div>
+  ${nextBattle()}
+  <div class="row"><button class="btn ghost" id="rep">계책 보고서 보기</button></div></section>`;
+ wireHud();wireLadder();$("#rep").onclick=report;
 }
 
 /* ★★★ 가정 설계하기: 학습자가 사람·행동·조건을 고르고, 짐작한 뒤 계산하고, 근거를 골라 결론을 쓴다. 정답은 없다 */
 function design(){
- const G=K.design,D=S.design=S.design||{};save();fxLevel=1.4;onBack=()=>map();onAdvance=null;
- const ro=roster(),base=idx(null,"env");
- const cand=[...ro].sort((a,b)=>scoreOf(b)-scoreOf(a)).slice(0,12);
+ const G=K.design,D=S.design=S.design||{},R=dataset();D.seen=1;save();fxLevel=1.4;onBack=()=>map();onAdvance=null;
+ const base=idx(null,"env"),scoreOf=n=>C.score(R.PP,n,S.w);
+ const cand=roster().sort((a,b)=>scoreOf(b)-scoreOf(a)).slice(0,12);
  const otherSide=n=>sideOf(PP[n].f)==="a"?SB.factions[0]:SA.factions[0];
  const mut=()=>({[D.who]:D.act==="out"?null:otherSide(D.who)});
- const actKo=()=>D.act==="out"?"명단에서 빼면":`${sideOf(PP[D.who].f)==="a"?SB.short:SA.short} 쪽으로 옮기면`;
+ const actKo=()=>D.act==="out"?"명단에서 빼면":`${sideOf(PP[D.who].f)==="a"?SB.short:SA.short}으로 옮기면`;
  const condKo=c=>c==="zg"?G.follow:G.env,condShort=c=>c==="zg"?G.followShort:G.envShort;
- const dir=(v,b)=>v<b-2?"down":v>b+2?"up":"same",dirKo={up:"올라간다",same:"비슷하다",down:"내려간다"},dirTo={up:"올라갑니다",same:"거의 그대로입니다",down:"내려갑니다"};
+ const dir=(v,b)=>v<b-2?"down":v>b+2?"up":"same",dirKo={down:`${SB.short} 몫이 커진다`,same:"거의 그대로다",up:`${SA.short} 몫이 커진다`},dirTo={down:`${SB.short} 몫이 커집니다`,same:"거의 그대로입니다",up:`${SA.short} 몫이 커집니다`};
  const ready=()=>D.who&&D.act&&D.cond&&D.guess&&D.conf;
  app.innerHTML=`${hud()}<section class="stack">
-  <div class="box qhead"><div class="tag">가정 설계하기</div><h1>${esc(G.q)}</h1><p class="note" style="margin:0">지수는 ${esc(SA.short)}${jo(SA.short,"이","가")} 앞서는 정도(0~100)입니다. 지금 명단과 점수로 계산한 기록대로의 값은 <b>${base}</b>입니다.</p></div>
+  <div class="box qhead"><div class="tag">가정 설계하기</div><h1>${esc(G.q)}</h1></div>
   ${sayBox(G.intro)}
-  <section class="step">${stepH(1,"누구를 바꿔 볼까요?")}<div class="box"><div class="opts" id="dwho" style="grid-template-columns:repeat(auto-fill,minmax(130px,1fr))">${cand.map(n=>`<button class="opt" data-n="${n}" aria-pressed="${D.who===n}">${nameTile(PP[n].ko)} ${PP[n].ko}<br><span class="dim" style="font-size:13px">${FN[PP[n].f]} · ${scoreOf(n)}점</span></button>`).join("")}</div>
+  <div class="box">${shares([["기록대로",base]])}<p class="note">${SHARE_NOTE} ${esc(basis())}</p></div>
+  <section class="step">${stepH(1,"누구를 바꿔 볼까요?")}<div class="box"><div class="opts" id="dwho" style="grid-template-columns:repeat(auto-fill,minmax(130px,1fr))">${cand.map(n=>`<button class="opt" data-n="${n}" aria-pressed="${D.who===n}">${mini(PP[n].ko)} ${PP[n].ko}<br><span class="dim" style="font-size:13px">${FN[PP[n].f]} · ${scoreOf(n)}점</span></button>`).join("")}</div>
    <div class="row" style="margin-top:12px">${seg("dact",[["move","상대 편으로 옮기기"],["out","명단에서 빼기"]],D.act||"")}</div></div></section>
   <section class="step">${stepH(2,esc(G.condTitle))}<div class="box"><div class="opts" id="dcond"><button class="opt" data-v="env" aria-pressed="${D.cond==="env"}">${esc(G.env)}</button><button class="opt" data-v="zg" aria-pressed="${D.cond==="zg"}">${esc(G.follow)}</button></div></div></section>
   <section class="step">${stepH(3,"계산하기 전에 짐작해 보시지요")}<div class="box"><p style="margin-top:0" id="dq">사람과 조건을 먼저 고르시지요.</p>
-   <div class="row">${seg("dguess",[["up","올라간다"],["same","비슷하다"],["down","내려간다"]],D.guess||"")}</div>
+   <div class="row">${seg("dguess",Object.entries(dirKo),D.guess||"")}</div>
    <div class="row" style="margin-top:10px"><span class="dim">얼마나 확신하나요?</span>${seg("dconf",[["3","확실하다"],["2","그런 것 같다"],["1","모르겠다"]],D.conf||"")}</div>
    <p><button class="btn" id="dcalc" disabled>계산하기</button></p></div></section>
   <div id="dres" class="stack"></div>
-  <div class="row sb"><button class="btn ghost" id="back">◀ 지도로</button><span class="mission">가정 설계하기 · Esc: 지도로</span></div></section>`;
+  <div class="row sb"><button class="btn ghost" id="back">◀ 임무 목록</button><span class="mission keyhint">Esc: 임무 목록</span></div></section>`;
  wireHud();$("#back").onclick=()=>map();
- const sync=()=>{if(D.who&&D.act)$("#dq").textContent=`${PP[D.who].ko}${jo(PP[D.who].ko,"을","를")} ${actKo()}, ${condShort(D.cond||"env")} 지수는 기록대로의 ${base}에서 어떻게 될까요?`;$("#dcalc").disabled=!ready()};
+ const sync=()=>{if(D.who&&D.act&&D.cond)$("#dq").innerHTML=`${esc(PP[D.who].ko)}${jo(PP[D.who].ko,"을","를")} ${esc(actKo())} ${esc(SB.short)}${jo(SB.short,"과","와")} ${esc(SA.short)} 중 어느 쪽 몫이 커질까요?<br><span class="dim">${esc(condShort(D.cond))} · 기록대로는 ${esc(lab(base))}</span>`;$("#dcalc").disabled=!ready()};
  $("#dwho").onclick=e=>{const b=e.target.closest(".opt");if(!b)return;D.who=b.dataset.n;D.result=0;save();$$("#dwho .opt").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));sync()};
  onSeg("dact",v=>{D.act=v;D.result=0;save();sync()});
  $("#dcond").onclick=e=>{const b=e.target.closest(".opt");if(!b)return;D.cond=b.dataset.v;D.result=0;save();$$("#dcond .opt").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));sync()};
  onSeg("dguess",v=>{D.guess=v;save();sync()});onSeg("dconf",v=>{D.conf=v;save();sync()});
  // 점수 규칙을 모두 바꿔 봐도 같은 방향으로 움직이는지
- const robust=(m,c,want)=>{let same=0,all=0;const walk=(i,w)=>{if(i===SKEYS.length){if(SKEYS.some(k=>w[k])){all++;if(dir(C.allyIndex(PP,w,ro,m,c),C.allyIndex(PP,w,ro,null,"env"))===want)same++}return}for(let v=0;v<=5;v++){w[SKEYS[i]]=v;walk(i+1,w)}};walk(0,{});return [same,all]};
+ const robust=(m,c,want)=>{let same=0,all=0;const walk=(i,w)=>{if(i===SKEYS.length){if(SKEYS.some(k=>w[k])){all++;if(dir(idx(m,c,w,R),idx(null,"env",w,R))===want)same++}return}for(let v=0;v<=5;v++){w[SKEYS[i]]=v;walk(i+1,w)}};walk(0,{});return [same,all]};
  const result=()=>{
   const m=mut(),v=idx(m,D.cond),other=D.cond==="zg"?"env":"zg",v2=idx(m,other),d=dir(v,base),[same,all]=robust(m,D.cond,d);
   const ev=[
-   {k:"num",t:`지수: 기록대로 ${base} → ${v} (${verdict(v)}), ${dirTo[d]}`},
-   {k:"num",t:`같은 바꾸기라도 ${condShort(other)} 지수는 ${v2} (${verdict(v2)})입니다.`},
+   {k:"num",t:`기록대로 ${lab(base)} → 바꾼 뒤 ${lab(v)}(${verdict(v)}). ${dirTo[d]}.`},
+   {k:"num",t:`똑같이 바꿔도 ${condShort(other)}는 ${lab(v2)}(${verdict(v2)})입니다.`},
    {k:"num",t:`점수 규칙 ${all}가지 중 ${same}가지에서 같은 방향으로 움직입니다.`},
    {k:"limit",t:G.limit},
    {k:"over",t:`그러므로 ${PP[D.who].ko}${jo(PP[D.who].ko,"이","가")} 바뀌었다면 실제 승패도 바뀌었을 것입니다.`}];
-  $("#dres").innerHTML=`<section class="step">${stepH(4,"계산 결과")}<div class="box"><div id="g7">${gaugeHTML(v,base)}</div>
-    <p class="big" style="margin-bottom:0">${base} → <span style="color:var(--gold)">${v}</span></p>
+  $("#dres").innerHTML=`<section class="step">${stepH(4,"계산 결과")}<div class="box">${shares([["기록대로",base],[`바꾼 뒤(${condShort(D.cond)})`,v]])}
     <p class="note">짐작: ${dirKo[D.guess]} (${{3:"확실하다",2:"그런 것 같다",1:"모르겠다"}[D.conf]}) · 결과: ${dirKo[d]}. ${D.guess===d?"짐작과 같은 방향입니다.":"짐작과 다른 방향입니다. 어디서 달라졌는지 아래 근거에서 찾아보시지요."}</p></div></section>
    <section class="step">${stepH(5,"근거를 골라 결론을 쓰시지요")}<div class="box"><p class="note" style="margin-top:0">정답은 없습니다. 숫자 근거를 하나 이상, 한계를 하나 골라야 결론을 저장할 수 있습니다.</p>
     <div class="opts" id="dev">${ev.map((x,k)=>`<button class="opt" data-k="${k}" aria-pressed="${(D.ev||[]).includes(k)}">${esc(x.t)}</button>`).join("")}</div><p class="fb bad" id="dwarn" hidden></p>
     <p><button class="btn" id="dsave" disabled>결론 저장하기</button></p><div id="dconc"></div></div></section>`;
   D.result=1;save();
   const check=()=>{const pick=(D.ev||[]).map(k=>ev[k]),over=pick.some(x=>x.k==="over"),ok=pick.some(x=>x.k==="num")&&pick.some(x=>x.k==="limit")&&!over;
-   const w=$("#dwarn");w.hidden=!over;if(over)w.innerHTML=`<b>다시 생각해 보시지요.</b> 이 지수는 기록에 나온 횟수로 만든 숫자입니다. 지수가 바뀐다고 실제 승패가 바뀐다고 말할 수는 없습니다.`;
+   const w=$("#dwarn");w.hidden=!over;if(over)w.innerHTML=`<b>다시 생각해 보시지요.</b> 이 몫은 기록에 나온 횟수로 만든 숫자입니다. 몫이 바뀐다고 실제 승패가 바뀐다고 말할 수는 없습니다.`;
    $("#dsave").disabled=!ok;return pick};
   $("#dev").onclick=e=>{const b=e.target.closest(".opt");if(!b)return;const k=+b.dataset.k;D.ev=(D.ev||[]).includes(k)?D.ev.filter(x=>x!==k):[...(D.ev||[]),k].sort();b.setAttribute("aria-pressed",String(D.ev.includes(k)));save();check()};
   $("#dsave").onclick=()=>{const pick=check();D.text=`${PP[D.who].ko}${jo(PP[D.who].ko,"을","를")} ${actKo()}, ${condShort(D.cond)}의 결과입니다. `+pick.map(x=>x.t.replace(/([^.])$/,"$1.")).join(" ");D.done=1;save();
-   $("#dconc").innerHTML=`<div class="box gold" style="margin-top:12px"><div class="tag">내 결론</div><p style="margin:8px 0 0">${esc(D.text)}</p></div>${named("가정 설계",`무엇을 바꿀지, 어떤 조건에서 볼지 스스로 정하고, 결과를 숫자 근거와 한계와 함께 적었습니다. 실무에서는 이렇게 가정을 바꿔 결과를 비교하는 일을 시나리오 분석이라고 합니다.`)}<p><button class="btn" id="ddone">지도로 ▶</button></p>`;$("#ddone").onclick=()=>map()};
+   $("#dconc").innerHTML=`<div class="box gold" style="margin-top:12px"><div class="tag">내 결론</div><p style="margin:8px 0 0">${esc(D.text)}</p></div>${named("가정 설계",`무엇을 바꿀지, 어떤 조건에서 볼지 스스로 정하고, 결과를 숫자 근거와 한계와 함께 적었습니다. 실무에서는 이렇게 가정을 바꿔 결과를 비교하는 일을 시나리오 분석이라고 합니다.`)}${doneBtn()}`;wireDone()};
   check();if(D.done&&D.text)$("#dsave").click()};
  $("#dcalc").onclick=result;
  sync();if(D.result&&ready())result();
@@ -993,9 +969,9 @@ function design(){
 /* ===== 지표 타당도: 기록 점수가 실제 승패와 맞았나 =====
    이 점수는 '기록에 이름과 글자가 얼마나 함께 나왔나'(서사 비중)를 잰다. 승패를 재는 지표인지 결과와 견주어 본다 */
 function validityBox(base){
- const W=BATTLE.winner==="a"?SA:SB,lead=base>55?SA:base<45?SB:null,ok=lead===W;
- const say=lead?`기록 점수로는 <b>${esc(lead.short)}${jo(lead.short,"이","가")} 앞섭니다</b>(${base}).`:`기록 점수로는 두 편이 <b>비슷합니다</b>(${base}).`;
- const others=BATTLE_LIST.filter(b=>b.id&&b.id!==BATTLE_ID).map(b=>`<a href="?b=${b.id}">${b.hz} ${b.name}</a>`).join(" · ");
+ const W=BATTLE.winner==="a"?SA:SB,lead=verdict(base)==="비슷함"?null:base>50?SA:SB,ok=lead===W;
+ const say=lead?`기록 점수로는 <b>${esc(lead.short)}${jo(lead.short,"이","가")} 앞섭니다</b>(${lab(base)}).`:`기록 점수로는 두 편이 <b>비슷합니다</b>(${lab(base)}).`;
+ const others=BATTLE_LIST.filter(b=>b!==BT&&!lockedBy(b)).map(b=>`<a href="?b=${b.id}&go=1">${b.name}</a>`).join(" · ");
  return `<div class="box"><div class="tag">지표 타당도 · 이 점수는 실제 승패와 맞았을까요?</div>
   <p style="margin:8px 0 0">${say} 『삼국지연의』에서 실제로 이긴 편은 <b>${esc(W.name)}</b>입니다. ${ok
    ?"지표와 결과가 맞았습니다. 다만 점수에 쓴 글자는 이 전투의 결과를 알고 고른 것이라, 맞았다는 사실만으로 이 지표가 승패를 잰다고 말할 수는 없습니다."
@@ -1006,21 +982,21 @@ function validityBox(base){
 /* ===== 계책 보고서: 처음 짐작과 결과 비교 ===== */
 function report(){
  fxLevel=2;onBack=()=>map();
- const e=idx(MOVED,"env"),z=idx(MOVED,"zg"),base=idx(null,"env");
- const vals={e,z,base,ve:verdict(e),vz:verdict(z),moved:z<base||e<base?K.report.movedLean:""};
+ const base=idx(null,"env"),vals=whatifVals();
  const predTxt=S.pred!=null?PREDICTIONS[S.pred]:"남긴 예상이 없습니다";
  app.innerHTML=`${hud()}<section class="report">
-  <div class="box gold"><div class="tag">계책 보고서 · ${MISSION}</div><h1 class="logo" style="font-size:clamp(26px,4vw,40px);margin:8px 0">원정 완료!</h1>
-   <div class="arena" style="grid-template-columns:auto 1fr;max-width:620px;align-items:center;text-align:left;gap:20px"><img class="pt" src="${ARCHIVIST}" alt="기록관" style="width:140px;border:3px solid var(--line)"><p style="margin:0">여섯 장의 기록을 모았습니다. 처음 짐작과 계산 결과를 견주어 보시지요.</p></div></div>
-  <div class="cmp"><div><span class="dim">처음 짐작</span><b>${esc(predTxt)}</b></div><div style="border-color:var(--gold)"><span class="dim">계산 결과 (${SA.short}${jo(SA.short,"이","가")} 앞서는 정도)</span><b>${fill(K.report.result,vals)}</b></div></div>
+  <div class="box gold"><div class="tag">계책 보고서 · ${esc(BT.name)}</div><h1 class="logo" style="font-size:clamp(24px,4vw,38px);margin:8px 0">${MISSION}</h1>
+   <p style="margin:0">임무 ${N}개에서 모은 기록입니다. 처음 짐작과 계산 결과를 견주어 보시지요.</p></div>
+  <div class="cmp"><div><span class="dim">처음 짐작</span><b>${esc(predTxt)}</b></div><div style="border-color:var(--gold)"><span class="dim">계산 결과</span>${shares(whatifRows())}<p class="note">${SHARE_NOTE}</p></div></div>
   ${validityBox(base)}
   <div class="box"><div class="tag">해석</div><p style="margin:8px 0 0">${fill(K.report.interpret,vals)}</p><p class="note">${REPORT_LIMIT}</p></div>
-  <div class="box"><div class="tag">얻은 도구와 익힌 분석 기술</div><ul class="skills">${TOOLS.map((t,k)=>`<li>${toolTile(k,S.done[k+1])}<div><b class="px">${t.name}</b> · ${t.does}<br><span class="dim">실무에서는: ${t.pro}</span></div></li>`).join("")}</ul></div>
-  ${REQS.filter(r=>S.req[r.id]?.done).map(r=>`<div class="box"><div class="tag">의뢰 · ${esc(r.title)}</div><p style="margin:8px 0 0">${esc(S.req[r.id].text)}</p><p class="note">${esc(r.reward.name)} · 실무에서는: ${esc(r.reward.pro)}</p></div>`).join("")}
+  <div class="box"><div class="tag">얻은 도구와 익힌 분석 기술</div><ul class="skills">${[...STAGES.map(e=>e.tool),...REQS.filter(r=>S.req[r.id]?.done).map(r=>r.tool)].map(id=>[id,TOOLS[id]]).map(([id,t])=>`<li>${toolImg(id)}<div><b class="px">${t.name}</b> · ${t.does}<br><span class="dim">실무에서는: ${t.pro}</span></div></li>`).join("")}</ul></div>
+  ${REQS.filter(r=>S.req[r.id]?.done).map(r=>`<div class="box"><div class="tag">숫자 의심하기 · ${esc(r.title)}</div><p style="margin:8px 0 0">${esc(S.req[r.id].text)}</p></div>`).join("")}
   ${S.design?.done?`<div class="box"><div class="tag">가정 설계</div><p style="margin:8px 0 0">${esc(S.design.text)}</p></div>`:""}
-  <div class="box"><div class="tag">순서별로 남긴 기록</div><ol style="margin-top:10px">${STAGES.map((s,k)=>`<li><b class="px">${esc(s.short)}</b><br><span class="dim">${esc(S.done[k+1]||"아직 하지 않음")}</span></li>`).join("")}</ol></div>
-  <div class="row"><button class="btn" id="tomap">지도로</button><button class="btn ghost" id="again">이 전투 기록 지우기</button><a class="btn ghost" href="../../frontend/public/learning/index.html">실제 실습 화면 열기</a></div></section>`;
- wireHud();
+  <div class="box"><div class="tag">임무별로 남긴 기록</div><ol style="margin-top:10px">${STAGES.map((s,k)=>`<li><b class="px">${esc(s.short)}</b><br><span class="dim">${esc(S.done[k+1]||"아직 하지 않음")}</span></li>`).join("")}</ol></div>
+  ${nextBattle()}
+  <div class="row"><button class="btn" id="tomap">임무 목록</button><button class="btn ghost" id="again">이 전투 기록 지우기</button><a class="btn ghost" href="../../frontend/public/learning/index.html">실제 실습 화면 열기</a></div></section>`;
+ wireHud();wireLadder();
  $("#again").onclick=askReset;$("#tomap").onclick=()=>map();
  onAdvance=null;
 }
@@ -1035,7 +1011,7 @@ addEventListener("keydown",ev=>{
 });
 addEventListener("click",ev=>{if(ev.target.closest(".dlg, .face")&&onAdvance)onAdvance()});
 
-/* ===== 전투별 배경: 그 전투의 대표 장면 하나를 은은하게. 첫 화면과 연표(fxLevel 0)는 격자만 =====
+/* ===== 전투별 배경: 그 전투의 대표 장면 하나를 은은하게. 첫 화면과 전투 고르기(fxLevel 0)는 격자만 =====
    적벽 불티(prototype/red-cliff-lab/src/50-fx.js 의 fire 모드) · 이릉 숲과 불티 · 관도 연기와 재 · 번성 비와 물결 · 오장원 떨어지는 별
    빨강=위, 파랑=오로 보이지 않게 불은 주황, 물은 청록으로 칠한다 */
 (function(){
@@ -1137,7 +1113,7 @@ addEventListener("click",ev=>{if(ev.target.closest(".dlg, .face")&&onAdvance)onA
  requestAnimationFrame(loop);
 })();
 
-/* 연표나 타이틀에서 다른 전투를 고르면 ?go=1로 다시 열려 그 전투로 바로 들어간다 */
+/* 전투 고르기나 첫 화면에서 다른 전투를 고르면 ?go=1로 다시 열려 그 전투로 바로 들어간다 */
 if(new URLSearchParams(location.search).has("go")){history.replaceState(null,"",`?b=${BATTLE_ID}`);enter(BATTLE_LIST.find(b=>b.id===BATTLE_ID))}else title();
 </script>
 </body>

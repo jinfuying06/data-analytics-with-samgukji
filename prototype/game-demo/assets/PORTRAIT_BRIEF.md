@@ -70,3 +70,7 @@ No text, no logo, no border, no checkerboard.
 ```
 
 최종 답변은 한국어로 status, 저장 경로, 검수 결과, 남은 문제를 짧게 보고한다.
+
+## 도구 그림 (2026-12-01)
+
+`assets/tools/*.png` 12장(붓 brush, 주판 abacus, 저울 scale, 체 sieve, 돋보기 lens, 부채 fan, 물시계 clock, 나눔 상자 box, 그물 net, 경계석 stone, 책갈피 bookmark, 책 book). 192×192, 투명 배경, 48색. Figma 파일 '계책록 초상화'의 노드 20:2에서 `generate_image`(`gpt-image-2.5-flare`)로 4×3 칸 한 장을 만들고 칸마다 잘랐다. 칸 가장자리에 걸친 픽셀이 없는지 확인하고, 도구에 맞춰 잘라 정사각형으로 맞춘 뒤 최근접 보간으로 줄인다. 화풍은 초상화 v3와 같다(16비트, 굵은 외곽선, 2~3단 셀 명암, 글자 없음).

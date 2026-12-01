@@ -27,6 +27,7 @@ cpSync(base+'30-data.js','dist/game/data.js');
 cpSync(game+'core.js','dist/game/core.js');
 cpSync(game+'battles','dist/game/battles',{recursive:true});
 cpSync(game+'assets/portraits','dist/game/assets/portraits',{recursive:true});
+cpSync(game+'assets/tools','dist/game/assets/tools',{recursive:true});
 mkdirSync('frontend/public/learning',{recursive:true});
 writeFileSync('frontend/public/learning/index.html',html);
 console.log('Built latest GitHub six-stage app from 5113da1, from canonical source, with shared Next.js and static entry points.');
