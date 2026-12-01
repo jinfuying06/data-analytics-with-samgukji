@@ -179,12 +179,14 @@ blockquote.ev{margin:12px 0 0;padding:14px 16px;border:2px dashed var(--line);ba
 .kw{color:#111;background:var(--gold);padding:0 2px}
 
 /* 두 진영 깃발: 세력 수와 상관없이 깃발 하나의 크기는 같고, 앞서는 쪽이 크고 밀리는 쪽이 작다 */
-.arena{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:520px;margin:0 auto 8px}
+.arena{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:520px;margin:0 auto 8px;padding-top:clamp(32px,10vw,52px)}
 .flags{display:flex;justify-content:center;align-items:end;transform-origin:50% 100%;transition:transform .4s steps(6),opacity .4s}
-.flag{width:min(50%,120px);aspect-ratio:1;object-fit:cover;flex:none;image-rendering:pixelated;display:block}
+.unit{width:min(50%,120px);flex:none;display:grid;justify-items:center}
+.soldier{width:88%;display:block;image-rendering:pixelated;border-bottom:3px solid var(--c)}.soldier.flip{transform:scaleX(-1)}
+.flag{width:100%;margin-bottom:-12%;aspect-ratio:1;object-fit:cover;flex:none;image-rendering:pixelated;display:block}
 .flag.txt{display:grid;place-items:center}.flag.txt b{display:grid;place-items:center;height:52%;aspect-ratio:1.2;background:var(--c);border:3px solid #000;font-family:var(--px);font-size:clamp(20px,4vw,34px);color:#f1ebde;text-shadow:2px 2px 0 #000}
 .flags.win{transform:scale(1.15);animation:rally .4s steps(2) 3}
-.flags.lose{transform:scale(.62);opacity:.6;filter:grayscale(.5)}
+.flags.lose{transform:scale(.62);opacity:.85;filter:grayscale(.3)}
 @keyframes rally{50%{transform:translateY(-6px) scale(1.2)}}
 .zg-token{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:14px}
 .zg-token .mini{width:56px;height:56px}
@@ -338,7 +340,8 @@ const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const FLAG_DIR="../../frontend/public/sprites/factions/";
 /* 깃발 그림이 없는 세력(원소)은 세력색 바탕에 글자로 그린다 */const FLAG_TXT={yuan:"원"};
 const flag=f=>FLAG_TXT[f]?`<span class="flag txt" style="--c:var(--${f})" role="img" aria-label="${FN[f]} 깃발"><b>${FLAG_TXT[f]}</b></span>`:`<img class="flag" src="${FLAG_DIR}${f}-flag.${RM?"png":"gif"}" alt="${FN[f]} 깃발">`;
-const flags=s=>s.factions.map(flag).join("");
+/* 세력마다 깃발 아래에 병사를 세운다. 그림은 모두 오른쪽을 보므로 오른쪽 편(a)은 뒤집어 마주 보게 한다 */
+const flags=s=>s.factions.map(f=>`<span class="unit" style="--c:var(--${f})">${flag(f)}<img class="soldier${s===SA?" flip":""}" src="assets/portraits/soldier-${f}.png?v=5" alt=""></span>`).join("");
 const PREDICTIONS=K.predictions;
 const REPORT_LIMIT="이 숫자는 기록에 이름과 낱말이 나온 횟수로 만든 지표입니다. 이 결과만으로 실제 전투의 승패를 단정할 수는 없습니다.";
 const hiKw=(t,ko)=>esc(t).replace(ko==="불"?/불(?![러렀구과평만안편어었])/g:new RegExp(ko,"g"),m=>`<b class="kw">${m}</b>`);

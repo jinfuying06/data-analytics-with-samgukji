@@ -1,0 +1,13 @@
+{
+ "id": "soldier-wu",
+ "nameKo": "오 병사",
+ "faction": "오",
+ "file": "soldier-wu.png",
+ "size": [
+  512,
+  512
+ ],
+ "background": "transparent",
+ "status": "pass",
+ "notes": "v3 어른 화풍(2026-12-01): Figma generate_image(gpt-image-2.5-flare), '초상화 v3 — 어른 화풍' 페이지 노드 25:4, 자홍 배경 → scripts/portrait_from_jpg.py(64색). 상반신은 아래 끝까지 이어짐. 이름 없는 일반 병사. 둥근 철 투구와 파란 목 가리개, 한쪽 어깨만 덮은 파란 갑옷, 어깨에 두른 밧줄, 넓은 칼. 수군. 게임에서 깃발 아래에 나옴(오른쪽 편은 뒤집음)."
+}

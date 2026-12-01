@@ -176,6 +176,7 @@ for (const id of ['red-cliff', 'yiling', 'guandu', 'fancheng', 'wuzhangyuan']) {
   const sideF = [...B.sides.a.factions, ...B.sides.b.factions];
   assert.ok(K.q6.to === null || sideF.includes(K.q6.to), `${id}: q6.to는 두 편의 세력`);
   for (const f of sideF) assert.ok(new RegExp(`const FN=\\{[^}]*${f}:`).test(html) && html.includes(`--${f}:`), `${id}: 세력 ${f}의 이름과 색이 엔진에 있음`);
+  for (const f of sideF) assert.ok(fs.existsSync(`prototype/game-demo/assets/portraits/soldier-${f}.png`), `${id}: 세력 ${f}의 병사 그림`);
   if (K.requests?.length || K.design) assert.ok(K.unlock?.length && K.unlock.every(s => s.length === 4), `${id}: 사다리 열림 대사`);
   if (K.design) for (const k of ['q', 'env', 'follow', 'envShort', 'followShort', 'limit', 'condTitle']) assert.ok(K.design[k], `${id} design.${k}`);
 }

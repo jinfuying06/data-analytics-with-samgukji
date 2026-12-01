@@ -15,7 +15,7 @@
 
 16비트 RPG 상반신 초상화로, 어른스러운 얼굴 비율에 굵은 짙은 외곽선과 2~3단 셀 명암을 쓴다. 24명과 기록관(`archivist.png`)까지 모두 이 화풍이다. Figma 파일 '계책록 초상화'의 '초상화 v3 — 어른 화풍' 페이지에 원본이 있다.
 
-생성은 Figma `generate_image`, 모델 `gpt-image-2.5-flare`로 한다. 아래 프롬프트에서 `{세력색}`과 `Character:`만 인물마다 바꾼다. 세력색은 위 `deep crimson red`, 오 `royal blue and navy`, 촉 `forest green`, 원소군 `muted ochre yellow (dull, not bright gold, not olive green)`이다(2026-12-01 사용자 결정, 이전에는 자두색). 병사를 그릴 때도 갑옷의 주된 색을 같은 세력색으로 맞춘다. 아직 병사 그림은 없다.
+생성은 Figma `generate_image`, 모델 `gpt-image-2.5-flare`로 한다. 아래 프롬프트에서 `{세력색}`과 `Character:`만 인물마다 바꾼다. 세력색은 위 `deep crimson red`, 오 `royal blue and navy`, 촉 `forest green`, 원소군 `muted ochre yellow (dull, not bright gold, not olive green)`이다(2026-12-01 사용자 결정, 이전에는 자두색). 병사도 갑옷의 주된 색을 같은 세력색으로 맞추되, 테두리와 가죽은 다른 색으로 두어 한 색으로만 칠하지 않는다. 병사 4장은 `soldier-wei`(각진 투구·창), `soldier-shu`(두건·쇠뇌), `soldier-wu`(둥근 투구·밧줄·칼), `soldier-yuan`(뾰족한 투구·활)이며, 게임에서 깃발 아래에 나온다(오른쪽 편은 뒤집어서 보여 준다).
 
 ```text
 16-bit retro RPG pixel art bust portrait, about 64x64 pixel grid upscaled with crisp hard square pixels, no anti-aliasing, no gradients, no blur. Every shape has a thick dark charcoal (#1b1b1f) pixel outline. Cel shading: 2-3 flat tones per material with a few bright highlight pixels. Large slightly chibi head filling the frame, head and shoulders only, slight three-quarter view facing right. Expressive face: thick angular dark eyebrows, small dark eyes with a single white highlight pixel, simple shaded nose, warm peach skin with orange-brown shadow. Muted rich palette around 24 colors with {세력색} as the main clothing color, warm browns and gold accents.
