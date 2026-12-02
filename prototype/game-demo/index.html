@@ -81,8 +81,6 @@ img.spr{image-rendering:pixelated;display:block}
 .opt:hover::before,.opt[aria-pressed="true"]::before{content:"▶ "}
 .opt.ok{background:var(--gold);color:#111;border-color:var(--gold)}
 .opt.no{border-style:dashed;border-color:var(--line-hi);color:var(--dim);background:transparent}
-.move{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;text-align:center;font-family:var(--px)}
-.move b{display:block;font-size:18px;margin-top:4px}
 
 /* 임무 목록 */
 .mlist{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
@@ -179,14 +177,11 @@ blockquote.ev{margin:12px 0 0;padding:14px 16px;border:2px dashed var(--line);ba
 .kw{color:#111;background:var(--gold);padding:0 2px}
 
 /* 두 진영 깃발: 세력 수와 상관없이 깃발 하나의 크기는 같고, 앞서는 쪽이 크고 밀리는 쪽이 작다 */
-.arena{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:520px;margin:0 auto 8px;padding-top:clamp(32px,10vw,52px)}
+.arena{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:520px;margin:0 auto 8px}
 .flags{display:flex;justify-content:center;align-items:end;transform-origin:50% 100%;transition:transform .4s steps(6),opacity .4s}
-.unit{width:min(50%,120px);flex:none;display:grid;justify-items:center}
-.soldier{width:88%;display:block;image-rendering:pixelated;border-bottom:3px solid var(--c)}.soldier.flip{transform:scaleX(-1)}
-.flag{width:100%;margin-bottom:-12%;aspect-ratio:1;object-fit:cover;flex:none;image-rendering:pixelated;display:block}
-.flag.txt{display:grid;place-items:center}.flag.txt b{display:grid;place-items:center;height:52%;aspect-ratio:1.2;background:var(--c);border:3px solid #000;font-family:var(--px);font-size:clamp(20px,4vw,34px);color:#f1ebde;text-shadow:2px 2px 0 #000}
+.flag{width:min(50%,120px);aspect-ratio:1;object-fit:cover;flex:none;image-rendering:pixelated;display:block}
 .flags.win{transform:scale(1.15);animation:rally .4s steps(2) 3}
-.flags.lose{transform:scale(.62);opacity:.85;filter:grayscale(.3)}
+.flags.lose{transform:scale(.62);opacity:.6;filter:grayscale(.5)}
 @keyframes rally{50%{transform:translateY(-6px) scale(1.2)}}
 .zg-token{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:14px}
 .zg-token .mini{width:56px;height:56px}
@@ -338,10 +333,8 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const jo=(w,a,b)=>{const c=w.charCodeAt(w.length-1)-44032;return c>=0&&c<11172&&c%28?a:b};
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const FLAG_DIR="../../frontend/public/sprites/factions/";
-/* 깃발 그림이 없는 세력(원소)은 세력색 바탕에 글자로 그린다 */const FLAG_TXT={yuan:"원"};
-const flag=f=>FLAG_TXT[f]?`<span class="flag txt" style="--c:var(--${f})" role="img" aria-label="${FN[f]} 깃발"><b>${FLAG_TXT[f]}</b></span>`:`<img class="flag" src="${FLAG_DIR}${f}-flag.${RM?"png":"gif"}" alt="${FN[f]} 깃발">`;
-/* 세력마다 깃발 아래에 병사를 세운다. 그림은 모두 오른쪽을 보므로 오른쪽 편(a)은 뒤집어 마주 보게 한다 */
-const flags=s=>s.factions.map(f=>`<span class="unit" style="--c:var(--${f})">${flag(f)}<img class="soldier${s===SA?" flip":""}" src="assets/portraits/soldier-${f}.png?v=5" alt=""></span>`).join("");
+const flag=f=>`<img class="flag" src="${FLAG_DIR}${f}-flag.${RM?"png":"gif"}" alt="${FN[f]} 깃발">`;
+const flags=s=>s.factions.map(flag).join("");
 const PREDICTIONS=K.predictions;
 const REPORT_LIMIT="이 숫자는 기록에 이름과 낱말이 나온 횟수로 만든 지표입니다. 이 결과만으로 실제 전투의 승패를 단정할 수는 없습니다.";
 const hiKw=(t,ko)=>esc(t).replace(ko==="불"?/불(?![러렀구과평만안편어었])/g:new RegExp(ko,"g"),m=>`<b class="kw">${m}</b>`);
@@ -474,16 +467,15 @@ function chronicle(){
 /* ===== 프롤로그: 이야기와 처음 짐작 ===== */
 function prologue(){
  fxLevel=1;onBack=title;
- const mf=PP[K.q6.mover].f,vsSide=(s,k)=>`<div class="side"><div class="flags">${flags(s)}</div><div class="row" style="justify-content:center">${K.vs[k].map(n=>fig(n)).join("")}</div><span style="color:var(--side-${k})">${esc(s.name)}</span></div>`;
+ const vsSide=(s,k)=>`<div class="side"><div class="flags">${flags(s)}</div><span style="color:var(--side-${k})">${esc(s.name)}</span></div>`;
  app.innerHTML=`${hud()}<section class="stack">
   <div class="box"><div class="tag">${esc(K.chaptersLabel)}</div><h1 class="logo" style="font-size:clamp(26px,4vw,40px);margin:8px 0">${MISSION}</h1>
-   <p style="margin:0">${esc(K.story)}</p>
-   <p class="note">${esc(K.storyNote)}</p></div>
+   <p style="margin:0">${esc(K.story)}</p></div>
   <div class="box vs" aria-label="${esc(SB.name)}과 ${esc(SA.name)}">${vsSide(SB,"b")}<span class="vsmark">VS</span>${vsSide(SA,"a")}</div>
-  <div class="box move"><div><span class="dim">${esc(K.move.label)}</span><b style="color:${sideColor(mf)}">${esc(K.move.from)}</b></div><span class="big" aria-hidden="true">→</span><div><span class="dim">바꾸어 볼 조건</span><b style="color:${sideColor(K.q6.to)}">${esc(K.move.to)}</b></div></div>
+  ${K.talk.map(sayBox).join("")}
   <div class="box red"><div class="tag">어떤 결과가 나올지 먼저 짐작해 보시겠습니까?</div>
    <div class="opts" id="pred" style="margin-top:10px">${PREDICTIONS.map((p,i)=>`<button class="opt" data-i="${i}" aria-pressed="${S.pred===i}">${p}</button>`).join("")}</div>
-   <p class="note">짐작은 마지막에 계산 결과와 비교합니다.</p></div>
+   <p class="note">짐작은 임무에 영향을 주지 않습니다.</p></div>
   <div class="row sb"><button class="btn ghost" id="back">◀ 첫 화면</button><button class="btn" id="go" ${S.pred==null?"disabled":""}>${doneCount()?"임무 목록으로":"원정 시작"} ▶</button></div></section>`;
  wireHud();
  $("#pred").onclick=e=>{const b=e.target.closest(".opt");if(!b)return;S.pred=+b.dataset.i;save();$$("#pred .opt").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));$("#go").disabled=false};
@@ -716,7 +708,7 @@ ACT.whatif=(el,unlock)=>{
 };
 
 /* 먼저 짐작하기: 맞고 틀림은 매기지 않고 결과 옆에 나란히 둔다 */
-const guessBox=(id,q,opts,v)=>`<section class="step">${stepH(1,esc(q))}<div class="box"><p class="note" style="margin-top:0">짐작은 맞고 틀림을 매기지 않습니다. 마지막에 결과와 나란히 놓습니다.</p><div class="row">${seg(id,opts,v||"")}</div></div></section>`;
+const guessBox=(id,q,opts,v)=>`<section class="step">${stepH(1,esc(q))}<div class="box"><p class="note" style="margin-top:0">짐작은 임무에 영향을 주지 않습니다.</p><div class="row">${seg(id,opts,v||"")}</div></div></section>`;
 const guessed=(opts,v)=>`<p class="note">처음 짐작: ${esc((opts.find(o=>o[0]===v)||[])[1]||"없음")}</p>`;
 const mark=(box,ok,text)=>{box.hidden=false;box.className=ok?"fb":"fb bad";box.innerHTML=`<b>${ok?"맞습니다.":"다시 생각해 보시지요."}</b> ${esc(text)}`};
 
@@ -837,7 +829,7 @@ function reqCompare(r,Rq){
  app.innerHTML=`${hud()}<section class="stack">
   <div class="box qhead"><div class="tag">숫자 의심하기 · ${esc(r.sub)}</div><h1>${esc(r.title)}</h1><p class="note" style="margin:0">${esc(r.line)}</p></div>
   ${r.intro.map(sayBox).join("")}
-  <section class="step">${stepH(1,esc(r.guessQ))}<div class="box"><p class="note" style="margin-top:0">짐작은 맞고 틀림을 매기지 않습니다. 마지막에 계산 결과와 나란히 놓습니다.</p>
+  <section class="step">${stepH(1,esc(r.guessQ))}<div class="box"><p class="note" style="margin-top:0">짐작은 임무에 영향을 주지 않습니다.</p>
    <div class="opts" id="rguess" style="grid-template-columns:repeat(auto-fill,minmax(120px,1fr))">${r.guessPeople.map(n=>`<button class="opt" data-n="${n}" aria-pressed="${Rq.guess===n}">${mini(PP[n].ko)} ${PP[n].ko}</button>`).join("")}</div></div></section>
   <section class="step" id="r2" hidden>${stepH(2,"연의에서 각자의 몫")}<div class="box"><p class="note" style="margin-top:0">${esc(r.yyNote)}</p>
    ${barsHTML(people.map(n=>({label:PP[n].ko,v:+YY[n].toFixed(1),c:color(n)})),YY[people[0]],"%")}

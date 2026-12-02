@@ -176,7 +176,7 @@ for (const id of ['red-cliff', 'yiling', 'guandu', 'fancheng', 'wuzhangyuan']) {
   const sideF = [...B.sides.a.factions, ...B.sides.b.factions];
   assert.ok(K.q6.to === null || sideF.includes(K.q6.to), `${id}: q6.to는 두 편의 세력`);
   for (const f of sideF) assert.ok(new RegExp(`const FN=\\{[^}]*${f}:`).test(html) && html.includes(`--${f}:`), `${id}: 세력 ${f}의 이름과 색이 엔진에 있음`);
-  for (const f of sideF) assert.ok(fs.existsSync(`prototype/game-demo/assets/portraits/soldier-${f}.png`), `${id}: 세력 ${f}의 병사 그림`);
+  for (const f of sideF) assert.ok(fs.existsSync(`frontend/public/sprites/factions/${f}-flag.gif`), `${id}: 세력 ${f}의 깃발`);
   if (K.requests?.length || K.design) assert.ok(K.unlock?.length && K.unlock.every(s => s.length === 4), `${id}: 사다리 열림 대사`);
   if (K.design) for (const k of ['q', 'env', 'follow', 'envShort', 'followShort', 'limit', 'condTitle']) assert.ok(K.design[k], `${id} design.${k}`);
 }
@@ -192,7 +192,7 @@ for (const id of ['red-cliff', 'yiling', 'guandu', 'fancheng', 'wuzhangyuan']) {
   for (const id of ['red-cliff', 'yiling', 'guandu', 'fancheng', 'wuzhangyuan']) {
     const w = {}; vm.runInNewContext(fs.readFileSync(`prototype/game-demo/battles/${id}.js`, 'utf8'), { window: w });
     const K = w.CONTENT;
-    [...K.stages.map(s => s.say), ...K.vs.a.concat(K.vs.b).map(n => [n]), ...(K.unlock || []), ...(K.requests || []).flatMap(r => [...r.intro, ...r.outro]), ...(K.design ? [K.design.intro] : [])].forEach(s => speakers.add(s[0]));
+    [...K.stages.map(s => s.say), ...K.talk, ...(K.unlock || []), ...(K.requests || []).flatMap(r => [...r.intro, ...r.outro]), ...(K.design ? [K.design.intro] : [])].forEach(s => speakers.add(s[0]));
   }
   const missing = [...speakers].filter(n => n !== '기록관' && !PT[n]);
   assert.deepEqual(missing, [], `초상화 없는 인물: ${missing}`);

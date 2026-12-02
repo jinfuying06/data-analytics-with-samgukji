@@ -26,11 +26,11 @@
 
 모든 등장 인물은 `faction` 보정 뒤 두 편 중 한쪽 세력이거나 `leave_out`이어야 한다. 아니면 데이터 스크립트가 멈춘다.
 
-세력은 `wei`·`wu`·`shu` 밖에 그 전투만의 세력을 둘 수 있다(관도의 원소 편 `yuan`). 새 세력을 쓰면 엔진(`index.html`)에 이름(`FN`), 색(`--<세력>`), 깃발(그림이 없으면 `FLAG_TXT`의 한글 한 글자), 병사 그림(`assets/portraits/soldier-<세력>.png`)을 더한다. 테스트가 두 편의 세력마다 이름, 색, 병사 그림이 있는지 확인한다. 회차가 둘뿐인 전투(관도 30~31회)는 명단 기준 '3회 이상'을 보여 주지 않는다.
+세력은 `wei`·`wu`·`shu` 밖에 그 전투만의 세력을 둘 수 있다(관도의 원소 편 `yuan`). 새 세력을 쓰면 엔진(`index.html`)에 이름(`FN`), 색(`--<세력>`), 깃발 그림(`frontend/public/sprites/factions/<세력>-flag.png`·`.gif`)을 더한다. 원소군 깃발은 `scripts/make_yuan_flag.py`로 촉 깃발의 색과 글자를 바꿔 만들었다. 테스트가 두 편의 세력마다 이름, 색, 깃발이 있는지 확인한다. 회차가 둘뿐인 전투(관도 30~31회)는 명단 기준 '3회 이상'을 보여 주지 않는다.
 
 ## 2. 전투 내용 (battles/<id>.js)
 
-`window.CONTENT = {...}`. 문구는 `docs/COPY_STYLE.md`를 따른다. 인물은 키를 한자 이름으로 쓰고, 화면에 보일 이름(`vs`, `say[0]`)은 한국어로 쓴다.
+`window.CONTENT = {...}`. 문구는 `docs/COPY_STYLE.md`를 따른다. 인물은 키를 한자 이름으로 쓰고, 화면에 보일 이름(`talk[][0]`, `say[0]`)은 한국어로 쓴다.
 
 ```js
 window.CONTENT = {
@@ -40,9 +40,7 @@ window.CONTENT = {
   chaptersLabel: "『삼국지연의』 43–50회",
   rule: { min: 1 },                        // 선택. 명단 기본 기준(기본 2회 이상). 명단 임무가 없는 전투는 이 기준으로 센다
   story: "프롤로그 요약 한 문단",
-  storyNote: "『삼국지연의』 제43–50회의 이야기를 학습을 위해 요약했습니다.",
-  vs: { a: ["손권", "유비"], b: ["조조"] },  // 프롤로그 대결 화면에 띄울 이름 패
-  move: { label: "이야기 속 제갈량", from: "손권·유비 연합군", to: "조조군" },
+  talk: [["조조", "위", "", "백만 대군이 강을 건넌다."], /* … */],  // 프롤로그에서 두 편 우두머리가 한 줄씩 하는 말
   predictions: ["…", "…", "…"],           // 처음 짐작 3개
   stages: [ /* 전투마다 3~6개. 활동과 순서를 전투에 맞게 고른다 */ {
     act: "roster",   // roster·average·weights·sensitivity·source·whatif·timeline·network·classify

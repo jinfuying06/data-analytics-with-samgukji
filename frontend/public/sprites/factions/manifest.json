@@ -33,6 +33,13 @@
       "base": "/sprites/factions/wu-flag.png",
       "strip": "/sprites/factions/wu-flag-strip-v1.png",
       "animation": "/sprites/factions/wu-flag.gif"
+    },
+    "yuan": {
+      "labelKo": "원",
+      "palette": ["#917833", "#C2A146", "#66452F", "#F5E7AA"],
+      "base": "/sprites/factions/yuan-flag.png",
+      "strip": "/sprites/factions/yuan-flag-strip-v1.png",
+      "animation": "/sprites/factions/yuan-flag.gif"
     }
   }
 }
