@@ -174,6 +174,7 @@ img.spr{image-rendering:pixelated;display:block}
 .waffle i{aspect-ratio:1;background:#222;animation:pop .01s steps(1) backwards;animation-delay:calc(var(--k)*8ms)}
 .waffle i.a{background:var(--side-a)}.waffle i.w{background:var(--side-b)}
 @keyframes pop{from{opacity:0}}
+.cbox[open]>summary .dim{display:none}
 .key{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--dim);margin-top:8px}
 .key i,.tug .sw{display:inline-block;width:10px;height:10px;margin-right:4px;vertical-align:middle}.tug .sw{width:12px;height:12px;border:1px solid #000}
 
@@ -448,8 +449,7 @@ function title(){
    :[`${first.year}년 ${first.name}부터 시작하기`,first.mission,()=>enter(first)],
   ["전투 고르기","일어난 순서대로 놓인 다섯 전투를 봅니다",()=>chronicle()]];
  app.innerHTML=`<section class="title">
-  <div><div class="tag">『삼국지연의』 데이터 실험</div>
-   <h1 class="logo">계책록</h1>
+  <div><h1 class="logo">계책록</h1>
    <h2>삼국지로 배우는 데이터 분석</h2>
    <div class="talk" style="margin-top:22px">${fig("기록관")}<div class="box dlg chat"><div class="say"></div>${choiceHTML(list)}</div></div>
    <p class="dim keyhint" style="font-size:13px">↑↓ 고르기 · Enter 펼치기</p>
@@ -469,7 +469,8 @@ function chronicle(){
    <p class="note" style="margin:6px 0 0">한 전투의 임무를 마치면 다음 전투가 열립니다. 추가 질문은 하지 않아도 됩니다.</p>
    <ol class="chron" data-nav>${BATTLE_LIST.map((b,i)=>`<li><button class="cnode${lockedBy(b)?" sealed":cleared(b)?" clear":""}" data-i="${i}" aria-pressed="false"><span class="yr">${b.year}년</span><b class="nm">${b.name}</b><span class="st">${statusOf(b)}</span></button></li>`).join("")}</ol></div>
   <div class="talk">${fig("기록관")}<div class="box dlg chat"><div class="say" aria-live="polite"></div><p class="sys" id="csys"></p><div class="row" id="cgo"></div></div></div>
-  <div class="row sb"><button class="btn ghost" id="back">◀ 첫 화면</button><span class="dim keyhint" style="font-size:13px">←→ 고르기 · Enter 시작 · Esc 첫 화면</span></div></section>`;
+  <div class="row sb"><button class="btn ghost" id="back">◀ 첫 화면</button><span class="dim keyhint" style="font-size:13px">←→ 고르기 · Enter 시작 · Esc 첫 화면</span></div>
+  ${BATTLE_LIST.some(started)?`<div class="row apart"><button class="btn text" id="wipeAll">전체 초기화</button></div>`:""}</section>`;
  const pick=i=>{if(i===sel&&$("#cgo").dataset.i==i)return;sel=i;const b=BATTLE_LIST[i];$("#cgo").dataset.i=i;
   $$(".cnode").forEach(x=>x.setAttribute("aria-pressed",String(+x.dataset.i===i)));
   const lk=lockedBy(b);
@@ -480,7 +481,7 @@ function chronicle(){
   if(!lk)$("#open").onclick=()=>enter(b)};
  $$(".cnode").forEach(x=>{const i=+x.dataset.i;x.onfocus=()=>pick(i);x.onclick=()=>pick(i);
   x.onkeydown=e=>{if(e.key==="Enter"&&!lockedBy(BATTLE_LIST[i])){e.preventDefault();enter(BATTLE_LIST[i])}}});
- $("#back").onclick=title;
+ $("#back").onclick=title;$("#wipeAll")&&($("#wipeAll").onclick=()=>askReset(true));
  pick(sel);$(`.cnode[data-i="${sel}"]`).focus({preventScroll:true});
 }
 
@@ -554,15 +555,15 @@ function quest(i){
 }
 
 /* 기록 지우기는 되돌릴 수 없으니 한 번 더 묻는다. 기본 초점은 '그만두기' */
-function askReset(){
+function askReset(all){
  const pa=onAdvance,pb=onBack;
  const pop=document.createElement("div");pop.className="pop";pop.setAttribute("role","alertdialog");pop.setAttribute("aria-modal","true");pop.setAttribute("aria-label","기록 지우기 확인");
- pop.innerHTML=`<div class="box"><div class="tag">기록 지우기</div><p style="margin:10px 0 0"><b>${esc(BT.name)}</b> 기록(임무 ${doneCount()}/${N}, 처음 짐작, 추가 질문)을 모두 지울까요?</p><p class="note">지운 기록은 되돌릴 수 없습니다. 다른 전투의 기록은 그대로입니다.</p>
+ pop.innerHTML=`<div class="box"><div class="tag">기록 지우기</div><p style="margin:10px 0 0">${all?`<b>다섯 전투</b>의 기록(임무, 처음 짐작, 추가 질문)을 모두 지우고 처음부터 시작할까요?`:`<b>${esc(BT.name)}</b> 기록(임무 ${doneCount()}/${N}, 처음 짐작, 추가 질문)을 모두 지울까요?`}</p><p class="note">지운 기록은 되돌릴 수 없습니다.${all?"":" 다른 전투의 기록은 그대로입니다."}</p>
   <p class="row" style="justify-content:center;margin-top:16px"><button class="btn" id="keep">그만두기</button><button class="btn ghost" id="wipe">지우기</button></p></div>`;
  document.body.append(pop);$("#keep").focus();
  const cancel=()=>{pop.remove();onAdvance=pa;onBack=pb};
  onAdvance=null;onBack=cancel;$("#keep").onclick=cancel;
- $("#wipe").onclick=()=>{pop.remove();S=fresh();save();title()};
+ $("#wipe").onclick=()=>{pop.remove();S=fresh();if(all)try{BATTLE_LIST.forEach(b=>localStorage.removeItem(b.key));localStorage.removeItem("gyechaek-last")}catch{}else save();title()};
 }
 
 /* 임무 완료 창: 이번 임무에서 얻은 도구를 크게 보여 준다 */
@@ -838,7 +839,7 @@ ACT.classify=(el,unlock)=>{
   // 고른 만큼 막대가 줄어든다. 모두 나누면 줄을 다시 세워 1위가 바뀌는 것을 보여 준다
   const row=[...$$("#cbars .brow")].find(x=>x.firstChild.textContent===who),L={...PP,[P]:{...PP[P],yy:PP[P].yy.map((v,i)=>i===fi?mine:v)}};
   if(row){row.querySelector(".fill").style.width=`${mine/Math.max(PP[P].yy[fi],...ro.map(x=>PP[x].yy[fi]))*100}%`;row.querySelector("b").textContent=mine}
-  clearTimeout(sortT);if(r.cards.every((_,k)=>pick[k]))sortT=setTimeout(()=>{$("#cbars").innerHTML=bars(L)},RM?0:700);
+  clearTimeout(sortT);if(r.cards.every((_,k)=>pick[k]))sortT=setTimeout(()=>{const cb=$("#cbars");if(cb)cb.innerHTML=bars(L)},RM?0:700); // 그사이 화면을 떠났으면 건너뛴다
   const rival=[...ro].filter(x=>x!==P).sort((a,b)=>PP[b].yy[fi]-PP[a].yy[fi])[0];
   $("#cleft").textContent=left?`아직 ${left}개가 남았습니다.`:`정리 결과: ${who} ${mine}, ${PP[rival].ko} ${PP[rival].yy[fi]}`;$("#c2").hidden=!!left;$("#cnote").textContent=left?r.line:r.lineDone;if(left)return unlock(false);
   const Q=cleaned(),before=C.allyIndex(PP,S.w,ro,null,"env"),after=C.allyIndex(Q,S.w,ro,null,"env");
