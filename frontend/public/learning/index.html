@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="삼국지연의의 기록으로 배우는 데이터 분석: 명단, 평균, 지표, 민감도, 출처 검증, What-if 실험."><title>계책록 — 삼국지로 배우는 데이터 분석</title>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="소설 『삼국지연의』의 기록으로 배우는 데이터 분석: 명단, 평균, 지표, 민감도, 출처 검증, What-if 실험."><title>계책록 — 삼국지로 배우는 데이터 분석</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1444,7 +1444,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const ic=(id,cls="ico")=>`<svg class="${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const jo=(w,a,b)=>{const c=w.charCodeAt(w.length-1)-0xAC00;return c>=0&&c<11172&&c%28?a:b};
-const SRC={yy:"연의",jb:"정사 본문",jn:"정사 주석"};
+const SRC={yy:"소설",jb:"정사 본문",jn:"정사 주석"};
 const srcB=(k,t)=>`<span class="sb ${k}">${t||SRC[k]}</span>`;
 const FN={wei:"위",wu:"오",shu:"촉"},FS=["wei","wu","shu"];
 const KI={ship:0,fire:1,plan:2,wind:3},KN={ship:"수전",fire:"화공",plan:"계책",wind:"바람"};
@@ -1483,8 +1483,8 @@ const ST=[
   {id:"s4",q:"가중치를 바꾸어도 결론이 유지될까요?",short:"결론의 안정성 확인",skill:"민감도 분석",hz:"第四十八回",where:"215가지 점수 규칙",fx:"mist",
    why:"가중치는 분석자가 선택한 조건입니다. 가중치와 비교 방식을 바꾸면서 결론이 얼마나 달라지는지 확인합니다.",gain:"가정의 변화에 따라 결론이 달라지는 정도",
    say:["노숙 · 오","f-lu","魯","수전과 화공에 부여한 점수를 바꾸어도 같은 결론이 나올까요?"]},
-  {id:"s5",q:"이 지표는 무엇을 설명할 수 있을까요?",short:"지표 검증",skill:"지표의 한계와 출처",hz:"第四十九回",where:"연의와 정사의 대조",fx:"embers",
-   why:"지표가 실제로 무엇을 세었는지 확인합니다. 근거 문단을 읽고 소설과 역사책을 비교하며, 수치로 알 수 있는 범위를 살펴봅니다.",gain:"지표의 한계와 자료에 따른 결과의 차이",
+  {id:"s5",q:"이 지표는 무엇을 설명할 수 있을까요?",short:"지표 검증",skill:"지표의 한계와 출처",hz:"第四十九回",where:"소설과 정사의 대조",fx:"embers",
+   why:"지표가 실제로 무엇을 세었는지 확인합니다. 근거 문단을 읽고 소설과 정사를 비교하며, 수치로 알 수 있는 범위를 살펴봅니다.",gain:"지표의 한계와 자료에 따른 결과의 차이",
    say:["황개 · 오","f-huang","黃","불을 지른 장면과 불에 피해를 입은 장면을 이 지표가 구분할 수 있을까요?"]},
   {id:"s6",q:"인물의 소속을 바꾸면 결과는 어떻게 달라질까요?",short:"조건 변경 실험",skill:"시뮬레이션",hz:"假 如",where:"가정을 바꾼 비교",fx:"fire",
    why:"앞에서 정한 대상·지표·가중치를 유지하고, 인물의 소속이나 바람에 관한 가정만 바꾸어 계산합니다.",gain:"사용한 자료와 가정이 실험 결과에 미치는 영향",
@@ -1559,11 +1559,11 @@ const inG=(n,g)=>g==="ally"?PP[n].f!=="wei":PP[n].f===g;
 function home(){
   TASKS=[];const n=Object.keys(S.done).length,next=ST.findIndex((e,i)=>!S.done[i+1]);
   $("#main").innerHTML=`${hero({hz:"赤 壁",where:"208년 겨울 · 장강",title:"삼국지의 기록으로 무엇을 분석할 수 있을까요?",sub:`<span class="reg rec">계책록</span>— 적벽대전 편 —`,fx:"embers"})}
-  <section class="card pane home-lead"><p>『삼국지연의』와 정사 『삼국지』의 기록을 같은 기준으로 세어 비교합니다. 분석 대상을 정하고, 평균과 지표를 살펴본 뒤, 조건을 바꾸어 결과를 확인합니다. 총 6개 순서이며 순서마다 약 5분이 걸립니다.</p>
+  <section class="card pane home-lead"><p>소설 『삼국지연의』와 정사 『삼국지』의 기록을 같은 기준으로 세어 비교합니다. 분석 대상을 정하고, 평균과 지표를 살펴본 뒤, 조건을 바꾸어 결과를 확인합니다. 총 6개 순서이며 순서마다 약 5분이 걸립니다.</p>
     <a class="btn" href="#${ST[next<0?0:next].id}" style="text-decoration:none">${n?(n===6?"전체 과정 다시 보기":`순서 ${next+1} 이어하기`):"시작하기"}${ic("right")}</a></section>
   <section class="card pane primer"><div class="pane-h"><h2>${ic("book")}시작 전에 알아두기</h2><a class="meta" href="#src">데이터 더 보기</a></div>
     <div class="primer-row"><div><span>적벽대전</span><p>조조군과 손권·유비 연합군이 장강에서 맞선 전투입니다. 이 학습에서는 위·오·촉을 인물의 소속을 구분하는 표시로 사용합니다. 촉 표시는 당시 촉한이 존재했다는 뜻이 아닙니다.</p></div>
-    <div><span>사용하는 기록</span><p>${srcB("yy","삼국지연의")} 삼국 시대를 소재로 한 소설입니다. 전체 120회 중 적벽대전 주변 이야기를 다룬 <b>43~50회</b>를 사용합니다.</p><p>${srcB("jb","정사 삼국지")} 인물별 전기인 열전으로 구성된 역사책입니다. 소설과 구분하여 비교 자료로 사용합니다.</p></div></div>
+    <div><span>사용하는 기록</span><p>${srcB("yy","소설 삼국지연의")} 삼국 시대를 소재로 한 소설입니다. 전체 120회 중 적벽대전 주변 이야기를 다룬 <b>43~50회</b>를 사용합니다.</p><p>${srcB("jb","정사 삼국지")} 인물별 전기인 열전으로 구성된 역사 기록입니다. 소설과 구분하여 비교 자료로 사용합니다.</p></div></div>
     <ol class="chap-strip">${[["43","설전"],["44","주유 설득"],["45","장간의 실수"],["46","화살 10만 개"],["47","거짓 항복"],["48","강 위의 잔치"],["49","동남풍과 불"],["50","화용도"]].map(([a,b])=>`<li><b class="num">${a}회</b><span>${b}</span></li>`).join("")}</ol></section>
   <section class="eplist">${ST.map((e,i)=>`<a class="card epcard" href="#${e.id}"><span class="epno">순서 ${i+1} · ${e.skill}</span><b>${e.q}</b>${S.done[i+1]?`<span class="vchip v-t">완료</span>`:`<span class="vchip">진행 전</span>`}</a>`).join("")}</section>
   ${n===6?`<section class="card pane"><div class="pane-h"><h2>${ic("note")}여섯 장에서 학습 기록</h2></div><ol class="sumlist">${ST.map((e,i)=>`<li><span class="vchip v-t">${i+1}</span><span><b>${e.q}</b><small>${esc(S.done[i+1]||"")}</small></span></li>`).join("")}</ol><button class="btn ghost" id="reset">${ic("reset")}학습 기록 초기화하기</button></section>`:""}`;
@@ -1575,7 +1575,7 @@ function s1(){
   const L=S.t.s1x=S.t.s1x||{};
   stage(1,[["s1","look","기록 구조 확인하기"],["s1","min","등장 기준 바꾸기"],["s1","dead","사망 인물 포함 여부 바꾸기"]],
     step(1,"기록의 구조 살펴보기",`한 행에는 인물 이름, 등장 회차, 해당 인물의 이름이 포함된 문단이 저장되어 있습니다. 공개 데이터에는 인물 ${DB.length}명의 기록 ${DB.reduce((a,r)=>a+r[3].filter(x=>x).length,0)}건이 있습니다.`,
-    `<section class="card pane"><div class="pane-h"><h2>${ic("table")}등장 기록 ${DB.reduce((a,r)=>a+r[3].filter(x=>x).length,0)}건 중 일부</h2>${srcB("yy","연의 43–50회")}</div>
+    `<section class="card pane"><div class="pane-h"><h2>${ic("table")}등장 기록 ${DB.reduce((a,r)=>a+r[3].filter(x=>x).length,0)}건 중 일부</h2>${srcB("yy","소설 43–50회")}</div>
       <div class="tscroll"><table class="data rec"><thead><tr><th>인물</th><th>진영</th><th class="n">회차</th><th class="n">문단 수</th><th>근거 문단 발췌 · 한국어 번역</th></tr></thead><tbody id="recs"></tbody></table></div>
       <button class="btn ghost" id="more">${ic("search")}다른 기록 보기</button></section>`)+
     step(2,"분석 대상의 포함 기준 정하기","최소 등장 회차 수와 사망 인물 포함 여부를 정합니다. 여기서 선택한 명단을 2~6번째 순서의 계산에 사용합니다.",
@@ -1609,7 +1609,7 @@ function s2(){
   const L=S.t.s2x=S.t.s2x||{stat:"sum",g:"three",drop:0};
   stage(2,[["s2","sum","합계 확인하기"],["s2","mean","평균 확인하기"],["s2","med","중앙값 확인하기"],["s2","drop","최댓값 제외하기"]],
     step(1,"합계·평균·중앙값 비교하기","인물별로 이름이 포함된 문단 수를 셉니다. 이를 진영별 합계·1인당 평균·중앙값으로 비교합니다. 이 수치는 기록 속 등장 정도를 나타냅니다.",
-    `<section class="card pane"><div class="pane-h"><h2>${ic("chart")}진영별 등장 문단 수</h2>${srcB("yy","연의 43–50회")}</div>
+    `<section class="card pane"><div class="pane-h"><h2>${ic("chart")}진영별 등장 문단 수</h2>${srcB("yy","소설 43–50회")}</div>
       <div class="ctrls">${seg("st",[["sum","합계"],["mean","1인당 평균"],["med","중앙값"]],L.stat,"요약 방식")}${seg("gp",[["three","위·오·촉"],["ally","위·연합 비교"]],L.g,"묶음")}</div>
       <div class="bars" id="sbars"></div><div class="callout" id="sread" aria-live="polite"></div></section>`)+
     step(2,"인물별 분포 살펴보기","각 점은 인물 한 명의 등장 문단 수를 나타냅니다. 진영별 최댓값을 제외한 뒤 평균과 중앙값이 어떻게 바뀌는지 살펴봅니다.",
@@ -1641,7 +1641,7 @@ function s3(){
   const L=S.t.s3x=S.t.s3x||{g:"ally",sel:"周瑜",k:"fire"};
   stage(3,[["s3","weight","가중치 정하기"],["s3","evid","근거 문단 확인하기"]],
     step(1,"기록에서 지표 만들기","인물의 이름이 포함된 문단에 아래 글자 중 하나가 함께 나오면 해당 지표에 1을 더합니다. 바람(風)은 비교 점수에서 제외하고, 마지막 순서에서 별도의 조건으로 다룹니다.",
-    `<section class="card pane"><div class="pane-h"><h2>${ic("note")}지표 정의</h2>${srcB("yy","연의 문단 원문")}</div>
+    `<section class="card pane"><div class="pane-h"><h2>${ic("note")}지표 정의</h2>${srcB("yy","소설 문단 원문")}</div>
       <div class="kdef">${["ship","fire","plan"].map(k=>`<div><b>${KN[k]}</b><span class="num">${KW[k]}</span></div>`).join("")}<div class="muted"><b>바람</b><span class="num">${KW.wind}</span><small>환경 조건 · 마지막 순서에서 별도 조건으로 사용</small></div></div></section>`)+
     step(2,"가중치를 정해 비교 점수 계산하기","가중치는 각 지표에 부여하는 점수입니다. 수전·화공·계책에 얼마나 큰 비중을 둘지 선택합니다. 가중치에는 분석자의 판단이 반영됩니다.",
     `<div class="cols"><section class="card pane asm"><div class="pane-h"><h2>${ic("sliders")}가중치</h2><span class="reg asm">선택한 가중치</span></div>
@@ -1653,7 +1653,7 @@ function s3(){
       <section class="card pane" id="evbox" aria-live="polite"></section></div>`),
     {q:"이 비교 점수는 실제로 무엇을 나타낼까요?",opts:["인물의 실제 전투 능력","인물의 이름과 수전·화공·계책 관련 글자가 함께 나온 정도","전투에서 세운 공입니다.의 크기"],ok:1,
      good:"이 점수는 이름과 관련 글자가 함께 나온 횟수에 가중치를 적용한 값입니다. 같은 기준으로 기록을 비교할 수 있지만, 실제 능력이나 공헌도를 직접 측정한 값은 아닙니다. 다섯 번째 순서에서 이 한계를 확인합니다.",bad:"지표 정의에서 어떤 글자를 어떤 단위로 세었는지 살펴보시지요.",
-     ev:()=>{const s=fs("yy");return `연의 비교 점수(수전 ${S.w.ship}·화공 ${S.w.fire}·계책 ${S.w.plan}점): 연합 ${s.wu+s.shu} vs 위 ${s.wei}`}});
+     ev:()=>{const s=fs("yy");return `소설 비교 점수(수전 ${S.w.ship}·화공 ${S.w.fire}·계책 ${S.w.plan}점): 연합 ${s.wu+s.shu} vs 위 ${s.wei}`}});
   function dW(){
     const row=(k)=>`<div class="w"><span>${KN[k]} 1회당</span><span class="stepper-n"><button data-w="${k}" data-d="-1" aria-label="${KN[k]} 줄이기">−</button><output class="num">${S.w[k]}점</output><button data-w="${k}" data-d="1" aria-label="${KN[k]} 늘리기">+</button></span></div>`;
     $("#wts").innerHTML=["ship","fire","plan"].map(row).join("");
@@ -1670,7 +1670,7 @@ function s3(){
     dE();
   }
   function dE(){const n=L.sel,e=(EVID[n]||{})[L.k];
-    $("#evbox").innerHTML=`<div class="pane-h"><h2>${ic("scroll")}근거 문단 · ${PP[n].ko}</h2>${seg("ek",[["ship","수전"],["fire","화공"],["plan","계책"]],L.k,"지표")}</div>${e?`<p class="cap">${srcB("yy",`연의 ${e[0]}회`)} 이 인물과 '${KN[L.k]}' 글자가 함께 나온 문단 중 하나 (번역)</p><blockquote class="evq">${esc(e[1])}</blockquote>`:`<p class="empty">현재 공개 데이터에는 이 지표의 번역 문단이 없습니다.</p>`}`;
+    $("#evbox").innerHTML=`<div class="pane-h"><h2>${ic("scroll")}근거 문단 · ${PP[n].ko}</h2>${seg("ek",[["ship","수전"],["fire","화공"],["plan","계책"]],L.k,"지표")}</div>${e?`<p class="cap">${srcB("yy",`소설 ${e[0]}회`)} 이 인물과 '${KN[L.k]}' 글자가 함께 나온 문단 중 하나 (번역)</p><blockquote class="evq">${esc(e[1])}</blockquote>`:`<p class="empty">현재 공개 데이터에는 이 지표의 번역 문단이 없습니다.</p>`}`;
     onSeg("ek",v=>{L.k=v;setT("s3","evid");save();dE()});}
   $("#wts").addEventListener("click",e=>{const b=e.target.closest("button[data-w]");if(!b)return;const k=b.dataset.w;S.w[k]=Math.max(0,Math.min(5,S.w[k]+ +b.dataset.d));setT("s3","weight");save();dW();d()});
   onSeg("gp3",v=>{L.g=v;save();d()});
@@ -1685,13 +1685,13 @@ function s4(){
   stage(4,[["s4","run","215가지 조합 계산하기"],["s4","alt","다른 조건으로 다시 계산하기"]],
     step(1,"215가지 가중치 조합 비교하기","세 지표의 가중치를 각각 0~5점으로 바꾸어 계산합니다. 모두 0점인 경우를 제외한 215가지 조합 중 연합의 비교 점수가 더 높은 경우를 셉니다.",
     `<section class="card pane"><div class="pane-h"><h2>${ic("sliders")}검사 조건</h2></div>
-      <div class="ctrls"><div class="field">어떤 자료를 사용할까요?${seg("lens4",[["yy","연의"],["jb","정사 본문"]],L.lens||"yy","자료")}</div><div class="field">어떤 방식으로 비교할까요?${seg("agg4",[["sum","진영 합계"],["cap","1인당 평균"]],L.agg||"sum","집계")}</div></div>
+      <div class="ctrls"><div class="field">어떤 자료를 사용할까요?${seg("lens4",[["yy","소설"],["jb","정사 본문"]],L.lens||"yy","자료")}</div><div class="field">어떤 방식으로 비교할까요?${seg("agg4",[["sum","진영 합계"],["cap","1인당 평균"]],L.agg||"sum","집계")}</div></div>
       <button class="btn" id="run">${ic("chart")}215가지 조합 계산하기</button><div id="sweep" aria-live="polite"></div></section>`)+
     step(2,"조건별 결과 비교하기","계산한 결과를 자료·집계 방식·명단 기준별로 비교합니다. 여기서 같은 결론이 유지되는 정도를 결론의 안정성이라고 합니다.",
     `<section class="card pane"><div class="tscroll"><table class="data"><thead><tr><th>자료</th><th>집계</th><th>명단</th><th class="n">연합 점수가 높은 조합</th><th>판단</th></tr></thead><tbody id="sweeps"></tbody></table></div></section>`),
     {q:"가중치를 바꾸어도 연합의 점수가 높게 유지된다는 것은 무엇을 뜻할까요?",opts:["어떤 분석에서도 가중치는 중요하지 않습니다.","현재 조건에서는 결론이 비교적 안정적입니다. 자료와 집계 방식을 바꾸었을 때도 따로 확인해야 합니다.","실제 전투에서도 연합이 반드시 승리합니다."],ok:1,
      good:"검사한 범위에서 같은 결론이 유지되었다는 뜻입니다. 다만 자료나 집계 방식을 바꾸면 결과가 달라질 수 있으므로, 확인한 조건과 범위를 함께 밝혀야 합니다.",bad:"같은 자료에서도 합계와 1인당 평균을 사용할 때 결과가 어떻게 달라지는지 확인해 보세요.",
-     ev:()=>{const rs=L.runs||[];return rs.length?rs.map(x=>`${x.lens==="yy"?"연의":"정사"}·${x.agg==="sum"?"합계":"1인당"} ${x.win}/${x.tot}`).join(" · "):"민감도 분석"}});
+     ev:()=>{const rs=L.runs||[];return rs.length?rs.map(x=>`${x.lens==="yy"?"소설":"정사"}·${x.agg==="sum"?"합계":"1인당"} ${x.win}/${x.tot}`).join(" · "):"민감도 분석"}});
   L.runs=L.runs||[];
   function sweep(lens,agg){let win=0,tot=0;const r=roster(),A=r.filter(n=>PP[n].f!=="wei"),W=r.filter(n=>PP[n].f==="wei");let close=null;
     for(let a=0;a<=5;a++)for(let b=0;b<=5;b++)for(let c=0;c<=5;c++){if(!a&&!b&&!c)continue;const w={ship:a,fire:b,plan:c};
@@ -1712,27 +1712,27 @@ function s4(){
 /* ===== S5 지표 검증 ===== */
 function s5(){
   const L=S.t.s5x=S.t.s5x||{};
-  stage(5,[["s5","victim","조조의 화공 근거 확인하기"],["s5","cmp","연의·정사 비교하기"]],
+  stage(5,[["s5","victim","조조의 화공 근거 확인하기"],["s5","cmp","소설·정사 비교하기"]],
     step(1,"수치가 높은 이유 확인하기","조조는 화공 관련 지표가 높게 나옵니다. 그 이유가 무엇인지 근거 문단에서 직접 확인해 보세요.",
     `<div class="cols"><section class="card pane"><div class="pane-h"><h2>${ic("table")}화공 지표 상위</h2>${srcB("yy")}</div><div class="bars" id="firetop"></div></section>
-      <section class="card pane"><div class="pane-h"><h2>${ic("scroll")}조조 · 화공 근거</h2>${srcB("yy",`연의 ${(EVID["曹操"]||{}).fire?.[0]||""}회`)}</div>
+      <section class="card pane"><div class="pane-h"><h2>${ic("scroll")}조조 · 화공 근거</h2>${srcB("yy",`소설 ${(EVID["曹操"]||{}).fire?.[0]||""}회`)}</div>
         <button class="btn ghost" id="openv">${ic("search")}근거 문단 열기</button><div id="vict"></div></section></div>`)+
-    step(2,"같은 지표로 다른 자료 비교하기","정사 열전에서도 같은 글자를 세어 보시지요. 연의는 문단, 정사는 문장을 단위로 하므로 횟수를 직접 비교하지 않고 진영별 비중(%)을 살펴봅니다.",
+    step(2,"같은 지표로 다른 자료 비교하기","정사 열전에서도 같은 글자를 세어 보시지요. 소설은 문단, 정사는 문장을 단위로 하므로 횟수를 직접 비교하지 않고 진영별 비중(%)을 살펴봅니다.",
     `<section class="card pane"><div class="pane-h"><h2>${ic("chart")}진영별 점수 비중</h2>${seg("lay5",[["jb","정사 본문"],["all","본문 + 주석"]],L.lay||"jb","정사 자료 범위")}</div>
       <div class="cmp5" id="cmp5"></div><div class="callout" id="r5" aria-live="polite"></div></section>
-    <section class="card pane"><div class="pane-h"><h2>${ic("table")}인물별 비교</h2><span class="meta">연의 문단 · 정사 문장</span></div>
-      <div class="tscroll"><table class="data"><thead><tr><th>인물</th><th class="n">연의 수전</th><th class="n">정사 수전</th><th class="n">연의 화공</th><th class="n">정사 화공</th><th class="n">연의 계책</th><th class="n">정사 계책</th></tr></thead><tbody id="ptab5"></tbody></table></div></section>`),
+    <section class="card pane"><div class="pane-h"><h2>${ic("table")}인물별 비교</h2><span class="meta">소설 문단 · 정사 문장</span></div>
+      <div class="tscroll"><table class="data"><thead><tr><th>인물</th><th class="n">소설 수전</th><th class="n">정사 수전</th><th class="n">소설 화공</th><th class="n">정사 화공</th><th class="n">소설 계책</th><th class="n">정사 계책</th></tr></thead><tbody id="ptab5"></tbody></table></div></section>`),
     {q:"조조의 화공 관련 지표가 높게 나온 이유는 무엇일까요?",opts:["조조가 화공에 가장 뛰어났기 때문입니다.","조조가 불에 피해를 입은 장면에도 관련 글자가 나오기 때문입니다.","데이터가 잘못 입력되었기 때문입니다."],ok:1,
      good:"관련 글자가 함께 나왔다는 사실만으로 공격한 쪽과 피해를 입은 쪽을 구분할 수는 없습니다. 자료를 바꾸면 같은 지표의 비중도 달라집니다. 따라서 수치의 정의와 출처를 함께 확인해야 합니다.",bad:"근거 문단에서 조조가 불을 지르는지, 불을 피해 달아나는지 살펴보시지요.",
-     ev:()=>{const a=share("yy"),b=share("jb");return `조조의 화공 지표 ${PP["曹操"].yy[1]}: 피해 장면도 포함 · 촉 비중 연의 ${a.shu}% → 정사 본문 ${b.shu}%`}});
+     ev:()=>{const a=share("yy"),b=share("jb");return `조조의 화공 지표 ${PP["曹操"].yy[1]}: 피해 장면도 포함 · 촉 비중 소설 ${a.shu}% → 정사 본문 ${b.shu}%`}});
   const r=roster(),ft=r.map(n=>({n,v:PP[n].yy[1]})).sort((a,b)=>b.v-a.v).slice(0,6);
   bars($("#firetop"),ft.map(x=>({label:PP[x.n].ko,v:x.v,c:fcol(PP[x.n].f)})),ft[0].v,"문단");
   const showV=()=>{const e=(EVID["曹操"]||{}).fire;$("#vict").innerHTML=e?`<blockquote class="evq">${esc(e[1])}</blockquote><p class="cap">이 문단에서 조조는 불을 피해 달아나는 인물입니다.</p>`:""};
   $("#openv").onclick=()=>{setT("s5","victim");showV()};if(tk("s5","victim"))showV();
   function share(lens){const s=fs(lens),t=s.wei+s.wu+s.shu||1;return {wei:Math.round(s.wei/t*100),wu:Math.round(s.wu/t*100),shu:Math.round(s.shu/t*100)}}
   function d(){const lay=L.lay||"jb",a=share("yy"),b=share(lay);
-    $("#cmp5").innerHTML=[["yy","연의",a],[lay,lay==="jb"?"정사 본문":"정사 본문+주석",b]].map(([k,l,s])=>`<div class="srow2"><span>${srcB(k==="all"?"jn":k,l)}</span><span class="stk">${FS.map(f=>`<i style="width:${s[f]}%;background:${fcol(f)}" title="${FN[f]} ${s[f]}%"></i>`).join("")}</span><b class="num"></b></div>`).join("")+`<div class="legend">${FS.map(f=>`<span><i class="dot" style="background:${fcol(f)}"></i>${FN[f]}</span>`).join("")}</div>`;
-    $("#r5").innerHTML=`촉의 비중: 연의 <b>${a.shu}%</b> → ${lay==="jb"?"정사 본문":"정사+주석"} <b>${b.shu}%</b>. 오: ${a.wu}% → ${b.wu}%. 위: ${a.wei}% → ${b.wei}%. 자료에 따라 진영별 비중이 달라집니다. 이 차이만으로 소설의 과장 여부를 판단할 수는 없습니다.`;
+    $("#cmp5").innerHTML=[["yy","소설",a],[lay,lay==="jb"?"정사 본문":"정사 본문+주석",b]].map(([k,l,s])=>`<div class="srow2"><span>${srcB(k==="all"?"jn":k,l)}</span><span class="stk">${FS.map(f=>`<i style="width:${s[f]}%;background:${fcol(f)}" title="${FN[f]} ${s[f]}%"></i>`).join("")}</span><b class="num"></b></div>`).join("")+`<div class="legend">${FS.map(f=>`<span><i class="dot" style="background:${fcol(f)}"></i>${FN[f]}</span>`).join("")}</div>`;
+    $("#r5").innerHTML=`촉의 비중: 소설 <b>${a.shu}%</b> → ${lay==="jb"?"정사 본문":"정사+주석"} <b>${b.shu}%</b>. 오: ${a.wu}% → ${b.wu}%. 위: ${a.wei}% → ${b.wei}%. 자료에 따라 진영별 비중이 달라집니다. 이 차이만으로 소설의 과장 여부를 판단할 수는 없습니다.`;
     const keys=["諸葛亮","周瑜","龐統","黃蓋","曹操","魯肅","劉備","甘寧"].filter(n=>r.includes(n));
     const jv=n=>lay==="all"?PP[n].jb.map((x,i)=>x+PP[n].jn[i]):PP[n].jb;
     $("#ptab5").innerHTML=keys.map(n=>`<tr><td><i class="dot" style="background:${fcol(PP[n].f)}"></i>${PP[n].ko}</td>${[0,1,2].map(i=>`<td class="n">${PP[n].yy[i]}</td><td class="n ${jv(n)[i]===0&&PP[n].yy[i]>0?"dead":""}">${jv(n)[i]}</td>`).join("")}</tr>`).join("");
@@ -1749,7 +1749,7 @@ function s6(){
     `<section class="card pane"><div class="pane-h"><h2>${ic("sliders")}변경 시나리오</h2><span class="meta">빠른 선택</span></div>
       <div class="presets" id="presets">${[["諸葛亮","wei","제갈량을 위로 이동"],["龐統","out","방통을 분석 대상에서 제외"],["周瑜","wei","주유를 위로 이동"],["黃蓋","out","황개를 분석 대상에서 제외"],["曹操","wu","조조를 오로 이동"]].map(([n,a,t])=>`<button class="chip" data-n="${n}" data-a="${a}">${t}</button>`).join("")}</div>
       <div class="ctrls"><label class="field">인물<select id="who"></select></label><div class="field">변경할 소속${seg("act",[["wei","위로 이동"],["wu","오로 이동"],["shu","촉으로 이동"],["out","분석 대상에서 제외"]],L.act,"이동")}</div></div>
-      <div class="ctrls"><div class="field">어떤 자료를 사용할까요?${seg("lens6",[["yy","연의"],["jb","정사 본문"]],L.lens,"분석 자료")}</div><div class="field">바람 발생 여부${seg("wind",[[1,"발생"],[0,"발생하지 않음"]],L.wind,"바람")}</div></div>
+      <div class="ctrls"><div class="field">어떤 자료를 사용할까요?${seg("lens6",[["yy","소설"],["jb","정사 본문"]],L.lens,"분석 자료")}</div><div class="field">바람 발생 여부${seg("wind",[[1,"발생"],[0,"발생하지 않음"]],L.wind,"바람")}</div></div>
       <div class="field">바람에 어떤 가정을 적용할까요?${seg("wmode",[["env","환경 조건"],["zg","제갈량을 따르는 조건"]],L.wmode,"바람 가정")}</div>
       <p class="cap">환경 조건으로 설정하면 바람은 인물의 소속과 관계없이 연합 측에 유리하게 적용됩니다. 제갈량을 따르는 조건으로 설정하면 제갈량이 속한 진영에 보너스를 주고, 제외되면 보너스를 주지 않습니다. 두 방식 모두 이 실험에서 선택하는 가정입니다.</p></section>`)+
     step(2,"변경 전후의 결과 비교하기","연합과 위의 비교 점수 비율에 바람 보너스를 적용합니다. 지수가 높을수록 이 계산 규칙에서 연합에 유리합니다. 실제 승률이나 피해 규모를 뜻하지 않습니다.",
@@ -1763,7 +1763,7 @@ function s6(){
       <section class="card pane"><div class="pane-h"><h2>${ic("note")}시나리오 기록</h2></div><div class="tscroll"><table class="data"><thead><tr><th>#</th><th>시나리오</th><th>분석 자료 · 바람</th><th class="n">지수</th></tr></thead><tbody id="runs6"></tbody></table></div></section></div>`),
     {q:"이 실험만으로 실제 전투의 승패를 판단할 수 있을까요?",opts:["네. 계산 결과만으로 실제 승패를 판단할 수 있습니다.","아니요. 사용한 자료와 바람에 관한 가정에 따라 결과가 달라집니다.","아니요. 어떤 조건에서도 실제 전투는 연합의 승리로 끝납니다."],ok:1,
      good:"이 결과는 선택한 자료와 계산 규칙을 적용한 값입니다. 자료와 가정을 바꾸면 결과도 달라지므로, 실제 역사의 다른 결말을 입증하는 수치로 해석해서는 안 됩니다.",bad:"분석 자료와 바람 가정을 바꾼 시나리오를 비교해 보세요. 어떤 조건에서 결과가 달라졌는지 확인할 수 있습니다.",
-     ev:()=>{const rs=L.runs.slice(-3);return rs.length?rs.map(x=>`${x.t}(${x.lens==="yy"?"연의":"정사"}·${x.wd}) ${x.i}`).join(" / "):"조건 변경 실험"}});
+     ev:()=>{const rs=L.runs.slice(-3);return rs.length?rs.map(x=>`${x.t}(${x.lens==="yy"?"소설":"정사"}·${x.wd}) ${x.i}`).join(" / "):"조건 변경 실험"}});
   const r=roster();const cands=r.filter(n=>PP[n].pa>=8).sort((a,b)=>PP[b].pa-PP[a].pa);
   if(!cands.includes(L.who))L.who=cands[0];
   $("#who").innerHTML=cands.map(n=>`<option value="${n}" ${n===L.who?"selected":""}>${PP[n].ko} (${FN[PP[n].f]})</option>`).join("");
@@ -1780,7 +1780,7 @@ function s6(){
     const mx=Math.max(b0.A,b0.W,b1.A,b1.W)||1;
     $("#bf").innerHTML=[["연합 · 전",b0.A,"var(--wu)",1],["연합 · 후",b1.A,"var(--wu)",0],["위 · 전",b0.W,"var(--wei)",1],["위 · 후",b1.W,"var(--wei)",0]].map(([l,v,c,base])=>`<div class="bar"><span>${l}</span><span class="track"><span class="fill ${base?"base":""}" style="width:${v/mx*100}%;${base?"":`background:${c}`}"></span></span><span class="v">${v}</span></div>`).join("");
     const ps=scoreOf(L.who,L.lens);
-    $("#f6").innerHTML=`${PP[L.who].ko}의 점수 <b>${ps}</b> (${L.lens==="yy"?"연의":"정사 본문"}) → ${L.act==="out"?"분석 대상에서 제외":`${FN[PP[L.who].f]}에서 ${FN[L.act]}로 이동`}. 지수 = 연합 ÷ (연합+위) × 100 ${L.wind?`${L.wmode==="env"?"+":"±"} 바람 ${L.wb}`:"(바람 없음)"}`;
+    $("#f6").innerHTML=`${PP[L.who].ko}의 점수 <b>${ps}</b> (${L.lens==="yy"?"소설":"정사 본문"}) → ${L.act==="out"?"분석 대상에서 제외":`${FN[PP[L.who].f]}에서 ${FN[L.act]}로 이동`}. 지수 = 연합 ÷ (연합+위) × 100 ${L.wind?`${L.wmode==="env"?"+":"±"} 바람 ${L.wb}`:"(바람 없음)"}`;
     $("#idx").textContent=b1.i;$("#vd").textContent=vd(b1.i);$("#pin6").style.left=`calc(${b1.i}% - 2px)`;
     const delta=b1.i-b0.i,nm=PP[L.who].ko;
     $("#r6").innerHTML=`기준 시나리오 <b>${b0.i}</b>(${vd(b0.i)}) → 이 시나리오 <b>${b1.i}</b>(${vd(b1.i)}). ${delta===0?"지수 변화가 없습니다.":`연합 비교 지수가 ${Math.abs(delta)}점 ${delta<0?"낮아졌습니다":"높아졌습니다"}.`}${L.lens==="jb"&&Math.abs(delta)<4?` 정사로 세면 ${nm}${jo(nm,"의","의")} 비중이 작아 계산 결과에 미치는 영향도 작습니다.`:""}${L.wmode==="zg"&&L.who==="諸葛亮"&&L.wind?" (바람이 제갈량을 따라간다는 가정)":""}`;
@@ -1795,7 +1795,7 @@ function s6(){
     const zs=zgSideOf(mut),against=L.wmode==="zg"&&zs==="wei";
     const w=wind&&!(L.wmode==="zg"&&zs===null)?[0,1,2].map(j=>against?`<path d="M${280-j*20} ${40+j*14}h-${120+j*30}" stroke="var(--wind)" stroke-width="2.5" fill="none" stroke-linecap="round"/>`:`<path d="M${40+j*20} ${40+j*14}h${120+j*30}" stroke="var(--wind)" stroke-width="2.5" fill="none" stroke-linecap="round"/>`).join("")+`<text x="40" y="26" style="font:600 12px var(--f-body);fill:var(--wind)">${against?"← 바람이 연합 쪽으로":"동남풍 →"}</text>`:`<text x="40" y="26" style="font:600 12px var(--f-body);fill:var(--ink-3)">바람 없음</text>`;
     $("#scene6").innerHTML=`<svg viewBox="0 0 600 180" role="img" aria-label="연합 비교 지수 ${i}, 화공 효과 ${burning}개 · 지수에 따른 장식 연출"><rect width="600" height="180" fill="var(--river)"/><rect y="150" width="600" height="30" fill="var(--river-2)"/>${w}<path d="M340 116H530" stroke="var(--ink-3)" stroke-width="2" stroke-dasharray="3 3"/>${xs.map(ship).join("")}${gai}<text x="560" y="170" text-anchor="end" style="font:12px var(--f-body);fill:var(--ink-2)">화공 연출 ${burning} / 6</text><text x="40" y="170" style="font:12px var(--f-body);fill:var(--ink-2)">연합의 배</text></svg>`}
-  function dRuns(){$("#runs6").innerHTML=L.runs.length?L.runs.map((x,i)=>`<tr><td class="n">${i+1}</td><td style="white-space:normal">${x.t}</td><td>${x.lens==="yy"?"연의":"정사"} · ${x.wd}</td><td class="n"><b>${x.i}</b></td></tr>`).join(""):`<tr><td colspan="4" class="empty">기록한 시나리오를 이곳에서 비교할 수 있습니다.</td></tr>`;if(new Set(L.runs.map(x=>x.t+"|"+x.lens+"|"+x.wd)).size>=2)setT("s6","run")}
+  function dRuns(){$("#runs6").innerHTML=L.runs.length?L.runs.map((x,i)=>`<tr><td class="n">${i+1}</td><td style="white-space:normal">${x.t}</td><td>${x.lens==="yy"?"소설":"정사"} · ${x.wd}</td><td class="n"><b>${x.i}</b></td></tr>`).join(""):`<tr><td colspan="4" class="empty">기록한 시나리오를 이곳에서 비교할 수 있습니다.</td></tr>`;if(new Set(L.runs.map(x=>x.t+"|"+x.lens+"|"+x.wd)).size>=2)setT("s6","run")}
   $("#who").addEventListener("change",e=>{L.who=e.target.value;save();d()});
   onSeg("act",v=>{L.act=v;save();d()});onSeg("lens6",v=>{L.lens=v;setT("s6","lens");save();d()});onSeg("wind",v=>{L.wind=+v;save();d()});onSeg("wmode",v=>{L.wmode=v;setT("s6","wmode");save();d()});
   $("#presets").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;if(!r.includes(b.dataset.n)){$("#r6").innerHTML="이 인물은 현재 분석 대상에 포함되어 있지 않습니다. 첫 번째 순서에서 선정 기준을 확인해 주세요.";return}L.who=b.dataset.n;L.act=b.dataset.a;$("#who").value=L.who;$$("#act button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===L.act));save();d()});
@@ -1809,14 +1809,14 @@ function lib(){
   $("#main").innerHTML=`${hero({hz:"史 料",where:"공개 데이터",title:"데이터와 집계 기준",sub:`<span class="reg rec">참고</span>자료와 집계 기준`,fx:"mist"})}
     <section class="card pane"><div class="pane-h"><h2>${ic("table")}공개 데이터의 구성</h2></div>
       <div class="tscroll"><table class="data lib"><thead><tr><th>데이터</th><th>내용</th><th>쓰는 장</th></tr></thead><tbody>
-        <tr><td>${srcB("yy","연의 등장 기록")}</td><td>제43–50회에서 추출한 인물 ${DB.length}명의 기록 ${DB.reduce((a,r)=>a+r[3].filter(x=>x).length,0)}건입니다. 각 기록에는 해당 인물의 이름이 포함된 문단이 연결되어 있습니다.</td><td>1 명단 · 2 등장 문단 수 · 3 지표</td></tr>
+        <tr><td>${srcB("yy","소설 등장 기록")}</td><td>제43–50회에서 추출한 인물 ${DB.length}명의 기록 ${DB.reduce((a,r)=>a+r[3].filter(x=>x).length,0)}건입니다. 각 기록에는 해당 인물의 이름이 포함된 문단이 연결되어 있습니다.</td><td>1 명단 · 2 등장 문단 수 · 3 지표</td></tr>
         <tr><td>${srcB("jb","정사 열전")}</td><td>정사에 전기가 있는 인물의 전기 본문입니다. 인물의 진영은 정사의 위·촉·오 분류를 따르고, 적벽에서 편이 다른 사람(항복한 형주 수군 등)은 이 전투의 소속으로 셉니다.</td><td>1 진영 · 5 · 6 정사 자료</td></tr>
         <tr><td>${srcB("jn","배송지 주석")}</td><td>배송지가 덧붙인 주석으로, 『강표전』 등 다른 문헌의 인용이 포함되어 있습니다. 이 데이터에서 바람의 방향에 관한 설명은 주석에 나타납니다.</td><td>5 본문+주석</td></tr>
         <tr><td><span class="sb jb">동시 등장</span></td><td>같은 회차에 이름이 함께 나온 인물 쌍 1,340개입니다.</td><td>6 연결</td></tr>
-        <tr><td><span class="sb yy">번역 문단</span></td><td>연의 문단의 한국어 번역 210개입니다. 근거 문단을 제시할 때 사용합니다.</td><td>1 · 3 · 5</td></tr>
+        <tr><td><span class="sb yy">번역 문단</span></td><td>소설 문단의 한국어 번역 210개입니다. 근거 문단을 제시할 때 사용합니다.</td><td>1 · 3 · 5</td></tr>
       </tbody></table></div></section>
     <section class="card pane"><div class="pane-h"><h2>${ic("note")}지표를 만든 규칙</h2></div>
-      <ol class="rules"><li><b>등장 문단 수</b> = 이름이 포함된 문단 수입니다. 같은 문단에서 여러 번 나와도 1로 셉니다.</li><li><b>수전·화공·계책</b> = 이름이 포함된 문단(정사는 문장)에 船·舟·水軍·艦 / 火·燒·焚 / 計·謀·策 중 하나가 함께 나온 횟수입니다.</li><li><b>바람</b>(風)은 비교 점수에서는 제외하고, 마지막 순서에서 별도의 조건으로 적용합니다.</li><li>연의는 문단, 정사는 문장을 단위로 합니다. 두 자료의 횟수를 직접 비교하지 않고 진영별 비중을 비교합니다.</li></ol></section>`;
+      <ol class="rules"><li><b>등장 문단 수</b> = 이름이 포함된 문단 수입니다. 같은 문단에서 여러 번 나와도 1로 셉니다.</li><li><b>수전·화공·계책</b> = 이름이 포함된 문단(정사는 문장)에 船·舟·水軍·艦 / 火·燒·焚 / 計·謀·策 중 하나가 함께 나온 횟수입니다.</li><li><b>바람</b>(風)은 비교 점수에서는 제외하고, 마지막 순서에서 별도의 조건으로 적용합니다.</li><li>소설은 문단, 정사는 문장을 단위로 합니다. 두 자료의 횟수를 직접 비교하지 않고 진영별 비중을 비교합니다.</li></ol></section>`;
 }
 const RENDER=[home,s1,s2,s3,s4,s5,s6,lib];
 
@@ -1826,9 +1826,9 @@ const MISSION_STEPS=[
  {short:"두 진영의 인물 구성 살펴보기",q:"먼저 두 진영에 누가 있었는지 살펴보시지요.",where:"소속을 바꾸기 전의 인물 구성",why:"제갈량의 소속을 바꾸기 전에, 조조군과 손권·유비 연합군이 어떤 인물들로 구성되어 있는지 먼저 살펴봅니다. 여기서 정한 명단으로 각 진영의 기록과 역할을 비교한 뒤, 같은 기준으로 소속 변경 전후의 차이를 계산합니다.",gain:"두 진영의 인물 구성과 이후 비교에 사용할 명단",card:"조조군과 손권·유비 연합군의 인물을 확인하고, 비교에 사용할 명단을 정합니다.",say:"소속이 바뀌었을 때의 차이를 보려면, 먼저 두 진영의 인물 구성을 알아야 합니다."},
  {short:"등장 기록 비교하기",q:"두 진영의 인물은 이야기에 얼마나 등장할까요?",where:"비교의 출발점 확인",why:"조건을 바꾸기 전에 현재 기록이 어떻게 다른지 살펴봅니다. 여기서는 이름이 포함된 문단 수를 비교합니다.",gain:"등장 문단 수의 차이와 평균·분포를 읽는 방법",card:"이름이 등장하는 문단 수를 세고, 평균과 분포로 이야기 속 비중을 비교합니다.",say:"제갈량의 등장 문단 수가 특히 많다면, 촉의 평균은 어떻게 달라질까요?"},
  {short:"적벽에 맞는 지표 만들기",q:"배·불·계책의 기록을 어떤 기준으로 비교할까요?",where:"소속을 바꿀 때 함께 이동할 점수",why:"마지막 실험에서는 인물의 비교 점수가 다른 진영으로 이동합니다. 배·불·계책 관련 기록을 무엇으로 세고, 어떻게 점수로 묶을지 정합니다.",gain:"실험에 사용할 지표와 가중치",card:"배·불·계책 관련 기록을 수치로 정리하고, 소속 변경 전후에 사용할 비교 점수를 만듭니다.",say:"제갈량의 어떤 기록을 점수로 정리해야, 소속을 바꾸기 전과 후를 비교할 수 있을까요?"},
- {short:"계산 기준 점검하기",q:"점수를 주는 기준을 바꾸어도 결론이 같을까요?",where:"한 가지 점수 규칙에만 기대지 않기",why:"가중치를 어떻게 정하느냐에 따라 비교 결과가 달라질 수 있습니다. 여러 조합을 미리 계산해, 마지막 실험의 결과를 얼마나 신중하게 해석해야 할지 확인합니다.",gain:"연의의 기록에서 가중치·집계 방식에 따른 결론의 변화",card:"215가지 가중치 조합을 비교해, 처음 정한 점수 규칙이 결론에 미치는 영향을 살펴봅니다.",say:"제갈량의 소속을 바꾸기 전에, 지금 정한 가중치만으로 결론이 결정되는지 확인합니다."},
- {short:"점수의 근거 확인하기",q:"기록에서 만든 점수는 무엇까지 설명할 수 있을까요?",where:"마지막 실험을 해석할 범위",why:"인물의 점수를 옮긴다고 해서 실제 능력이 그대로 이동하는 것은 아닙니다. 연의의 근거 문단을 직접 읽고, 마지막 실험에서 말할 수 있는 범위를 정합니다.",gain:"비교 점수의 근거와 해석의 한계",card:"연의의 근거 문단을 읽고, 점수로 설명할 수 있는 것과 없는 것을 구분합니다.",say:"불에 피해를 입은 장면도 화공 점수에 포함된다면, 그 점수를 어떻게 해석해야 할까요?"},
- {short:"가정 실험하기",q:"제갈량이 조조의 편이라면 계산 결과는 어떻게 달라질까요?",where:"준비한 기준으로 조건 변경 실험",why:"앞에서 정한 명단·지표·가중치를 사용합니다. 제갈량의 소속과 바람에 관한 가정을 바꾸고, 어떤 조건에서 결과가 달라지는지 확인합니다.",gain:"연의의 기록·조건·계산 결과를 함께 설명하는 분석 문장",card:"준비한 명단·지표·가중치로 소속을 바꾸어 계산하고, 결과가 달라진 이유를 설명합니다.",say:"어떤 자료와 가정을 사용했는지 밝히며, 소속 변경 전후의 차이를 남겨 주십시오."}
+ {short:"계산 기준 점검하기",q:"점수를 주는 기준을 바꾸어도 결론이 같을까요?",where:"한 가지 점수 규칙에만 기대지 않기",why:"가중치를 어떻게 정하느냐에 따라 비교 결과가 달라질 수 있습니다. 여러 조합을 미리 계산해, 마지막 실험의 결과를 얼마나 신중하게 해석해야 할지 확인합니다.",gain:"소설의 기록에서 가중치·집계 방식에 따른 결론의 변화",card:"215가지 가중치 조합을 비교해, 처음 정한 점수 규칙이 결론에 미치는 영향을 살펴봅니다.",say:"제갈량의 소속을 바꾸기 전에, 지금 정한 가중치만으로 결론이 결정되는지 확인합니다."},
+ {short:"점수의 근거 확인하기",q:"기록에서 만든 점수는 무엇까지 설명할 수 있을까요?",where:"마지막 실험을 해석할 범위",why:"인물의 점수를 옮긴다고 해서 실제 능력이 그대로 이동하는 것은 아닙니다. 소설의 근거 문단을 직접 읽고, 마지막 실험에서 말할 수 있는 범위를 정합니다.",gain:"비교 점수의 근거와 해석의 한계",card:"소설의 근거 문단을 읽고, 점수로 설명할 수 있는 것과 없는 것을 구분합니다.",say:"불에 피해를 입은 장면도 화공 점수에 포함된다면, 그 점수를 어떻게 해석해야 할까요?"},
+ {short:"가정 실험하기",q:"제갈량이 조조의 편이라면 계산 결과는 어떻게 달라질까요?",where:"준비한 기준으로 조건 변경 실험",why:"앞에서 정한 명단·지표·가중치를 사용합니다. 제갈량의 소속과 바람에 관한 가정을 바꾸고, 어떤 조건에서 결과가 달라지는지 확인합니다.",gain:"소설의 기록·조건·계산 결과를 함께 설명하는 분석 문장",card:"준비한 명단·지표·가중치로 소속을 바꾸어 계산하고, 결과가 달라진 이유를 설명합니다.",say:"어떤 자료와 가정을 사용했는지 밝히며, 소속 변경 전후의 차이를 남겨 주십시오."}
 ];
 MISSION_STEPS.forEach((m,i)=>Object.assign(ST[i],{short:m.short,q:m.q,why:m.why,gain:m.gain,where:m.where,hz:`순서 ${i+1}`,say:[ST[i].say[0],ST[i].say[1],ST[i].say[2],m.say]}));
 let missionResultObserver=null;
@@ -1838,7 +1838,7 @@ stage=function(i,tasks,steps,check){
  document.body.classList.remove("experiment-home");
  originalStageRenderer(i,i===6?tasks.filter(([m,k])=>k!=="lens"):tasks,steps,check);
  const main=$("#main"),scene=main.querySelector('.scene-hero');
- scene.insertAdjacentHTML('beforebegin',`<p class="experiment-stage-context">『삼국지연의』 실험 01 <span aria-hidden="true">/</span> ${MISSION_QUESTION}</p>`);
+ scene.insertAdjacentHTML('beforebegin',`<p class="experiment-stage-context">소설 『삼국지연의』 실험 01 <span aria-hidden="true">/</span> ${MISSION_QUESTION}</p>`);
  const brief=main.querySelector('.brief3');brief.classList.add('mission-brief');
  brief.innerHTML=`<div><span>이번 활동이 필요한 이유</span><p>${esc(ST[i-1].why)}</p></div><details><summary>${i===6?'실험 후 설명할 것':'이 장에서 남길 것'}</summary><p>${esc(ST[i-1].gain)}</p></details>`;
  const caption=main.querySelector('.subtitle');if(caption)caption.remove();
@@ -1864,11 +1864,11 @@ function journeyHome(){
  const action=count===6?'결과 다시 보기':count?'이어서 하기':'시작하기';
  $("#main").innerHTML=`
  <section class="experiment-opening" aria-labelledby="experiment-title">
- <div class="experiment-heading"><p class="experiment-edition">『삼국지연의』 데이터 실험 <span>01</span></p><h1 id="experiment-title">만약 제갈량이 조조의 편이었다면?</h1><p class="experiment-intro">『삼국지연의』 속 인물과 사건을 데이터로 살펴봅니다. 두 진영의 인물 구성과 역할을 비교하고, 제갈량의 소속을 바꾸었을 때 계산 결과가 어떻게 달라지는지 확인합니다.</p></div>
+ <div class="experiment-heading"><p class="experiment-edition">소설 『삼국지연의』 데이터 실험 <span>01</span></p><h1 id="experiment-title">만약 제갈량이 조조의 편이었다면?</h1><p class="experiment-intro">소설 『삼국지연의』 속 인물과 사건을 데이터로 살펴봅니다. 두 진영의 인물 구성과 역할을 비교하고, 제갈량의 소속을 바꾸었을 때 계산 결과가 어떻게 달라지는지 확인합니다.</p></div>
  <figure class="experiment-river" aria-label="장강을 사이에 둔 조조군과 손권·유비 연합군"><div class="river-armies"><div class="river-side wei">${flagPicture('wei','위')}<b>조조군</b></div><span class="river-divider" aria-hidden="true">VS</span><div class="river-side alliance"><div class="alliance-flags">${flagPicture('wu','오')}${flagPicture('shu','촉')}</div><b>손권·유비 연합군</b></div></div><div class="river-lines" aria-hidden="true"></div><figcaption>제갈량의 소속을 바꾸어, 기록에서 만든 비교 점수의 변화를 살펴봅니다.</figcaption></figure>
  <form class="prediction-form" id="prediction-form"><fieldset><legend>어떤 결과가 나올지 먼저 짐작해 보시겠습니까?</legend><div class="prediction-options">${PREDICTIONS.map((label,i)=>`<label><input type="radio" name="prediction" value="${i}" ${S.prediction===i?'checked':''}><span><i aria-hidden="true"></i>${label}</span></label>`).join('')}</div></fieldset><div class="prediction-footer"><p id="prediction-status" role="status">${selected?'짐작을 골랐습니다. 마지막에 결과와 비교합니다.':'짐작을 하나 고르면 시작할 수 있습니다.'}</p><button class="btn" type="submit" ${selected||count>0?'':'disabled'}>${action}${ic('right')}</button></div></form>
  </section>
- <section class="journey-background" aria-labelledby="story-title"><div class="journey-story"><span class="journey-eyebrow">이야기</span><h2 id="story-title">적벽에서는 어떤 일이 있었을까요?</h2><p>조조군이 남쪽으로 내려오자 손권과 유비는 힘을 모았습니다. 연합군은 거짓 항복과 화공을 준비했고, 동남풍을 타고 번진 불길에 조조군은 물러났습니다. 제갈량은 이 과정에서 연합군의 계책과 바람에 관여합니다.</p><small>『삼국지연의』 제43–50회의 이야기를 학습을 위해 요약했습니다.</small></div></section>
+ <section class="journey-background" aria-labelledby="story-title"><div class="journey-story"><span class="journey-eyebrow">이야기</span><h2 id="story-title">적벽에서는 어떤 일이 있었을까요?</h2><p>조조군이 남쪽으로 내려오자 손권과 유비는 힘을 모았습니다. 연합군은 거짓 항복과 화공을 준비했고, 동남풍을 타고 번진 불길에 조조군은 물러났습니다. 제갈량은 이 과정에서 연합군의 계책과 바람에 관여합니다.</p><small>소설 『삼국지연의』 제43–50회의 이야기를 학습을 위해 요약했습니다.</small></div></section>
  <section class="journey-condition" aria-labelledby="condition-title"><div><span class="journey-eyebrow">바꾸어 볼 조건</span><h2 id="condition-title">제갈량의 소속이 바뀌면 이야기도 달라질까요?</h2><p>이번에는 제갈량이 조조의 편에 있다고 가정합니다. 같은 인물들의 기록을 두고 소속만 바꾸면, 두 진영의 비교 결과는 어떻게 달라질까요?</p></div><div class="condition-change"><div><span>이야기 속 소속</span><b>손권·유비 연합군</b></div><span aria-hidden="true">→</span><div><span>바꾸어 볼 소속</span><b>조조군</b></div></div></section>
  <section class="background-method" aria-labelledby="method-title"><span class="journey-eyebrow">확인 방법</span><h2 id="method-title">예상을 어떻게 확인할까요?</h2><ol class="method-actions"><li><span>01</span><h3>먼저, 두 진영을 살펴봅니다.</h3><p>누가 있는지 확인하고, 각 인물의 등장 기록과 역할을 비교합니다.</p></li><li><span>02</span><h3>같은 기준으로 비교합니다.</h3><p>배·불·계책 관련 기록으로 점수를 만들고, 계산 기준과 근거를 점검합니다.</p></li><li><span>03</span><h3>소속을 바꾸어 계산합니다.</h3><p>앞에서 정한 기준을 유지한 채 제갈량의 소속을 바꾸고, 처음 예상과 결과를 비교합니다.</p></li></ol><p class="background-meta">기본 학습 6개 순서</p><p class="method-extension">실험 뒤에는 정사의 기록과 대조하며, 자료에 따라 해석이 달라지는지도 살펴볼 수 있습니다.</p><a href="#src">자료와 집계 기준 ${ic('right')}</a></section>
  <details class="journey-outline"><summary>전체 학습 과정 <span>${count} / 6 완료 ${ic('right')}</span></summary><ol>${ST.map((entry,i)=>`<li><a href="#${entry.id}"><span>${String(i+1).padStart(2,'0')}</span><b>${entry.short}</b><small>${S.done[i+1]?'완료':entry.skill}</small>${ic('right')}</a></li>`).join('')}</ol></details><button class="linkbtn experiment-replay" data-intro>서막 다시 보기</button>
@@ -1902,13 +1902,13 @@ const originalSensitivityRenderer=RENDER[4];
 RENDER[4]=()=>{
  S.t.s4x=S.t.s4x||{};S.t.s4x.lens='yy';
  originalSensitivityRenderer();
- const sourceField=$("#lens4").closest('.field');sourceField.innerHTML='<span>분석 자료</span>『삼국지연의』 · 기본 학습';
+ const sourceField=$("#lens4").closest('.field');sourceField.innerHTML='<span>분석 자료</span>소설 『삼국지연의』 · 기본 학습';
 };
 RENDER[5]=()=>{
  stage(5,[["s5","victim","조조의 화공 근거 읽기"]],
- step(1,'점수가 높게 나온 이유 확인하기','연의에서 조조와 불에 관한 글자가 함께 나온 문단을 펼쳐 보시지요. 단어를 센 점수가 무엇을 뜻하는지 살펴봅니다.',
- `<div class="cols"><section class="card pane"><div class="pane-h"><h2>화공 관련 기록 상위</h2>${srcB('yy')}</div><div class="bars" id="firetop"></div></section><section class="card pane"><div class="pane-h"><h2>조조의 화공 근거</h2>${srcB('yy',`연의 ${(EVID['曹操']||{}).fire?.[0]||''}회`)}</div><button class="btn ghost" id="openv">${ic('search')}근거 문단 열기</button><div id="vict"></div></section></div>`),
- {q:'조조의 화공 관련 기록이 많다는 사실로 무엇을 알 수 있을까요?',opts:['조조가 화공에 가장 능숙했다는 뜻입니다.','불에 피해를 입은 기록도 포함되므로, 횟수만으로 능력을 판단할 수 없습니다.','조조가 실제 전투에서 이겼다는 뜻입니다.'],ok:1,good:'단어가 함께 등장한 횟수는 인물의 능력과 같지 않습니다. 계산에 어떤 기록이 포함되었는지 밝히며 마지막 실험을 해석해야 합니다.',bad:'근거 문단에서 조조가 불을 지르는지, 불에 피해를 입는지 확인해 보세요.',ev:()=>`연의에서 조조의 화공 관련 기록 ${PP['曹操'].yy[1]}건: 공격과 피해를 구분하지 않은 집계입니다.`});
+ step(1,'점수가 높게 나온 이유 확인하기','소설에서 조조와 불에 관한 글자가 함께 나온 문단을 펼쳐 보시지요. 단어를 센 점수가 무엇을 뜻하는지 살펴봅니다.',
+ `<div class="cols"><section class="card pane"><div class="pane-h"><h2>화공 관련 기록 상위</h2>${srcB('yy')}</div><div class="bars" id="firetop"></div></section><section class="card pane"><div class="pane-h"><h2>조조의 화공 근거</h2>${srcB('yy',`소설 ${(EVID['曹操']||{}).fire?.[0]||''}회`)}</div><button class="btn ghost" id="openv">${ic('search')}근거 문단 열기</button><div id="vict"></div></section></div>`),
+ {q:'조조의 화공 관련 기록이 많다는 사실로 무엇을 알 수 있을까요?',opts:['조조가 화공에 가장 능숙했다는 뜻입니다.','불에 피해를 입은 기록도 포함되므로, 횟수만으로 능력을 판단할 수 없습니다.','조조가 실제 전투에서 이겼다는 뜻입니다.'],ok:1,good:'단어가 함께 등장한 횟수는 인물의 능력과 같지 않습니다. 계산에 어떤 기록이 포함되었는지 밝히며 마지막 실험을 해석해야 합니다.',bad:'근거 문단에서 조조가 불을 지르는지, 불에 피해를 입는지 확인해 보세요.',ev:()=>`소설에서 조조의 화공 관련 기록 ${PP['曹操'].yy[1]}건: 공격과 피해를 구분하지 않은 집계입니다.`});
  const top=roster().map(n=>({n,v:PP[n].yy[1]})).sort((a,b)=>b.v-a.v).slice(0,6);
  bars($("#firetop"),top.map(x=>({label:PP[x.n].ko,v:x.v,c:fcol(PP[x.n].f)})),Math.max(1,...top.map(x=>x.v)),'문단');
  const show=()=>{const e=(EVID['曹操']||{}).fire;$("#vict").innerHTML=e?`<blockquote class="evq">${esc(e[1])}</blockquote><p class="cap">이 문단에서 조조는 불에 피해를 입는 쪽입니다. 화공 관련 기록이 많아도 화공 능력이 높다는 뜻은 아닙니다.</p>`:'<p>현재 자료에서 근거 문단을 확인할 수 없습니다.</p>'};
@@ -1919,7 +1919,7 @@ function updateMissionExplanation(){
  const target=$("#mission-explanation");if(!target)return;
  const L=S.t.s6x;if(!L)return;
  const name=PP[L.who].ko,subject=name+jo(name,'을','를'),action=L.act==='out'?`${subject} 분석 대상에서 제외`:`${subject} ${FN[L.act]}로 이동`;
- const source=L.lens==='jb'?'정사 본문':'삼국지연의';
+ const source=L.lens==='jb'?'정사 본문':'소설 『삼국지연의』';
  const wind=L.wind?(L.wmode==='env'?'바람 발생 · 환경 조건':'바람 발생 · 제갈량 연동'):'바람 미발생';
  const result=$("#r6").textContent;
  target.innerHTML=`<span class="journey-eyebrow">처음의 질문에 답해 보기</span><h2>조건을 바꾸니 어떤 차이가 생겼나요?</h2><dl><div><dt>사용한 기준</dt><dd>${esc(source)} · 명단 ${roster().length}명 · 가중치 수전 ${S.w.ship}, 화공 ${S.w.fire}, 계책 ${S.w.plan}</dd></div><div><dt>바꾼 조건</dt><dd>${esc(action)} · ${esc(wind)}</dd></div><div><dt>이 조건의 결과</dt><dd>${esc(result)}</dd></div></dl><p class="mission-explanation-limit">이 결과는 선택한 기록과 규칙을 적용한 계산입니다. 실제 전투의 다른 결말을 확정하는 대신, 어떤 조건에서 결과가 달라지는지 설명할 수 있습니다.</p>`;
@@ -1933,7 +1933,7 @@ RENDER[6]=()=>{
  const quiz=$("#qbox").closest('.stepsec');quiz.insertAdjacentHTML('beforebegin','<section class="card mission-explanation" id="mission-explanation" aria-live="polite"></section>');
  const explanation=$("#mission-explanation");explanation.insertAdjacentHTML('afterend',`<section class="prediction-review" id="prediction-review" aria-labelledby="prediction-review-title"><span class="journey-eyebrow">처음의 예상과 비교하기</span><h2 id="prediction-review-title">분석한 뒤, 생각은 어떻게 달라지셨습니까?</h2><div class="prediction-comparison"><div><h3>분석 전의 예상</h3><p data-original-prediction></p></div><div><h3>현재 조건의 계산 결과</h3><p data-current-result></p></div></div><label for="prediction-reflection">어떤 기록이나 조건이 해석에 영향을 주었습니까?</label><textarea id="prediction-reflection" rows="4" maxlength="2000" placeholder="처음에는 …라고 예상했습니다. …라는 조건으로 계산하니 …로 나타났습니다.">${esc(S.reflection||'')}</textarea><p class="reflection-status" id="reflection-status" role="status">${S.reflection?'해석을 이 브라우저에 저장했습니다.':'예상과 달라도 괜찮습니다. 자료와 조건을 근거로 설명해 보세요.'}</p></section>`);
  $("#prediction-reflection").oninput=e=>{S.reflection=e.target.value;save();$("#reflection-status").textContent='해석을 이 브라우저에 저장했습니다.'};
- const review=$("#prediction-review");review.insertAdjacentHTML('afterend',`<details class="source-extension card pane" id="source-extension"><summary><span>확장 활동</span><b>정사의 기록으로 보면 달라질까요?</b></summary><p>지금까지는 연의의 기록으로 분석했습니다. 이제 같은 조건에 다른 자료를 적용해, 계산 결과가 자료에 얼마나 영향을 받는지 살펴보세요.</p><div id="extension-source-control"></div><p class="cap">정사는 사건의 사실 여부를 자동으로 판정하는 정답지가 아닙니다. 기록이 없다는 사실만으로 그 일이 없었다고 단정할 수도 없습니다.</p><a class="btn ghost" href="#compare">자료별 기록과 집계 방식 대조하기 ${ic('right')}</a></details>`);
+ const review=$("#prediction-review");review.insertAdjacentHTML('afterend',`<details class="source-extension card pane" id="source-extension"><summary><span>확장 활동</span><b>정사의 기록으로 보면 달라질까요?</b></summary><p>지금까지는 소설의 기록으로 분석했습니다. 이제 같은 조건에 다른 자료를 적용해, 계산 결과가 자료에 얼마나 영향을 받는지 살펴보세요.</p><div id="extension-source-control"></div><p class="cap">정사는 사건의 사실 여부를 자동으로 판정하는 정답지가 아닙니다. 기록이 없다는 사실만으로 그 일이 없었다고 단정할 수도 없습니다.</p><a class="btn ghost" href="#compare">자료별 기록과 집계 방식 대조하기 ${ic('right')}</a></details>`);
  const lens=$("#lens6");$("#extension-source-control").append(lens.closest('.field'));if(S.t.s6x.lens==='jb')$("#source-extension").open=true;
  updateMissionExplanation();
  missionResultObserver=new MutationObserver(updateMissionExplanation);missionResultObserver.observe($("#r6"),{childList:true,subtree:true});
@@ -1951,26 +1951,26 @@ function cmpChart(rows,{key=true}={}){
  </div>${key?`<p class="cmp-key">숫자는 두 진영 점수 가운데 연합군의 몫(%)에 바람 보정을 더한 지수입니다. 50이면 똑같고, 50보다 크면 연합군, 작으면 조조군이 앞섭니다. 옅은 띠(45~64)는 '비슷함'으로 봅니다.</p>`:""}`;
 }
 
-/* 더 살펴보기: 같은 제갈량 실험을 역사책(정사)으로 다시 해 봅니다 */
+/* 더 살펴보기: 같은 제갈량 실험을 정사로 다시 해 봅니다 */
 VIEWS.push({id:'compare'});
 RENDER[8]=()=>{
  if(missionResultObserver){missionResultObserver.disconnect();missionResultObserver=null}
  document.body.classList.remove('experiment-home');TASKS=[];
  const main=$("#main");main.classList.add("simple");
- main.innerHTML=`${hero({hz:'史 料',where:'연의와 정사',title:'다른 기록으로 세어도 같은 결론일까요?',sub:'소설과 역사책, 두 기록으로 같은 실험을 해 봅니다',fx:'mist'})}
- <p class="stage-concept"><span>분석 개념</span><b>출처 비교(교차 검증)</b>같은 질문을 다른 자료로 다시 계산해, 결론이 한 자료에만 기대고 있지 않은지 확인합니다.</p><section class="simple-todo"><span>할 일</span><p>지금까지는 소설 『삼국지연의』를 셌습니다. 두 기록이 진영을 얼마나 다르게 담는지 본 뒤, 같은 제갈량 실험을 역사책(정사)으로 다시 계산해 보시지요.</p><span class="why-l">왜</span><p class="why">소설은 이야기를 위해 인물의 활약을 더하기도 합니다. 결론이 소설의 기록에만 기대고 있다면, 기록을 바꿀 때 흔들리겠지요.</p></section>
+ main.innerHTML=`${hero({hz:'史 料',where:'소설과 정사',title:'다른 기록으로 세어도 같은 결론일까요?',sub:'소설과 정사, 두 기록으로 같은 실험을 해 봅니다',fx:'mist'})}
+ <p class="stage-concept"><span>분석 개념</span><b>출처 비교(교차 검증)</b>같은 질문을 다른 자료로 다시 계산해, 결론이 한 자료에만 기대고 있지 않은지 확인합니다.</p><section class="simple-todo"><span>할 일</span><p>지금까지는 소설 『삼국지연의』를 셌습니다. 두 기록이 진영을 얼마나 다르게 담는지 본 뒤, 같은 제갈량 실험을 정사로 다시 계산해 보시지요.</p><span class="why-l">왜</span><p class="why">소설은 이야기를 위해 인물의 활약을 더하기도 합니다. 결론이 소설의 기록에만 기대고 있다면, 기록을 바꿀 때 흔들리겠지요.</p></section>
  ${step(1,'두 기록은 진영을 얼마나 다르게 담고 있을까요?','막대 하나가 그 기록에서 센 점수 전체(100%)입니다. 칸의 크기가 각 진영의 몫이에요.',`<section class="card pane">${seg('compare-scope',[['jb','정사 본문만'],['all','본문과 주석까지']],S.t.sourceScope||'jb','정사 자료 범위')}<div id="source-shares" class="cmp5"></div><p class="simple-note" id="source-reading-result" aria-live="polite"></p></section>`)}
  ${step(2,'같은 실험을 정사로 다시 하면','6장과 같은 명단과 점수 규칙으로, 바람은 날씨로 두고 계산합니다.',`<section class="card pane"><div id="source-exp"></div><p class="wind-answer" id="source-exp-note"></p></section>`)}
- <details class="card pane step-more"><summary>인물별 원래 집계 횟수 보기</summary><p class="simple-note">연의는 문단, 정사는 문장을 셉니다. 횟수를 곧바로 능력 차이로 읽지 마세요.</p><div class="tscroll tall" tabindex="0" aria-label="인물별 집계 표, 스크롤하여 보기"><table class="data"><thead><tr><th>인물</th><th>자료</th><th class="n">배</th><th class="n">불</th><th class="n">계책</th></tr></thead><tbody id="source-counts"></tbody></table></div></details>
- <details class="card pane step-more"><summary>숫자만으로 알 수 없는 것</summary><p class="simple-note">연의는 제43–50회, 정사는 인물별 열전을 셉니다. 범위와 단위가 다르므로 이 비교는 자료의 차이를 보는 참고값입니다. 어느 기록이 사실인지는 사건별 원문과 문맥을 직접 읽어야 알 수 있습니다.</p></details>
+ <details class="card pane step-more"><summary>인물별 원래 집계 횟수 보기</summary><p class="simple-note">소설은 문단, 정사는 문장을 셉니다. 횟수를 곧바로 능력 차이로 읽지 마세요.</p><div class="tscroll tall" tabindex="0" aria-label="인물별 집계 표, 스크롤하여 보기"><table class="data"><thead><tr><th>인물</th><th>자료</th><th class="n">배</th><th class="n">불</th><th class="n">계책</th></tr></thead><tbody id="source-counts"></tbody></table></div></details>
+ <details class="card pane step-more"><summary>숫자만으로 알 수 없는 것</summary><p class="simple-note">소설은 제43–50회, 정사는 인물별 열전을 셉니다. 범위와 단위가 다르므로 이 비교는 자료의 차이를 보는 참고값입니다. 어느 기록이 사실인지는 사건별 원문과 문맥을 직접 읽어야 알 수 있습니다.</p></details>
  <div class="pager"><a class="btn ghost" href="#s6">${ic('left')}6장으로 돌아가기</a><a class="btn ghost" href="#src">자료와 집계 기준 ${ic('right')}</a></div>`;
- const draw=()=>{const scope=S.t.sourceScope||'jb',src=scope==='jb'?'정사 본문':'정사 본문과 주석',rows=[['yy','삼국지연의(소설)'],[scope,src]];const shares={};
+ const draw=()=>{const scope=S.t.sourceScope||'jb',src=scope==='jb'?'정사 본문':'정사 본문과 주석',rows=[['yy','소설 『삼국지연의』'],[scope,src]];const shares={};
   $("#source-shares").innerHTML=rows.map(([key,label])=>{const scores=fs(key),total=FS.reduce((sum,f)=>sum+scores[f],0);shares[key]=Object.fromEntries(FS.map(f=>[f,total?Math.round(scores[f]/total*100):0]));return `<div class="srow2"><span>${label}</span><span class="stk">${FS.map(f=>`<i style="width:${shares[key][f]}%;background:${fcol(f)}" title="${FN[f]} ${shares[key][f]}%"></i>`).join('')}</span><span class="cap">${FS.map(f=>`${FN[f]} ${shares[key][f]}%`).join(' · ')}</span></div>`}).join('');
-  $("#source-reading-result").textContent=`촉의 몫은 연의 ${shares.yy.shu}%, ${src} ${shares[scope].shu}%입니다. 이 차이만으로 소설의 과장 여부나 사건의 사실 여부를 판단할 수는 없습니다.`;
+  $("#source-reading-result").textContent=`촉의 몫은 소설 ${shares.yy.shu}%, ${src} ${shares[scope].shu}%입니다. 이 차이만으로 소설의 과장 여부나 사건의 사실 여부를 판단할 수는 없습니다.`;
   const mv={mut:{"諸葛亮":"wei"}},a0=wiCalc({lens:'yy'}).i,a1=wiCalc({...mv,lens:'yy'}).i,b0=wiCalc({lens:scope}).i,b1=wiCalc({...mv,lens:scope}).i;
-  $("#source-exp").innerHTML=cmpChart([{label:'연의 · 기록 그대로',i:a0},{label:'연의 · 제갈량 이동',i:a1,now:1},{label:`${src} · 기록 그대로`,i:b0},{label:`${src} · 제갈량 이동`,i:b1,now:1}]);
+  $("#source-exp").innerHTML=cmpChart([{label:'소설 · 기록 그대로',i:a0},{label:'소설 · 제갈량 이동',i:a1,now:1},{label:`${src} · 기록 그대로`,i:b0},{label:`${src} · 제갈량 이동`,i:b1,now:1}]);
   const da=a0-a1,db=b0-b1;
-  $("#source-exp-note").textContent=`제갈량을 옮기면 연의에서는 ${da}점, ${src}에서는 ${db}점 내려갑니다. ${da===db?'두 기록에서 같은 만큼 움직입니다.':da>db?'정사에서는 덜 움직입니다. 제갈량의 기록이 차지하는 몫이 소설보다 작기 때문이지요.':'정사에서 더 크게 움직입니다. 제갈량의 기록이 차지하는 몫이 소설보다 크기 때문이지요.'} 판정은 연의 '${wiVerdict(a1)}', 정사 '${wiVerdict(b1)}'입니다.`;
+  $("#source-exp-note").textContent=`제갈량을 옮기면 소설에서는 ${da}점, ${src}에서는 ${db}점 내려갑니다. ${da===db?'두 기록에서 같은 만큼 움직입니다.':da>db?'정사에서는 덜 움직입니다. 제갈량의 기록이 차지하는 몫이 소설보다 작기 때문이지요.':'정사에서 더 크게 움직입니다. 제갈량의 기록이 차지하는 몫이 소설보다 크기 때문이지요.'} 판정은 소설 '${wiVerdict(a1)}', 정사 '${wiVerdict(b1)}'입니다.`;
   $("#source-counts").innerHTML=roster().map(n=>rows.map(([key,label])=>{const v=key==='yy'?PP[n].yy:key==='jb'?PP[n].jb:PP[n].jb.map((x,i)=>x+PP[n].jn[i]);return `<tr><td>${PP[n].ko}</td><td>${label}</td>${v.slice(0,3).map(x=>`<td class="n">${x}</td>`).join('')}</tr>`}).join('')).join('');};
  onSeg('compare-scope',value=>{S.t.sourceScope=value;save();draw()});draw();
 };
@@ -1989,11 +1989,11 @@ const allParaLink=(n,k)=>{const L=(typeof EVID_ALL!=="undefined"&&EVID_ALL[n]||{
  const main=$("#main");main.classList.add("simple");
  if(!list.length||!PP[n]){main.innerHTML=`<p class="simple-note">보여 줄 문단이 없습니다.</p><div class="pager"><a class="btn" href="#s5">${ic('left')}5장으로 돌아가기</a></div>`;return}
  const ko=PP[n].ko;let shown=8;
- main.innerHTML=`${hero({hz:'原 文',where:'『삼국지연의』 제43–50회',title:`${ko}${jo(ko,'과','와')} ‘${KW_KO[k]}’이 함께 나온 문단`,sub:`모두 ${list.length}개 · 원문에 ${KW_HAN[k].join('·')} 가운데 하나가 들어 있습니다`,fx:'mist'})}
+ main.innerHTML=`${hero({hz:'原 文',where:'소설 『삼국지연의』 제43–50회',title:`${ko}${jo(ko,'과','와')} ‘${KW_KO[k]}’이 함께 나온 문단`,sub:`모두 ${list.length}개 · 원문에 ${KW_HAN[k].join('·')} 가운데 하나가 들어 있습니다`,fx:'mist'})}
  <p class="simple-note para-guide">굵게 표시한 원문 글자 때문에 이 문단이 ‘${KW_KO[k]}’ 1로 세어졌습니다. 번역은 문단의 앞부분입니다. 같은 글자라도 장면이 다르니, 어떤 장면인지 읽어 보시지요.</p>
  <ol class="para-list" id="paraList"></ol><button class="btn ghost" id="paraMore" type="button"></button>
  <div class="pager"><a class="btn" href="#s5">${ic('left')}읽던 곳으로 돌아가기</a></div>`;
- const draw=()=>{$("#paraList").innerHTML=list.slice(0,shown).map(([ch,zh,kt],i)=>`<li class="card pane para"><div class="para-h"><span class="para-no num">${i+1}</span>${srcB('yy',`연의 ${ch}회`)}</div><p class="para-zh" lang="zh-Hant">${hiHan(zh,k)}</p>${kt?`<p class="para-ko">${esc(kt)}</p>`:`<p class="para-ko none">이 문단은 아직 한국어 번역이 없습니다.</p>`}</li>`).join('');
+ const draw=()=>{$("#paraList").innerHTML=list.slice(0,shown).map(([ch,zh,kt],i)=>`<li class="card pane para"><div class="para-h"><span class="para-no num">${i+1}</span>${srcB('yy',`소설 ${ch}회`)}</div><p class="para-zh" lang="zh-Hant">${hiHan(zh,k)}</p>${kt?`<p class="para-ko">${esc(kt)}</p>`:`<p class="para-ko none">이 문단은 아직 한국어 번역이 없습니다.</p>`}</li>`).join('');
   const m=$("#paraMore");m.hidden=shown>=list.length;m.textContent=`${Math.min(8,list.length-shown)}개 더 보기 (${shown} / ${list.length})`};
  $("#paraMore").onclick=()=>{shown+=8;draw()};draw();
 }}
@@ -2009,7 +2009,7 @@ journeyHome=function(){
  const main=$("#main");main.classList.add("simple");
  main.querySelector('.experiment-intro')?.remove();
  main.querySelector('.experiment-river figcaption')?.remove();
- main.querySelector('.experiment-edition').textContent='『삼국지연의』로 해 보는 데이터 실험';
+ main.querySelector('.experiment-edition').textContent='소설 『삼국지연의』로 해 보는 데이터 실험';
  main.querySelector('.experiment-heading').insertAdjacentHTML('beforeend',
   `<p class="simple-story"><span class="keeper-welcome">어서 오세요. 지난날의 기록을 함께 펼쳐 보시지요.</span>208년 겨울, 적벽에서 손권·유비 연합군은 불로 조조군을 물리쳤습니다. <b>제갈량이 조조 편에 있었다면</b> 어떻게 됐을까요?</p>`);
  main.querySelector('.prediction-form legend').textContent='먼저 짐작해 보시지요';
@@ -2082,7 +2082,7 @@ const PEOPLE1=[
  {n:"曹操",fact:"적벽 편 모든 회에 나옴",tip:"조조군을 이끈 인물이지요. 명단에서 빼면 조조의 기록도 계산에서 빠집니다."},
  {n:"許褚",fact:"2회 나옴",tip:"조조의 호위 장수이지요. 이 이야기에서는 두 회에 등장합니다."},
  {n:"夏侯淵",fact:"딱 1회, 이름만 한 번",tip:"한 회에 이름이 언급됩니다. 이번 분석에 포함할지 생각해 보시지요."},
- {n:"袁紹",fact:"5회 나옴 · 6년 전 사망한 조조의 옛 적<small class=\"pcard-why\">데이터에 '위'로 들어간 이유: 역사책⁠(정사)이 원소의 전기를 「위서」에 실어서</small>",tip:"원소는 조조의 옛 적이지요. 여기서는 이름만 언급됩니다. 자료의 ‘위’ 분류를 곧바로 조조군 소속으로 읽어서는 곤란하겠지요."}
+ {n:"袁紹",fact:"5회 나옴 · 6년 전 사망한 조조의 옛 적<small class=\"pcard-why\">데이터에 '위'로 들어간 이유: 정사 『삼국지』가 원소의 전기를 「위서」에 실어서</small>",tip:"원소는 조조의 옛 적이지요. 여기서는 이름만 언급됩니다. 자료의 ‘위’ 분류를 곧바로 조조군 소속으로 읽어서는 곤란하겠지요."}
 ];
 const rosterTotals=()=>{const r=roster(),w=r.filter(n=>PP[n].f==='wei').length;return {all:r.length,wei:w,ally:r.length-w}};
 RENDER[1]=()=>{
@@ -2286,7 +2286,7 @@ RENDER[5]=()=>{
  const drawAsk=ask5Wire(L5,{ok:2,good:"조조는 불에 당하고 있습니다. 그래도 ‘불’ 글자가 함께 나와서 점수가 높아졌습니다.",bad:"원문에서 조조가 무엇을 하고 있는지 읽어 보시지요."},
   ()=>show('s5name',named("근거 확인","뜻밖의 숫자가 나왔다면, 그 숫자가 비롯된 기록을 직접 펼쳐 보시지요. 글자를 세는 방법은 '불을 지른 사람'과 '불에 당한 사람'을 구분하지 못했습니다.")));
  const open=()=>{setT("s5","victim");$("#open5").hidden=true;
-  $("#txt5").innerHTML=e?`<p class="simple-note">${srcB('yy',`연의 ${e[0]}회`)} 조조와 '불'이 함께 나온 문단</p><blockquote class="evq">${hiFire(e[1])}</blockquote>${allParaLink('曹操','fire')}`:'';
+  $("#txt5").innerHTML=e?`<p class="simple-note">${srcB('yy',`소설 ${e[0]}회`)} 조조와 '불'이 함께 나온 문단</p><blockquote class="evq">${hiFire(e[1])}</blockquote>${allParaLink('曹操','fire')}`:'';
   $("#ask5sec").hidden=false;drawAsk()};
  $("#open5").onclick=open;if(tk("s5","victim"))open();
 };
@@ -2437,7 +2437,7 @@ const WHATIFS=[
  {id:"zg",kind:"move",q:"제갈량이 조조 편이었다면?",mut:{"諸葛亮":"wei"},review:"순서 6"},
  {id:"zyout",does:"한 사람을 빼기 전에 평균을 예측하고, 평균과 가운데 값을 견줍니다",kind:"drop",q:"주유가 병으로 빠졌다면?",mut:{"周瑜":null},review:"순서 2 · 한 사람의 무게"},
  {id:"nofire",model:"불에 준 점수를 0으로 둔다고 가정해 계산합니다",does:"‘불’ 기록이 공격인지 피해인지 가려 보고, 결론을 뒤집는 점수 규칙을 찾습니다",kind:"cond",q:"화공이 통하지 않았다면? (불 점수 0)",w:"fire0",review:"순서 5 · 숫자의 뜻",note:"조조의 '불' 점수는 불에 당한 기록에서 나온 숫자였습니다."},
- {id:"jb",does:"역사책의 본문과 주석 중 무엇을 확인할지 고르고, 그 숫자를 어떻게 쓸지 정합니다",kind:"source",q:"소설 대신 역사책⁠(정사)으로 센다면?",lens:"jb",review:"순서 5 · 근거"},
+ {id:"jb",does:"정사의 본문과 주석 중 무엇을 확인할지 고르고, 그 숫자를 어떻게 쓸지 정합니다",kind:"source",q:"소설 대신 정사로 센다면?",lens:"jb",review:"순서 5 · 근거"},
  {id:"combo",model:"바람이 연합군에 주던 +10을 뺀다고 가정해 계산합니다",does:"명단·점수·믿을 기준을 직접 정하고, 가정과 한계를 담아 결론을 씁니다",kind:"multi",q:"주유·황개가 조조 편이고, 바람도 없었다면?",mut:{"周瑜":"wei","黃蓋":"wei"},wind:"none",review:"종합"}
 ];
 const WI_STORIES={
@@ -2445,7 +2445,7 @@ const WI_STORIES={
  zyout:{teaser:"주유 한 사람이 빠진 자리를 살펴봅니다",story:"연합군의 주유는 전투를 지휘하고 화공을 준비했습니다. 그가 싸움에 참여하지 못했다면 연합군의 기록 점수는 얼마나 달라질까요?",change:"주유를 명단에서 제외해 연합군의 합계를 다시 셉니다. 나머지 조건은 유지합니다.",method:"주유를 빼기 전과 후를 견주어 봅시다",person:"周瑜",metric:"plan"},
  nofire:{teaser:"불에 주었던 점수를 없애 봅니다",story:"황개의 배에서 시작된 불길은 조조의 함대로 번졌습니다. 그런데 기록에 ‘불’이 많다는 사실은 공격과 피해를 모두 담고 있지요.",change:"두 진영 모두 불 관련 기록의 가중치를 0으로 바꿉니다. 화공이 실패한 전투를 재현하는 대신, 불 점수를 없앤 비교 결과를 확인합니다.",method:"불 점수를 빼고 다시 견주어 봅시다",person:"曹操",metric:"fire"},
  combo:{teaser:"인물의 소속과 바람을 함께 바꾸어 봅니다",story:"주유와 황개는 연합군에서 화공을 준비했고, 그날 밤의 바람은 불길이 번지는 조건이 되었습니다.",change:"주유와 황개의 점수를 조조군으로 옮기고, 연합군의 바람 보너스 10도 뺍니다.",method:"두 인물과 바람의 변화를 함께 살펴봅시다",person:"黃蓋",metric:"fire"},
- jb:{teaser:"같은 질문에 다른 기록을 펼쳐 봅니다",story:"지금까지의 질문은 『삼국지연의』 속 기록에서 출발했습니다. 역사책인 정사 『삼국지』에는 인물과 사건이 다른 분량과 방식으로 남아 있지요.",change:"인물 명단과 점수 규칙은 유지하고, 집계 자료를 정사 본문으로 바꿉니다. 자료에 따른 차이를 비교하며, 사실 여부를 자동으로 판정하지는 않습니다.",method:"같은 기준에 다른 자료를 넣어 봅시다",person:"曹操",metric:"fire"}
+ jb:{teaser:"같은 질문에 다른 기록을 펼쳐 봅니다",story:"지금까지의 질문은 소설 『삼국지연의』 속 기록에서 출발했습니다. 정사 『삼국지』에는 인물과 사건이 다른 분량과 방식으로 남아 있지요.",change:"인물 명단과 점수 규칙은 유지하고, 집계 자료를 정사 본문으로 바꿉니다. 자료에 따른 차이를 비교하며, 사실 여부를 자동으로 판정하지는 않습니다.",method:"같은 기준에 다른 자료를 넣어 봅시다",person:"曹操",metric:"fire"}
 };
 const WI_UNANSWERABLE=[
  {q:"황개가 진짜 항복했다면 점수는 어떻게 바뀔까요?",ok:true,why:"사람을 옮기고 같은 방식으로 다시 세면 됩니다."},
@@ -2464,7 +2464,7 @@ const wiJosa=(w,a,b)=>{const c=w.charCodeAt(w.length-1)-44032;return c>=0&&c<111
 function wiAssume(x){
  const wt=x.w?WI_W[x.w]:S.w;
  const moves=Object.entries(x.mut||{}).map(([n,f])=>f===null?`${PP[n].ko} 빼기`:`${PP[n].ko} → ${f==="wei"?"조조군":"연합군"}`);
- return [moves.length?moves.join(", "):"인물 그대로",WI_WIND[x.wind||"env"],`점수 배${wt.ship}·불${wt.fire}·계책${wt.plan}`,x.lens==="jb"?"기록: 역사책⁠(정사) 본문":"기록: 『삼국지연의』",`명단: ${S.rule.min}회 이상${S.rule.dead?", 사망자 제외":""}`].join(" · ");
+ return [moves.length?moves.join(", "):"인물 그대로",WI_WIND[x.wind||"env"],`점수 배${wt.ship}·불${wt.fire}·계책${wt.plan}`,x.lens==="jb"?"기록: 정사 본문":"기록: 소설 『삼국지연의』",`명단: ${S.rule.min}회 이상${S.rule.dead?", 사망자 제외":""}`].join(" · ");
 }
 function wiMeter(base,now){
  return `<div class="meter wi-meter"><div class="meter-row"><span class="big num">${base.i} → ${now.i}</span><span class="verdict">${wiVerdict(now.i)}</span></div><div class="track" aria-hidden="true"><i class="pin ghost" style="left:calc(${base.i}% - 2px)"></i><i class="pin" style="left:calc(${now.i}% - 2px)"></i></div><div class="scale"><span>조조군 앞섬</span><span>비슷함</span><span>연합군 앞섬</span></div></div>
@@ -2488,7 +2488,7 @@ const WI_JOURNEY={
   altQ:"불 대신 배 싸움으로만 겨루었다면?",opts:[["keep","배·계책 점수는 그대로입니다","배와 계책 점수는 앞에서 정한 대로 둡니다.",{}],["ship","배 점수만 남깁니다","배 싸움만 따진다면 이렇게 됩니다.",{w:"ship"}]]},
  combo:{title:"주유·황개가 조조 편이고, 바람도 없었다면?",act:"주유·황개를 옮기고 바람 빼기",did:"주유와 황개의 점수가 조조군으로 옮겨 갔고, 바람 보너스도 뺐습니다.",todo:"두 사람을 옮기고 바람을 뺀 뒤, 바람 가정을 되돌려 보시지요.",before:"두 사람을 옮기기 전에",uses:"주유와 황개를 옮기면 그 사람의 점수도 함께 넘어갑니다.",
   altQ:"바람만은 그대로 불었다면?",opts:[["none","바람도 불지 않았습니다","질문대로 바람 보너스를 뺍니다.",{}],["env","바람은 그대로 불었습니다","바람을 날씨로 되돌리면 이렇게 됩니다.",{wind:"env"}]]},
- jb:{title:"소설 대신 역사책⁠(정사)으로 센다면?",act:"정사 본문으로 바꿔 세기",did:"같은 명단과 점수 규칙으로 정사 본문을 다시 세었습니다.",todo:"정사 본문으로 바꿔 센 뒤, 주석까지 넣어 보시지요.",before:"기록을 바꾸기 전에",uses:"정사로 세면 이 점수가 다시 계산됩니다.",
+ jb:{title:"소설 대신 정사로 센다면?",act:"정사 본문으로 바꿔 세기",did:"같은 명단과 점수 규칙으로 정사 본문을 다시 세었습니다.",todo:"정사 본문으로 바꿔 센 뒤, 주석까지 넣어 보시지요.",before:"기록을 바꾸기 전에",uses:"정사로 세면 이 점수가 다시 계산됩니다.",
   altQ:"배송지의 주석까지 함께 센다면?",opts:[["jb","정사 본문만 셉니다","정사 본문의 문장만 셉니다.",{}],["all","주석까지 함께 셉니다","배송지 주석까지 더해 세면 이렇게 됩니다.",{lens:"all"}]]}
 };
 /* 제갈량 질문은 본편이 다루므로 실험 탭에는 나머지 넷만 보입니다 */
@@ -2533,7 +2533,7 @@ for(let i=0;i<=6;i++){const r=RENDER[i];RENDER[i]=function(){applyScenarioText()
  RENDER[0]=function(){
   r0.apply(this,arguments);
   const x=scenario(),j=WI_JOURNEY[x.id],k=WHATIFS.indexOf(x)+1,main=$("#main");
-  const ed=main.querySelector(".experiment-edition");if(ed)ed.innerHTML=`『삼국지연의』로 해 보는 데이터 실험 <span>${String(k).padStart(2,"0")}</span>`;
+  const ed=main.querySelector(".experiment-edition");if(ed)ed.innerHTML=`소설 『삼국지연의』로 해 보는 데이터 실험 <span>${String(k).padStart(2,"0")}</span>`;
   if(x.id!=="zg"){
    main.querySelector("#experiment-title").innerHTML=`만약 ${j.title||esc(x.q.replace(/\s*\(.*\)\s*$/,""))}`;
    const st=main.querySelector(".simple-story");const hi=st?.querySelector(".keeper-welcome")?.outerHTML||"";if(st)st.innerHTML=`${hi}${esc(WI_STORIES[x.id].story)} <b>${esc(x.q.replace(/\s*\(.*\)\s*$/,"").replace(/\?$/,""))}</b>, 결과는 어떻게 달라졌을까요?`;
@@ -2587,7 +2587,7 @@ RENDER[6]=function(){
     $("#other6").innerHTML=same?`<p class="simple-note">${ko}${jo(ko,"은","는")} 이미 ${to==="wei"?"조조군":"연합군"}이라, 옮겨도 지수는 그대로 ${base}입니다. 다른 쪽으로 옮기거나 빼 보시지요.</p>`:cmpChart([{label:"기록 그대로",i:base},{label:`${ko} ${to==="out"?"뺌":to==="wei"?"→ 조조군":"→ 연합군"}`,i:v,now:1}],{key:false})+`<p class="simple-note">${ko}${jo(ko,"을","를")} ${act} 지수가 ${base}에서 ${v}로 ${d?`${Math.abs(d)} ${d<0?"내려갑니다":"올라갑니다"}`:"그대로입니다"}. 판정은 ‘${wiVerdict(v)}’입니다. ${Math.abs(d)<=2?"이 사람의 기록이 적어 결과가 거의 흔들리지 않습니다.":"제갈량과 견주어 보면 누가 결과를 더 크게 흔드는지 보입니다."} 바람은 날씨로 두고 계산했습니다.</p>`};
    $("#who6").onchange=other;onSeg("to6",other);other();
    const pred=Number.isInteger(S.prediction)&&PREDICTIONS[S.prediction];
-   const p=$("#s6pred");p.hidden=false;p.innerHTML=`<section class="prediction-review"><span class="journey-eyebrow">처음 예상과 비교</span><div class="prediction-comparison"><div><h3>처음 예상</h3><p data-original-prediction>${pred?esc(pred):'처음에 남긴 예상이 없습니다.'}</p></div><div><h3>계산 결과</h3><p>${isZg?`바람=날씨 ${v0} (${vd(v0)}) · 바람=제갈량 ${v1} (${vd(v1)})`:`${esc(j.opts[0][1])} ${v0} (${vd(v0)}) · ${esc(j.opts[1][1])} ${v1} (${vd(v1)})`}</p></div></div><label for="prediction-reflection">기록을 살핀 뒤 생각은 어떻게 달라지셨습니까? (선택)</label><textarea id="prediction-reflection" rows="3" maxlength="2000">${esc(S.reflection||'')}</textarea></section><details class="card pane step-more"><summary>더 살펴보기: 역사책(정사)으로 세어도 같은 결론일까요?</summary><p>지금 숫자는 소설 『삼국지연의』를 센 결과입니다. 같은 제갈량 실험을 역사책으로 다시 계산해, 결론이 소설의 기록에만 기대고 있지 않은지 확인합니다.</p><a class="btn ghost" href="#compare">정사로 다시 계산해 보기</a></details>`;
+   const p=$("#s6pred");p.hidden=false;p.innerHTML=`<section class="prediction-review"><span class="journey-eyebrow">처음 예상과 비교</span><div class="prediction-comparison"><div><h3>처음 예상</h3><p data-original-prediction>${pred?esc(pred):'처음에 남긴 예상이 없습니다.'}</p></div><div><h3>계산 결과</h3><p>${isZg?`바람=날씨 ${v0} (${vd(v0)}) · 바람=제갈량 ${v1} (${vd(v1)})`:`${esc(j.opts[0][1])} ${v0} (${vd(v0)}) · ${esc(j.opts[1][1])} ${v1} (${vd(v1)})`}</p></div></div><label for="prediction-reflection">기록을 살핀 뒤 생각은 어떻게 달라지셨습니까? (선택)</label><textarea id="prediction-reflection" rows="3" maxlength="2000">${esc(S.reflection||'')}</textarea></section><details class="card pane step-more"><summary>더 살펴보기: 정사로 세어도 같은 결론일까요?</summary><p>지금 숫자는 소설 『삼국지연의』를 센 결과입니다. 같은 제갈량 실험을 정사로 다시 계산해, 결론이 소설의 기록에만 기대고 있지 않은지 확인합니다.</p><a class="btn ghost" href="#compare">정사로 다시 계산해 보기</a></details>`;
    $("#prediction-reflection").oninput=e=>{S.reflection=e.target.value;save()};
   }
  };
@@ -2622,7 +2622,7 @@ RENDER[LAB_VIEW]=()=>{
    <div class="field">어떻게${seg("wbAct",[["wei","조조 편으로"],["ally","연합군 편으로"],["out","빼기"],["keep","그대로"]],L.b.act,"인물 변경")}</div>
    <div class="field">바람${seg("wbWind",[["env","날씨"],["zg","제갈량이 부름"],["none","없음"]],L.b.wind,"바람 가정")}</div>
    <div class="field">점수 규칙${seg("wbW",[["base","내 점수"],["fire0","불 0"],["ship","배만"],["plan","계책만"]],L.b.w,"점수 규칙")}</div>
-   <div class="field">기록${seg("wbLens",[["yy","연의(소설)"],["jb","정사(역사책)"]],L.b.lens,"기록")}</div></div>
+   <div class="field">기록${seg("wbLens",[["yy","소설"],["jb","정사"]],L.b.lens,"기록")}</div></div>
    <p class="wi-question" id="wbQ"></p><div id="wbRes"></div></section>`)}
  <details class="lab-tools"><summary>기록으로 답할 수 있는 질문인지 가려 보기</summary>
  ${step(2,"데이터로 답할 수 있는 질문일까요?","",`<section class="card pane"><div class="wi-ask" id="wiAsk">${WI_UNANSWERABLE.map((x,k)=>`<div class="wi-ask-row" data-k="${k}"><p>${esc(x.q)}</p><div class="pick" role="group" aria-label="${esc(x.q)}"><button data-v="1">답을 살펴볼 수 있습니다</button><button data-v="0">이 자료로는 답하기 어렵습니다</button></div><p class="pcard-tip" hidden></p></div>`).join("")}</div></section>`)}
@@ -2639,7 +2639,7 @@ RENDER[LAB_VIEW]=()=>{
   else if(n in mut)parts.push(`${ko}${wiJosa(ko,"이","가")} ${mut[n]==="wei"?"조조":"연합군"} 편이었다면`);
   if(b.wind==="none")parts.push("바람이 불지 않았다면");else if(b.wind==="zg")parts.push("바람을 제갈량이 불렀다면");
   if(b.w==="fire0")parts.push("화공이 통하지 않았다면");else if(b.w==="ship")parts.push("배 싸움만 따진다면");else if(b.w==="plan")parts.push("계책만 따진다면");
-  if(b.lens==="jb")parts.push("역사책⁠(정사)으로 센다면");
+  if(b.lens==="jb")parts.push("정사로 센다면");
   const sameSide=(b.act==="wei"&&PP[n].f==="wei")||(b.act==="ally"&&PP[n].f!=="wei");
   $("#wbQ").innerHTML=parts.length?`만약 ${parts.map(esc).join(" · ")}?`:`<span class="simple-note">${sameSide?`${esc(ko)}${wiJosa(ko,"은","는")} 이미 그 편입니다. 다른 조건을 골라 보시지요.`:"바꿀 조건을 하나 이상 골라 보시지요."}</span>`;
   const x={mut,wind:b.wind,w:b.w==="base"?null:b.w,lens:b.lens};
@@ -2720,7 +2720,7 @@ const SC={
    take:"두 문단 모두 ‘불’로 세어졌지만, 주유는 공격하고 조조는 불을 뚫고 달아나고 있지요. ‘불’ 점수에는 공격과 피해가 함께 들어 있습니다. 불 점수를 0으로 두면 조조군이 더 많이 잃는 까닭입니다.",
    check:{q:"불 점수를 0으로 두면 왜 연합군 쪽 지수가 올라갈까요?",opts:["연합군이 불을 쓰지 않아서","조조군의 ‘불’ 점수 상당수가 불에 당한 기록이라, 함께 빠지기 때문에","계산이 잘못되어서"],ok:1}}},
  jb:{topic:"source",
-  s1:{title:"소설과 역사책에 남은 기록이 다른 네 사람, 모두 셀까요?",cards:[
+  s1:{title:"소설과 정사에 남은 기록이 다른 네 사람, 모두 셀까요?",cards:[
     ["諸葛亮","core","소설 7회 · 정사 본문 관련 문장 14","소설에서는 가장 많이 나오지만, 정사 본문에서는 훨씬 적습니다."],
     ["徐盛","two","소설 2회 · 정사 본문 관련 문장 5","두 기록 모두에 조금씩 나옵니다."],
     ["呂範","one","소설 딱 1회 · 정사 본문 관련 문장 12","소설에는 한 번 나오지만 정사에는 기록이 많지요. 명단 기준은 소설의 회 수로 정합니다."],
@@ -2861,8 +2861,8 @@ function scStage2({x,c}){
  // source: share of each side in the novel vs the history
  const share=lens=>{const s=fs(lens),A=s.wu+s.shu,W=s.wei,T=A+W||1;return {wei:Math.round(W/T*100),ally:Math.round(A/T*100),shu:Math.round(s.shu/T*100)}};
  originalStageRenderer(2,[["s2","drop","정사로 바꿔 보기"]],
-  step(1,"같은 명단, 두 기록의 몫","",`<section class="card pane"><p class="simple-note" id="share2l">『삼국지연의』(소설)로 센 점수의 비중</p><div id="sides2">${twoSides(share("yy"),"%")}</div><button class="btn" id="dropTop">정사 본문으로 바꿔 보기</button><div id="dropRes"></div></section>`)+reveal('s2name'),
-  {q:"두 기록에서 각 편의 몫이 달랐다면?",opts:["한쪽 기록이 틀린 것입니다.","같은 사람이라도 어떤 책을 세느냐에 따라 몫이 달라집니다.","몫은 언제나 같습니다."],ok:1,good:"소설과 역사책은 같은 사람을 다른 분량으로 다룹니다. 그래서 어느 기록을 셌는지 밝혀 둡니다.",bad:"두 기록의 비중을 견주어 보시지요.",ev:()=>`촉의 비중 연의 ${share("yy").shu}% → 정사 본문 ${share("jb").shu}%`});
+  step(1,"같은 명단, 두 기록의 몫","",`<section class="card pane"><p class="simple-note" id="share2l">소설 『삼국지연의』로 센 점수의 비중</p><div id="sides2">${twoSides(share("yy"),"%")}</div><button class="btn" id="dropTop">정사 본문으로 바꿔 보기</button><div id="dropRes"></div></section>`)+reveal('s2name'),
+  {q:"두 기록에서 각 편의 몫이 달랐다면?",opts:["한쪽 기록이 틀린 것입니다.","같은 사람이라도 어떤 책을 세느냐에 따라 몫이 달라집니다.","몫은 언제나 같습니다."],ok:1,good:"소설과 정사는 같은 사람을 다른 분량으로 다룹니다. 그래서 어느 기록을 셌는지 밝혀 둡니다.",bad:"두 기록의 비중을 견주어 보시지요.",ev:()=>`촉의 비중 소설 ${share("yy").shu}% → 정사 본문 ${share("jb").shu}%`});
  simplifyStage(2);
  const done=()=>{const a=share("yy"),b=share("jb");
   $("#share2l").textContent="정사 본문으로 센 점수의 비중";paintSides($("#sides2"),b,"%");$("#dropTop").hidden=true;
@@ -2930,7 +2930,7 @@ function scStage4({x,c}){
 // 5) read the record behind the number that matters for the question
 function scStage5({x,c}){
  const L5=S.t.s5d=S.t.s5d||{},s=c.s5;
- const quote=(n,k)=>{const e=(EVID[n]||{})[k];return e?`<p class="simple-note">${srcB('yy',`연의 ${e[0]}회`)} ${scKo(n)}${scJosa(scKo(n),"과","와")} ‘${SC_KNAME[k]}’이 함께 나온 문단</p><blockquote class="evq">${hiKw(e[1],k)}</blockquote>${allParaLink(n,k)}`:""};
+ const quote=(n,k)=>{const e=(EVID[n]||{})[k];return e?`<p class="simple-note">${srcB('yy',`소설 ${e[0]}회`)} ${scKo(n)}${scJosa(scKo(n),"과","와")} ‘${SC_KNAME[k]}’이 함께 나온 문단</p><blockquote class="evq">${hiKw(e[1],k)}</blockquote>${allParaLink(n,k)}`:""};
  const layers=c.topic==="source"?`<div class="sides"><div class="side"><i style="background:var(--old)"></i><span>정사 본문 · 바람 / 계책</span><b class="num">${PP["諸葛亮"].jb[3]} / ${PP["諸葛亮"].jb[2]}<small>문장</small></b></div><div class="side"><i style="background:var(--wind)"></i><span>배송지 주석 · 바람 / 계책</span><b class="num">${PP["諸葛亮"].jn[3]} / ${PP["諸葛亮"].jn[2]}<small>문장</small></b></div></div>`:"";
  const lead=c.topic==="source"?`<p class="simple-note">제갈량의 기록을 정사의 두 층에서 셉니다.</p>`:`<p class="simple-note">${scKo(s.n)}의 ‘${SC_KNAME[s.k]}’ 문단 ${PP[s.n].yy[SC_KI[s.k]]}개${s.n2?` · ${scKo(s.n2)}의 ‘${SC_KNAME[s.k]}’ 문단 ${PP[s.n2].yy[SC_KI[s.k]]}개`:""}</p>`;
  originalStageRenderer(5,[["s5","victim","원문 읽기"]],
@@ -3006,7 +3006,7 @@ const SORT_OPTS=[["attack","불을 지름"],["hurt","불에 당함"],["said","�
 const SORT_WHY={曹操:"조조는 불길을 뚫고 달아나고 있습니다.",周瑜:"주유는 불을 지르는 함대 한가운데에 있습니다.",黃蓋:"황개는 다른 사람의 대사 속에 이름만 나옵니다."};
 function lv2Stage3({x,c}){
  const L=S.t.s3s=S.t.s3s||{};
- const item=([n])=>{const e=(EVID[n]||{}).fire;return `<section class="card pane sort-item" data-n="${n}"><p class="simple-note">${srcB('yy',`연의 ${e?e[0]:""}회`)} ${PP[n].ko}</p>${e?`<blockquote class="evq">${hiFire(e[1])}</blockquote>`:""}<div class="pick three" role="group" aria-label="${PP[n].ko}의 불">${SORT_OPTS.map(([v,t])=>`<button data-v="${v}">${t}</button>`).join("")}</div><p class="pcard-tip" hidden></p></section>`};
+ const item=([n])=>{const e=(EVID[n]||{}).fire;return `<section class="card pane sort-item" data-n="${n}"><p class="simple-note">${srcB('yy',`소설 ${e?e[0]:""}회`)} ${PP[n].ko}</p>${e?`<blockquote class="evq">${hiFire(e[1])}</blockquote>`:""}<div class="pick three" role="group" aria-label="${PP[n].ko}의 불">${SORT_OPTS.map(([v,t])=>`<button data-v="${v}">${t}</button>`).join("")}</div><p class="pcard-tip" hidden></p></section>`};
  originalStageRenderer(3,[["s3","weight","나누고 점수 정하기"]],
   step(1,"세 문단의 ‘불’은 같은 뜻일까요?","",`<div class="sort-list" id="sort3">${SORT_ITEMS.map(item).join("")}</div>`)+
   `<div class="named-wrap" id="s3score" hidden>${step(2,"나눈 것을 보고 점수를 정해 보시지요","",`<div class="cols"><section class="card pane"><div class="weights" id="wts3"></div><button class="btn" id="fixW">이 점수로 계산하기</button></section><section class="card pane simple-result"><div id="score3"></div><p class="simple-note" id="ratio3"></p></section></div>`)}</div>`+reveal('s3name'),
@@ -3076,7 +3076,7 @@ function lv3Stage6(){
  const assume=()=>{const parts=[];
   if(SHOW.includes("wind"))parts.push(D.wind==="none"?"바람은 불지 않았다":D.wind==="zg"?"바람은 제갈량이 불렀다":`바람은 날씨로 보아 연합군에 +${D.bonus}${eul(D.bonus)} 더했다`);
   if(SHOW.includes("fire"))parts.push(D.fire==="zero"?"불도 번지지 않아 불 점수를 0으로 두었다":"불 점수는 그대로 두었다");
-  parts.push(D.lens==="jb"?"정사 본문을 세었다":D.lens==="all"?"정사 본문과 주석을 세었다":"『삼국지연의』를 세었다");
+  parts.push(D.lens==="jb"?"정사 본문을 세었다":D.lens==="all"?"정사 본문과 주석을 세었다":"소설 『삼국지연의』를 세었다");
   return parts.map((p,i)=>i<parts.length-1?p.replace(/다$/,"고"):p).join(", ")};
  const sentence=()=>{const v=cur(),lim=D.limit==="own"?D.own.trim():LIMITS[D.limit];return `만약 ${q.replace(/\?$/,"")}, ${assume()}고 가정할 때 연합군 우세 지수는 ${v}(${wiVerdict(v)})입니다.${lim?` 다만 ${lim}`:""}`};
  originalStageRenderer(6,[["s6","move","가정 정하기"],["s6","wind","결론 남기기"]],
@@ -3084,7 +3084,7 @@ function lv3Stage6(){
     ${SHOW.includes("wind")?`<div class="field">바람${seg("d6wind",[["env","날씨"],["zg","제갈량이 부름"],["none","없음"]],D.wind,"바람")}</div>
     <div class="field" id="d6bonusF">바람 보너스${seg("d6bonus",[[0,"0"],[5,"5"],[10,"10"],[15,"15"],[20,"20"]],D.bonus,"바람 보너스")}</div>`:""}
     ${SHOW.includes("fire")?`<div class="field">불${seg("d6fire",[["keep","그대로"],["zero","번지지 않음 (0)"]],D.fire,"불 점수")}</div>`:""}
-    ${SHOW.includes("layer")?`<div class="field">정사의 층${seg("d6lens",[["jb","본문"],["all","본문+주석"]],D.lens,"기록")}</div>`:`<div class="field">기록${seg("d6lens",[["yy","연의"],["jb","정사 본문"]],D.lens,"기록")}</div>`}</div>
+    ${SHOW.includes("layer")?`<div class="field">정사의 층${seg("d6lens",[["jb","본문"],["all","본문+주석"]],D.lens,"기록")}</div>`:`<div class="field">기록${seg("d6lens",[["yy","소설"],["jb","정사 본문"]],D.lens,"기록")}</div>`}</div>
     <div id="d6meter"></div></section>`)+
   step(2,"결론을 한 문장으로 남겨 보시지요","",`<section class="card pane conclusion">${lv3Decided()}<p class="conclusion-text" id="d6text"></p>
     <div class="field">한계 하나를 덧붙이기<div class="pick limits" id="d6limit">${LIMITS.map((t,i)=>`<button data-v="${i}">${t}</button>`).join("")}<button data-v="own">직접 쓰기</button></div><textarea id="d6own" rows="2" maxlength="300" hidden placeholder="이 결론의 한계를 한 줄로 적어 주세요">${esc(D.own)}</textarea></div>
@@ -3278,7 +3278,7 @@ const LV2_CLAIMS={
 };
 function lv2Stage5({x,c}){
  const L=S.t.s5c=S.t.s5c||{},s=c.s5,claims=LV2_CLAIMS[x.id]||[];
- const quote=(n,k)=>{const e=(EVID[n]||{})[k];return e?`<p class="simple-note">${srcB('yy',`연의 ${e[0]}회`)} ${scKo(n)}</p><blockquote class="evq">${hiKw(e[1],k)}</blockquote>${allParaLink(n,k)}`:""};
+ const quote=(n,k)=>{const e=(EVID[n]||{})[k];return e?`<p class="simple-note">${srcB('yy',`소설 ${e[0]}회`)} ${scKo(n)}</p><blockquote class="evq">${hiKw(e[1],k)}</blockquote>${allParaLink(n,k)}`:""};
  originalStageRenderer(5,[["s5","victim","세 문장 가리기"]],
   step(1,"원문을 먼저 읽어 보시지요","",`<section class="card pane">${quote(s.n,s.k)}${s.n2?quote(s.n2,s.k):""}</section>`)+
   step(2,"이 숫자에 대한 세 문장, 맞을까요?","",`<div class="sort-list" id="claims5">${claims.map(([t],i)=>`<section class="card pane sort-item" data-i="${i}"><p>${esc(t)}</p><div class="pick" role="group"><button data-v="1">맞습니다</button><button data-v="0">아닙니다</button></div><p class="pcard-tip" hidden></p></section>`).join("")}</div>`)+reveal('s5name'),
@@ -3455,7 +3455,7 @@ function lv3Stage5({x,c}){
  const open=()=>{const r=recs[L.pick];if(!r)return;$$("#recs5 .pcard").forEach(p=>p.classList.toggle("chosen",+p.dataset.i===L.pick));
   const e=(EVID[r[0]]||{})[r[1]];
   $("#txt5").innerHTML=(jb?`<div class="sides"><div class="side"><i style="background:var(--old)"></i><span>정사 본문</span><b class="num">${PP[r[0]].jb[SC_KI[r[1]]]}<small>문장</small></b></div><div class="side"><i style="background:var(--wind)"></i><span>배송지 주석</span><b class="num">${PP[r[0]].jn[SC_KI[r[1]]]}<small>문장</small></b></div></div>`:"")+
-   (e?`<p class="simple-note">${srcB('yy',`연의 ${e[0]}회`)} ${scKo(r[0])}</p><blockquote class="evq">${hiKw(e[1],r[1])}</blockquote>${allParaLink(r[0],r[1])}`:"");
+   (e?`<p class="simple-note">${srcB('yy',`소설 ${e[0]}회`)} ${scKo(r[0])}</p><blockquote class="evq">${hiKw(e[1],r[1])}</blockquote>${allParaLink(r[0],r[1])}`:"");
   $("#rec5sec").hidden=false;drawUse()};
  const drawUse=()=>{lvPress("use5",L.use);const tip=$("#useTip");if(L.use===undefined){tip.hidden=true;return}tip.hidden=false;
   const ok=LV3_USE[L.use][1]===1;

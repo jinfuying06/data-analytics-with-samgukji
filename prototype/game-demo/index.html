@@ -604,14 +604,13 @@ const ACT={};
 /* 1. 명단에 올릴 네 사람. 카드의 sets: 넣었을 때 명단 기준이 이렇게 바뀜 */
 const PEOPLE1=K.q1?.cards||[];
 const wrong1=(p,v)=>p.ok!==null&&v!==undefined&&v!==p.ok;
-/* 카드의 두 줄: 데이터의 정사 분류(위·촉·오)와 이 전투 때 실제 처지. '위'와 '위군'을 헷갈리지 않게 따로 적는다.
-   ponytail: 원소 일가는 전투 데이터에서 yuan으로 바꿔 두었고 정사(「위서」) 분류는 '위'라 그대로 적는다. 다른 세력으로 바꾼 사람이 카드에 오면 원래 분류를 데이터에 넣을 것 */
-const jsKo=n=>BATTLE.faction?.[n]==="yuan"?"위":FN[PP[n].f]||"그 밖";
+/* 카드에는 이 전투 때 처지를 적는다. 데이터의 분류를 묻는 임무(q1.label)에서만 '데이터 분류' 줄을 더한다(적벽: 원소처럼 죽은 사람은 데이터 분류 그대로 남아 있다) */
+const jsKo=n=>FN[PP[n].f]||"그 밖";
 const nowKo=n=>{if(C.DEAD.has(n))return "이미 사망";const m=SPLIT.find(c=>c.n===n);return m?`${sideShort(m.from)} → ${sideShort(PP[n].f)}`:sideShort(PP[n].f)};
 ACT.roster=(el,unlock)=>{
  const L=S.t.p1=S.t.p1||{},keep=!!S.done[STAGES.findIndex(s=>s.act==="roster")+1],pv={...S.rule}; // keep: 끝낸 임무는 보고서 숫자가 어긋나지 않게 기준을 저장하지 않는다
  el.innerHTML=`<section class="step">${stepH(1,esc(K.q1.title))}
-  <div class="pcards" id="pc">${PEOPLE1.map(p=>`<div class="box pcard" data-n="${p.n}"><h3>${mini(PP[p.n].ko)}${PP[p.n].ko}</h3><p class="who"><span>정사 분류: <b>${jsKo(p.n)}</b></span><span>이 전투 때: <b>${nowKo(p.n)}</b></span></p><p class="fact">${p.fact}</p><div class="pick" role="group" aria-label="${PP[p.n].ko}"><button data-v="1">넣기</button><button data-v="0">빼기</button></div><p class="tip fb" hidden></p></div>`).join("")}</div></section>
+  <div class="pcards" id="pc">${PEOPLE1.map(p=>`<div class="box pcard" data-n="${p.n}"><h3>${mini(PP[p.n].ko)}${PP[p.n].ko}</h3><p class="who">${K.q1.label?`<span>데이터 분류: <b>${jsKo(p.n)}</b></span>`:""}<span>이 전투 때: <b>${nowKo(p.n)}</b></span></p><p class="fact">${p.fact}</p><div class="pick" role="group" aria-label="${PP[p.n].ko}"><button data-v="1">넣기</button><button data-v="0">빼기</button></div><p class="tip fb" hidden></p></div>`).join("")}</div></section>
   <div id="r1" class="stack" hidden></div>`;
  const draw=()=>{
   $$("#pc .pcard").forEach(c=>{const v=L[c.dataset.n];c.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(v!==undefined&&+b.dataset.v===v)));c.classList.toggle("in",v===1);c.classList.toggle("out",v===0);
@@ -706,7 +705,7 @@ ACT.source=(el,unlock)=>{
  el.innerHTML=`<section class="step">${stepH(1,`'${ko}' 글자와 함께 나온 횟수`)}<div class="box">${barsHTML(top.map(x=>({label:PP[x.n].ko,v:x.v,c:`var(--${PP[x.n].f})`})),top[0].v,"회")}<p class="note">${esc(K.q5.note)}</p></div></section>
   <section class="step">${stepH(2,"원문을 먼저 읽어 봅시다")}<div class="box"><button class="btn" id="open">원문 펼치기</button><div id="txt"></div></div></section>
   <section class="step" id="ask" hidden>${stepH(3,esc(K.q5.askTitle))}<div class="box"><div class="opts" id="aopts">${ASK.opts.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join("")}</div><p class="fb" id="afb" hidden></p></div></section><div id="n5"></div>`;
- const open=()=>{$("#open").hidden=true;$("#txt").innerHTML=e?`<p class="note" style="margin-top:0">『삼국지연의』 ${e[0]}회 · ${PP[P].ko}${jo(PP[P].ko,"과","와")} '${ko}'${jo(ko,"이","가")} 함께 나온 문단</p><blockquote class="ev">${hiKw(e[1],ko)}</blockquote>`:"";$("#ask").hidden=false;S.t.opened=1;save()};
+ const open=()=>{$("#open").hidden=true;$("#txt").innerHTML=e?`<p class="note" style="margin-top:0">소설 『삼국지연의』 ${e[0]}회 · ${PP[P].ko}${jo(PP[P].ko,"과","와")} '${ko}'${jo(ko,"이","가")} 함께 나온 문단</p><blockquote class="ev">${hiKw(e[1],ko)}</blockquote>`:"";$("#ask").hidden=false;S.t.opened=1;save()};
  $("#open").onclick=open;
  $("#aopts").onclick=ev=>{const b=ev.target.closest(".opt");if(!b)return;const k=+b.dataset.k,fb=$("#afb");fb.hidden=false;$$("#aopts .opt").forEach(x=>x.classList.remove("ok","no"));
   if(k===ASK.ok){b.classList.add("ok");fb.className="fb";fb.innerHTML=`<b>맞습니다.</b> ${ASK.good}`;S.t.read=1;save();$("#n5").innerHTML=named("근거 확인",K.q5.named);unlock()}
@@ -829,7 +828,7 @@ ACT.classify=(el,unlock)=>{
  const ok=k=>r.cards[k].ans.includes(pick[k]);
  let cur=r.cards.findIndex((_,k)=>!ok(k));if(cur<0)cur=n-1; // 다시 열면 아직 못 맞힌 첫 단서부터
  const draw=()=>{const c=r.cards[cur],p=pick[cur];
-  $("#ccard").innerHTML=`<div class="tag">단서 ${cur+1} / ${n} · 『삼국지연의』 ${c.ch}회</div><blockquote class="ev">${hiKw(c.ko,ko)}</blockquote>
+  $("#ccard").innerHTML=`<div class="tag">단서 ${cur+1} / ${n} · 소설 『삼국지연의』 ${c.ch}회</div><blockquote class="ev">${hiKw(c.ko,ko)}</blockquote>
    <details><summary class="px" style="cursor:pointer">원문 보기</summary><blockquote class="ev dim" lang="zh-Hant">${esc(c.zh)}</blockquote></details>
    <div class="opts" style="margin-top:10px">${r.cats.map(([v,l])=>`<button class="opt${p===v?ok(cur)?" ok":" no":""}" data-v="${v}" aria-pressed="${p===v}">${esc(l)}</button>`).join("")}</div><p class="fb" hidden></p>
    <p class="row" style="margin:12px 0 0;justify-content:space-between"><button class="btn ghost" id="cprev"${cur?"":" hidden"}>이전 단서</button><button class="btn" id="cnext"${ok(cur)&&cur<n-1?"":" hidden"}>다음 단서</button></p>`;
@@ -876,14 +875,14 @@ function reqCompare(r,Rq){
   ${r.intro.map(sayBox).join("")}
   <section class="step">${stepH(1,esc(r.guessQ))}<div class="box"><p class="note" style="margin-top:0">짐작은 임무에 영향을 주지 않습니다.</p>
    <div class="opts" id="rguess" style="grid-template-columns:repeat(auto-fill,minmax(120px,1fr))">${r.guessPeople.map(n=>`<button class="opt" data-n="${n}" aria-pressed="${Rq.guess===n}">${mini(PP[n].ko)} ${PP[n].ko}</button>`).join("")}</div></div></section>
-  <section class="step" id="r2" hidden>${stepH(2,"연의에서 각자의 몫")}<div class="box"><p class="note" style="margin-top:0">${esc(r.yyNote)}</p>
+  <section class="step" id="r2" hidden>${stepH(2,"소설에서 각자의 몫")}<div class="box"><p class="note" style="margin-top:0">${esc(r.yyNote)}</p>
    ${barsHTML(people.map(n=>({label:PP[n].ko,v:+YY[n].toFixed(1),c:color(n)})),YY[people[0]],"%")}
    <p class="note">기준: 적벽 명단 ${ro.length}명의 등장 문단 합계 ${ro.reduce((x,n)=>x+PP[n].pa,0)}개</p>
    <p><button class="btn" id="rjs">정사 막대 펼치기</button></p></div></section>
   <section class="step" id="r3" hidden>${stepH(3,"정사에서 각자의 몫")}
    <div class="box gold"><div class="tag">${esc(r.limitTitle)}</div><p style="margin:8px 0 0">${esc(r.limit)}</p></div>
    <div class="box" style="margin-top:14px"><p class="note" style="margin-top:0">${esc(r.jsNote)}</p><div class="row">${seg("rlens",[["body","정사 본문만"],["all","본문과 주석까지"]],Rq.lens||"body")}</div><div id="rjsbars"></div></div></section>
-  <section class="step" id="r4" hidden>${stepH(4,esc(r.pairQ))}<div class="box"><p class="key2"><span><i style="background:var(--ink)"></i>연의</span><span><i style="background:var(--dim)"></i>정사</span></p><div id="rpairs"></div><p class="fb" id="rpfb" hidden></p></div></section>
+  <section class="step" id="r4" hidden>${stepH(4,esc(r.pairQ))}<div class="box"><p class="key2"><span><i style="background:var(--ink)"></i>소설</span><span><i style="background:var(--dim)"></i>정사</span></p><div id="rpairs"></div><p class="fb" id="rpfb" hidden></p></div></section>
   <section class="step" id="r5" hidden>${stepH(5,"두 책의 원문을 펼쳐 봅시다")}<div class="box">${r.cards.map(c=>`<div class="card-ev"><p class="src">${esc(c.src)} · ${esc(c.who)}: ${esc(c.say)}</p><blockquote class="ev">${esc(c.ko)}${c.zh?`<br><span class="dim" lang="zh-Hant">${esc(c.zh)}</span>`:""}</blockquote></div>`).join("")}</div></section>
   <section class="step" id="r6" hidden>${stepH(6,esc(r.check.q))}<div class="box"><div class="opts" id="rcheck">${r.check.opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join("")}</div><p class="fb" id="rcfb" hidden></p></div></section>
   <div id="r7" class="stack" hidden></div>
@@ -891,14 +890,14 @@ function reqCompare(r,Rq){
  wireHud();$("#back").onclick=()=>map();
  const lens=()=>Rq.lens||"body";
  const diffOf=n=>YY[n]-JS(lens())[n];
- // 두 책의 차이가 가장 큰 사람(0.1%p 안의 동점은 모두 정답), 연의 쪽이 가장 많이 큰 사람
+ // 두 책의 차이가 가장 큰 사람(0.1%p 안의 동점은 모두 정답), 소설 쪽이 가장 많이 큰 사람
  const maxGap=()=>Math.max(...people.map(n=>Math.abs(diffOf(n))));
  const isTop=n=>maxGap()-Math.abs(diffOf(n))<0.1;
  const novelTop=()=>people.reduce((a,n)=>diffOf(n)>diffOf(a)?n:a,people[0]);
  const pct=x=>f1(+x.toFixed(1));
  const drawJs=()=>{const B=JS(lens()),mx=Math.max(...people.map(n=>B[n]),1);$("#rjsbars").innerHTML=barsHTML(people.map(n=>({label:PP[n].ko,v:+B[n].toFixed(1),c:color(n)})),mx,"%")+`<p class="note">기준: 같은 명단 ${ro.length}명이 정사 ${lensKo(lens())}에서 이름이 나온 문장 합계</p>`};
  const drawPairs=()=>{const B=JS(lens()),mx=Math.max(...people.map(n=>Math.max(YY[n],B[n])),1);
-  $("#rpairs").innerHTML=people.map(n=>`<button class="pair${Rq.pair&&isTop(n)?" ok":""}" data-n="${n}"><span>${mini(PP[n].ko)} ${PP[n].ko}</span><span class="bars2"><span class="t"><i style="width:${YY[n]/mx*100}%;background:var(--ink)"></i></span><span class="t"><i style="width:${B[n]/mx*100}%;background:var(--dim)"></i></span></span><span class="d">${Rq.pair?`${diffOf(n)>0?"연의 쪽이 큼":"정사 쪽이 큼"}<br>${pct(Math.abs(diffOf(n)))}%p`:""}</span></button>`).join("")};
+  $("#rpairs").innerHTML=people.map(n=>`<button class="pair${Rq.pair&&isTop(n)?" ok":""}" data-n="${n}"><span>${mini(PP[n].ko)} ${PP[n].ko}</span><span class="bars2"><span class="t"><i style="width:${YY[n]/mx*100}%;background:var(--ink)"></i></span><span class="t"><i style="width:${B[n]/mx*100}%;background:var(--dim)"></i></span></span><span class="d">${Rq.pair?`${diffOf(n)>0?"소설 쪽이 큼":"정사 쪽이 큼"}<br>${pct(Math.abs(diffOf(n)))}%p`:""}</span></button>`).join("")};
  const conclude=()=>{const n=novelTop(),B=JS(lens());
   Rq.text=fill(r.conclusion,{who:PP[n].ko,a:pct(YY[n]),b:pct(B[n]),lens:lensKo(lens())});Rq.done=1;save();
   $("#r7").hidden=false;$("#r7").innerHTML=`<section class="box gold"><div class="tag">결론</div><p style="margin:8px 0 0">${esc(Rq.text)}</p><p class="note">처음 짐작: ${Rq.guess?esc(PP[Rq.guess].ko):"없음"} · 계산 결과: 소설에서 몫이 가장 크게 늘어난 사람은 ${esc(PP[n].ko)}입니다.</p></section>
@@ -908,7 +907,7 @@ function reqCompare(r,Rq){
  const show=()=>{$("#r2").hidden=!Rq.guess;$("#r3").hidden=!Rq.js;$("#r4").hidden=!Rq.js;$("#r5").hidden=!Rq.pair;$("#r6").hidden=!Rq.pair;
   if(Rq.js){drawJs();drawPairs()}
   if(Rq.pair){const tops=people.filter(isTop),fb=$("#rpfb");fb.hidden=false;fb.className="fb";const who=tops.length>1?`${tops.map(n=>esc(PP[n].ko)).join("·")} 두 사람이`:`${esc(PP[tops[0]].ko)}${jo(PP[tops[0]].ko,"이","가")}`;
-   fb.innerHTML=`<b>맞습니다.</b> ${who} 약 ${pct(maxGap())}%p로 가장 크게 다릅니다(${tops.map(n=>`${esc(PP[n].ko)}: 연의 ${pct(YY[n])}%, 정사 ${pct(JS(lens())[n])}%`).join(" · ")}). 연의 쪽이 큰 사람과 정사 쪽이 큰 사람을 함께 살펴봅시다.`}
+   fb.innerHTML=`<b>맞습니다.</b> ${who} 약 ${pct(maxGap())}%p로 가장 크게 다릅니다(${tops.map(n=>`${esc(PP[n].ko)}: 소설 ${pct(YY[n])}%, 정사 ${pct(JS(lens())[n])}%`).join(" · ")}). 소설 쪽이 큰 사람과 정사 쪽이 큰 사람을 함께 살펴봅시다.`}
   if(Rq.done)conclude()};
  $("#rguess").onclick=e=>{const b=e.target.closest(".opt");if(!b)return;Rq.guess=b.dataset.n;save();$$("#rguess .opt").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));show()};
  $("#rjs").onclick=()=>{Rq.js=1;save();$("#rjs").hidden=true;show()};
@@ -1013,7 +1012,7 @@ function validityBox(base){
  const say=lead?`기록 점수로는 <b>${esc(lead.short)}${jo(lead.short,"이","가")} 앞섭니다</b>(${lab(base)}).`:`기록 점수로는 두 편이 <b>비슷합니다</b>(${lab(base)}).`;
  const others=BATTLE_LIST.filter(b=>b!==BT&&!lockedBy(b)).map(b=>`<a href="?b=${b.id}&go=1">${b.name}</a>`).join(" · ");
  return `<div class="box"><div class="tag">지표 타당도 · 이 점수는 실제 승패와 맞았을까요?</div>
-  <p style="margin:8px 0 0">${say} 『삼국지연의』에서 실제로 이긴 편은 <b>${esc(W.name)}</b>입니다. ${ok
+  <p style="margin:8px 0 0">${say} 소설 『삼국지연의』에서 실제로 이긴 편은 <b>${esc(W.name)}</b>입니다. ${ok
    ?"지표와 결과가 맞았습니다. 다만 점수에 쓴 글자는 이 전투의 결과를 알고 고른 것이라, 맞았다는 사실만으로 이 지표가 승패를 잰다고 말할 수는 없습니다."
    :"지표와 결과가 어긋났습니다. 이 점수는 승패가 아니라 '누가 기록에 얼마나 많이 나왔나'를 잽니다. 이긴 편보다 진 편이 이야기에 더 많이 나올 수도 있습니다."}</p>
   <p class="note">실무에서는 이것을 '지표 타당도 확인'이라고 합니다. 만든 지표가 재려던 것을 정말 재는지, 결과를 이미 아는 사례에 대어 봅니다.${others?` 다른 전투에서도 견주어 봅시다: ${others}`:""}</p></div>`;

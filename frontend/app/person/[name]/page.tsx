@@ -31,7 +31,7 @@ export default async function PersonPage({
         <div>
           <p className="eyebrow">인물 도감 / 기록관의 메모</p>
           <h1 className="page-title">{person.name}</h1>
-          <p className="page-subtitle">정사와 연의에서 발견한 기록을 한 장수의 도감으로 정리했습니다.</p>
+          <p className="page-subtitle">정사와 소설에서 발견한 기록을 한 장수의 도감으로 정리했습니다.</p>
         </div>
         <div className="person-stamp">武<br /><span>도감</span></div>
       </div>
@@ -41,12 +41,12 @@ export default async function PersonPage({
         <div className="person-meta">
           <span className="badge">장수 도감</span>
           {person.jeongsa && <span className="badge red">정사 기록</span>}
-          {person.yeonui.length > 0 && <span className="badge blue">연의 {person.yeonui.length}회</span>}
+          {person.yeonui.length > 0 && <span className="badge blue">소설 {person.yeonui.length}회</span>}
           <p className="meta">이 페이지의 기록을 바탕으로 향후 점수와 가정 실험을 연결할 수 있습니다.</p>
         </div>
         <div className="person-count">
           <strong>{person.yeonui.length}</strong>
-          <span>연의 등장</span>
+          <span>소설 등장</span>
         </div>
       </section>
 
@@ -84,7 +84,7 @@ export default async function PersonPage({
             </a>
           </>
         ) : (
-          <p className="empty-state">정사 인물전 없음 · 연의 기록에서만 발견된 인물입니다.</p>
+          <p className="empty-state">정사 인물전 없음 · 소설 기록에서만 발견된 인물입니다.</p>
         )}
       </section>
 
@@ -92,11 +92,11 @@ export default async function PersonPage({
         <div className="section-heading">
           <div>
             <p className="eyebrow">자료 2 / 演義</p>
-            <h2>연의 등장 기록</h2>
+            <h2>소설 등장 기록</h2>
           </div>
           <span className="badge blue">{person.yeonui.length}회</span>
         </div>
-        {person.yeonui.length === 0 && <p className="empty-state">연의 언급 없음</p>}
+        {person.yeonui.length === 0 && <p className="empty-state">소설 언급 없음</p>}
         {person.yeonui.map((y) => (
           <div className="chapter-block" key={y.chapter}>
             <h3><span className="chapter-number">{String(y.chapter).padStart(3, "0")}</span> {y.chapter_title}</h3>

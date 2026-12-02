@@ -21,7 +21,7 @@
 
 - `listed_persons`: 원문 헤더에서 추출한 인물 후보와 관계 정보
 
-연의 추가 필드:
+소설 추가 필드:
 
 - `chapter_title`: 회차 헤더에서 추출한 회목
 
@@ -39,7 +39,7 @@
 - `mentioned_relatives`
 - `is_minor_biography`
 
-## 연의 인물별 등장 파일
+## 소설 인물별 등장 파일
 
 위치: `data/processed/연의/인물별_언급/*.json`
 

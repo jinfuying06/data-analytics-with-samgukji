@@ -3,7 +3,7 @@
 - 작성: 2026-11-26. 웹 검색으로 찾은 목록이며, 표시한 것 외에는 원문 전체를 읽지 않고 초록·요약 수준에서 확인했다.
 - 목적: 계책록의 "인물 이름과 글자가 같은 문단에 나온 횟수 × 가중치" 점수를 어떤 연구에 기대어 고칠 수 있는지 판단한다.
 
-## A. 『삼국지연의』를 직접 계량한 연구
+## A. 소설 『삼국지연의』를 직접 계량한 연구
 
 | 연구 | 방법 | 계책록과의 관계 |
 |---|---|---|
@@ -11,7 +11,7 @@
 | 박경미 외 (2013). 「소설 등장인물의 텍스트 거리를 이용한 사회 구성망 분석」. 한국콘텐츠학회논문지 13(4). [KCI](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART001765314) | 인명사전 없이 텍스트에서 인물을 뽑고, **글 안에서의 거리**로 관계 세기를 잼 | 우리는 '같은 문단이면 1'로 센다. 거리 가중은 더 세밀한 대안(대상 작품은 원문 확인 필요) |
 | Social Network Data Analysis of Romance of the Three Kingdoms based on Python (IEEE, 2020). [IEEE](https://ieeexplore.ieee.org/document/9339041/) | 분절 → 인물 연결 → PageRank로 중요도, Louvain으로 무리 나누기 | 인물 중요도를 '등장 횟수'가 아닌 **관계망 중심성**으로 재는 예 |
 | Coword and Cluster Analysis for the Romance of the Three Kingdoms. [ResearchGate](https://www.researchgate.net/publication/350569484_Coword_and_Cluster_Analysis_for_the_Romance_of_the_Three_Kingdoms) | 인명 공동출현(1,133명·5,844쌍)과 군집 | 공동출현 집계의 기준선 |
-| Complicating the Social Networks for Better Storytelling: An Empirical Study of Chinese Historical Text and Novel (arXiv:2008.10835, CityUHK). [arXiv](https://arxiv.org/abs/2008.10835) | **연의와 정사(삼국지)를 같은 방법으로 비교.** 관계망 + 감성어 사전 분석. 연의가 조조에게 부정어를 더 많이 씀 | 우리 '정사로 센다면?' 비교와 같은 문제의식. 서사가 숫자를 어떻게 기울이는지의 근거 |
+| Complicating the Social Networks for Better Storytelling: An Empirical Study of Chinese Historical Text and Novel (arXiv:2008.10835, CityUHK). [arXiv](https://arxiv.org/abs/2008.10835) | **소설과 정사(삼국지)를 같은 방법으로 비교.** 관계망 + 감성어 사전 분석. 소설이 조조에게 부정어를 더 많이 씀 | 우리 '정사로 센다면?' 비교와 같은 문제의식. 서사가 숫자를 어떻게 기울이는지의 근거 |
 
 참고 자료(논문 아님): [Network Analysis of the Romance of Three Kingdoms (Medium)](https://medium.com/data-science/network-analysis-of-the-romance-of-three-kingdoms-5b1c1b84601d) — 이름이 15단어 안에 함께 나오면 관계로 셈(Beveridge & Shan 방식). [three-kingdoms-nlp-lab (GitHub)](https://github.com/Dean0928/three-kingdoms-nlp-lab) — 별명 정규화가 핵심 전처리라는 점, 인물별 언급 수(유비 2,224 · 제갈량 1,901 · 조조 1,037 …).
 
@@ -43,7 +43,7 @@
 1. 지금 점수는 연구 분류로 보면 **'서사 비중(narrative prominence)'** 지표다. 승패나 전력을 재지 않는다. 이름을 이렇게 정직하게 붙인다.
 2. 중요도는 정의에 따라 달라진다(B). 등장 횟수 하나 대신 **'얼마나 나왔나(언급)'와 '누구와 얽혔나(관계망 중심성)'** 두 렌즈를 비교하게 하면 학습 가치가 커진다. 관계망 데이터는 이미 있다.
 3. 가해·피해를 구분하지 못하는 한계(C)는 퀘스트 5의 핵심 교훈으로 이미 쓰고 있다. 다음 단계는 학습자가 원문 문단을 '불을 지름 / 당함 / 상관없음'으로 직접 분류해 점수를 고쳐 보는 활동이다(데이터 정제).
-4. 연의와 정사를 같은 방법으로 비교하는 연구(A)가 있으므로, '정사로 센다면?' 의뢰는 학술적으로도 근거가 있는 활동이다.
+4. 소설과 정사를 같은 방법으로 비교하는 연구(A)가 있으므로, '정사로 센다면?' 의뢰는 학술적으로도 근거가 있는 활동이다.
 5. 보고서 결론은 '누가 이겼나'가 아니라 **'이 지표가 실제 승패와 맞았나(타당도)'**로 둔다. 적벽(맞음)과 이릉(맞지 않음)을 나란히 놓는다.
 6. 지표 글자는 전투마다 결과를 보고 고르지 말고 **모든 전투에 공통인 기본 묶음**을 두고, 전투 고유의 조건은 점수 밖의 '결정적 조건' 가정으로 다룬다(바람, 숲속 진영 등).
 

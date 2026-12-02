@@ -34,7 +34,7 @@ const SORT_OPTS=[["attack","불을 지름"],["hurt","불에 당함"],["said","�
 const SORT_WHY={曹操:"조조는 불길을 뚫고 달아나고 있습니다.",周瑜:"주유는 불을 지르는 함대 한가운데에 있습니다.",黃蓋:"황개는 다른 사람의 대사 속에 이름만 나옵니다."};
 function lv2Stage3({x,c}){
  const L=S.t.s3s=S.t.s3s||{};
- const item=([n])=>{const e=(EVID[n]||{}).fire;return `<section class="card pane sort-item" data-n="${n}"><p class="simple-note">${srcB('yy',`연의 ${e?e[0]:""}회`)} ${PP[n].ko}</p>${e?`<blockquote class="evq">${hiFire(e[1])}</blockquote>`:""}<div class="pick three" role="group" aria-label="${PP[n].ko}의 불">${SORT_OPTS.map(([v,t])=>`<button data-v="${v}">${t}</button>`).join("")}</div><p class="pcard-tip" hidden></p></section>`};
+ const item=([n])=>{const e=(EVID[n]||{}).fire;return `<section class="card pane sort-item" data-n="${n}"><p class="simple-note">${srcB('yy',`소설 ${e?e[0]:""}회`)} ${PP[n].ko}</p>${e?`<blockquote class="evq">${hiFire(e[1])}</blockquote>`:""}<div class="pick three" role="group" aria-label="${PP[n].ko}의 불">${SORT_OPTS.map(([v,t])=>`<button data-v="${v}">${t}</button>`).join("")}</div><p class="pcard-tip" hidden></p></section>`};
  originalStageRenderer(3,[["s3","weight","나누고 점수 정하기"]],
   step(1,"세 문단의 ‘불’은 같은 뜻일까요?","",`<div class="sort-list" id="sort3">${SORT_ITEMS.map(item).join("")}</div>`)+
   `<div class="named-wrap" id="s3score" hidden>${step(2,"나눈 것을 보고 점수를 정해 보시지요","",`<div class="cols"><section class="card pane"><div class="weights" id="wts3"></div><button class="btn" id="fixW">이 점수로 계산하기</button></section><section class="card pane simple-result"><div id="score3"></div><p class="simple-note" id="ratio3"></p></section></div>`)}</div>`+reveal('s3name'),
@@ -104,7 +104,7 @@ function lv3Stage6(){
  const assume=()=>{const parts=[];
   if(SHOW.includes("wind"))parts.push(D.wind==="none"?"바람은 불지 않았다":D.wind==="zg"?"바람은 제갈량이 불렀다":`바람은 날씨로 보아 연합군에 +${D.bonus}${eul(D.bonus)} 더했다`);
   if(SHOW.includes("fire"))parts.push(D.fire==="zero"?"불도 번지지 않아 불 점수를 0으로 두었다":"불 점수는 그대로 두었다");
-  parts.push(D.lens==="jb"?"정사 본문을 세었다":D.lens==="all"?"정사 본문과 주석을 세었다":"『삼국지연의』를 세었다");
+  parts.push(D.lens==="jb"?"정사 본문을 세었다":D.lens==="all"?"정사 본문과 주석을 세었다":"소설 『삼국지연의』를 세었다");
   return parts.map((p,i)=>i<parts.length-1?p.replace(/다$/,"고"):p).join(", ")};
  const sentence=()=>{const v=cur(),lim=D.limit==="own"?D.own.trim():LIMITS[D.limit];return `만약 ${q.replace(/\?$/,"")}, ${assume()}고 가정할 때 연합군 우세 지수는 ${v}(${wiVerdict(v)})입니다.${lim?` 다만 ${lim}`:""}`};
  originalStageRenderer(6,[["s6","move","가정 정하기"],["s6","wind","결론 남기기"]],
@@ -112,7 +112,7 @@ function lv3Stage6(){
     ${SHOW.includes("wind")?`<div class="field">바람${seg("d6wind",[["env","날씨"],["zg","제갈량이 부름"],["none","없음"]],D.wind,"바람")}</div>
     <div class="field" id="d6bonusF">바람 보너스${seg("d6bonus",[[0,"0"],[5,"5"],[10,"10"],[15,"15"],[20,"20"]],D.bonus,"바람 보너스")}</div>`:""}
     ${SHOW.includes("fire")?`<div class="field">불${seg("d6fire",[["keep","그대로"],["zero","번지지 않음 (0)"]],D.fire,"불 점수")}</div>`:""}
-    ${SHOW.includes("layer")?`<div class="field">정사의 층${seg("d6lens",[["jb","본문"],["all","본문+주석"]],D.lens,"기록")}</div>`:`<div class="field">기록${seg("d6lens",[["yy","연의"],["jb","정사 본문"]],D.lens,"기록")}</div>`}</div>
+    ${SHOW.includes("layer")?`<div class="field">정사의 층${seg("d6lens",[["jb","본문"],["all","본문+주석"]],D.lens,"기록")}</div>`:`<div class="field">기록${seg("d6lens",[["yy","소설"],["jb","정사 본문"]],D.lens,"기록")}</div>`}</div>
     <div id="d6meter"></div></section>`)+
   step(2,"결론을 한 문장으로 남겨 보시지요","",`<section class="card pane conclusion">${lv3Decided()}<p class="conclusion-text" id="d6text"></p>
     <div class="field">한계 하나를 덧붙이기<div class="pick limits" id="d6limit">${LIMITS.map((t,i)=>`<button data-v="${i}">${t}</button>`).join("")}<button data-v="own">직접 쓰기</button></div><textarea id="d6own" rows="2" maxlength="300" hidden placeholder="이 결론의 한계를 한 줄로 적어 주세요">${esc(D.own)}</textarea></div>

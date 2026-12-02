@@ -148,7 +148,7 @@ const LV2_CLAIMS={
 };
 function lv2Stage5({x,c}){
  const L=S.t.s5c=S.t.s5c||{},s=c.s5,claims=LV2_CLAIMS[x.id]||[];
- const quote=(n,k)=>{const e=(EVID[n]||{})[k];return e?`<p class="simple-note">${srcB('yy',`연의 ${e[0]}회`)} ${scKo(n)}</p><blockquote class="evq">${hiKw(e[1],k)}</blockquote>${allParaLink(n,k)}`:""};
+ const quote=(n,k)=>{const e=(EVID[n]||{})[k];return e?`<p class="simple-note">${srcB('yy',`소설 ${e[0]}회`)} ${scKo(n)}</p><blockquote class="evq">${hiKw(e[1],k)}</blockquote>${allParaLink(n,k)}`:""};
  originalStageRenderer(5,[["s5","victim","세 문장 가리기"]],
   step(1,"원문을 먼저 읽어 보시지요","",`<section class="card pane">${quote(s.n,s.k)}${s.n2?quote(s.n2,s.k):""}</section>`)+
   step(2,"이 숫자에 대한 세 문장, 맞을까요?","",`<div class="sort-list" id="claims5">${claims.map(([t],i)=>`<section class="card pane sort-item" data-i="${i}"><p>${esc(t)}</p><div class="pick" role="group"><button data-v="1">맞습니다</button><button data-v="0">아닙니다</button></div><p class="pcard-tip" hidden></p></section>`).join("")}</div>`)+reveal('s5name'),
@@ -325,7 +325,7 @@ function lv3Stage5({x,c}){
  const open=()=>{const r=recs[L.pick];if(!r)return;$$("#recs5 .pcard").forEach(p=>p.classList.toggle("chosen",+p.dataset.i===L.pick));
   const e=(EVID[r[0]]||{})[r[1]];
   $("#txt5").innerHTML=(jb?`<div class="sides"><div class="side"><i style="background:var(--old)"></i><span>정사 본문</span><b class="num">${PP[r[0]].jb[SC_KI[r[1]]]}<small>문장</small></b></div><div class="side"><i style="background:var(--wind)"></i><span>배송지 주석</span><b class="num">${PP[r[0]].jn[SC_KI[r[1]]]}<small>문장</small></b></div></div>`:"")+
-   (e?`<p class="simple-note">${srcB('yy',`연의 ${e[0]}회`)} ${scKo(r[0])}</p><blockquote class="evq">${hiKw(e[1],r[1])}</blockquote>${allParaLink(r[0],r[1])}`:"");
+   (e?`<p class="simple-note">${srcB('yy',`소설 ${e[0]}회`)} ${scKo(r[0])}</p><blockquote class="evq">${hiKw(e[1],r[1])}</blockquote>${allParaLink(r[0],r[1])}`:"");
   $("#rec5sec").hidden=false;drawUse()};
  const drawUse=()=>{lvPress("use5",L.use);const tip=$("#useTip");if(L.use===undefined){tip.hidden=true;return}tip.hidden=false;
   const ok=LV3_USE[L.use][1]===1;

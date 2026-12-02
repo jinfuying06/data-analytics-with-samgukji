@@ -4,7 +4,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const ic=(id,cls="ico")=>`<svg class="${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const jo=(w,a,b)=>{const c=w.charCodeAt(w.length-1)-0xAC00;return c>=0&&c<11172&&c%28?a:b};
-const SRC={yy:"연의",jb:"정사 본문",jn:"정사 주석"};
+const SRC={yy:"소설",jb:"정사 본문",jn:"정사 주석"};
 const srcB=(k,t)=>`<span class="sb ${k}">${t||SRC[k]}</span>`;
 const FN={wei:"위",wu:"오",shu:"촉"},FS=["wei","wu","shu"];
 const KI={ship:0,fire:1,plan:2,wind:3},KN={ship:"수전",fire:"화공",plan:"계책",wind:"바람"};
@@ -43,8 +43,8 @@ const ST=[
   {id:"s4",q:"가중치를 바꾸어도 결론이 유지될까요?",short:"결론의 안정성 확인",skill:"민감도 분석",hz:"第四十八回",where:"215가지 점수 규칙",fx:"mist",
    why:"가중치는 분석자가 선택한 조건입니다. 가중치와 비교 방식을 바꾸면서 결론이 얼마나 달라지는지 확인합니다.",gain:"가정의 변화에 따라 결론이 달라지는 정도",
    say:["노숙 · 오","f-lu","魯","수전과 화공에 부여한 점수를 바꾸어도 같은 결론이 나올까요?"]},
-  {id:"s5",q:"이 지표는 무엇을 설명할 수 있을까요?",short:"지표 검증",skill:"지표의 한계와 출처",hz:"第四十九回",where:"연의와 정사의 대조",fx:"embers",
-   why:"지표가 실제로 무엇을 세었는지 확인합니다. 근거 문단을 읽고 소설과 역사책을 비교하며, 수치로 알 수 있는 범위를 살펴봅니다.",gain:"지표의 한계와 자료에 따른 결과의 차이",
+  {id:"s5",q:"이 지표는 무엇을 설명할 수 있을까요?",short:"지표 검증",skill:"지표의 한계와 출처",hz:"第四十九回",where:"소설과 정사의 대조",fx:"embers",
+   why:"지표가 실제로 무엇을 세었는지 확인합니다. 근거 문단을 읽고 소설과 정사를 비교하며, 수치로 알 수 있는 범위를 살펴봅니다.",gain:"지표의 한계와 자료에 따른 결과의 차이",
    say:["황개 · 오","f-huang","黃","불을 지른 장면과 불에 피해를 입은 장면을 이 지표가 구분할 수 있을까요?"]},
   {id:"s6",q:"인물의 소속을 바꾸면 결과는 어떻게 달라질까요?",short:"조건 변경 실험",skill:"시뮬레이션",hz:"假 如",where:"가정을 바꾼 비교",fx:"fire",
    why:"앞에서 정한 대상·지표·가중치를 유지하고, 인물의 소속이나 바람에 관한 가정만 바꾸어 계산합니다.",gain:"사용한 자료와 가정이 실험 결과에 미치는 영향",
@@ -119,11 +119,11 @@ const inG=(n,g)=>g==="ally"?PP[n].f!=="wei":PP[n].f===g;
 function home(){
   TASKS=[];const n=Object.keys(S.done).length,next=ST.findIndex((e,i)=>!S.done[i+1]);
   $("#main").innerHTML=`${hero({hz:"赤 壁",where:"208년 겨울 · 장강",title:"삼국지의 기록으로 무엇을 분석할 수 있을까요?",sub:`<span class="reg rec">계책록</span>— 적벽대전 편 —`,fx:"embers"})}
-  <section class="card pane home-lead"><p>『삼국지연의』와 정사 『삼국지』의 기록을 같은 기준으로 세어 비교합니다. 분석 대상을 정하고, 평균과 지표를 살펴본 뒤, 조건을 바꾸어 결과를 확인합니다. 총 6개 순서이며 순서마다 약 5분이 걸립니다.</p>
+  <section class="card pane home-lead"><p>소설 『삼국지연의』와 정사 『삼국지』의 기록을 같은 기준으로 세어 비교합니다. 분석 대상을 정하고, 평균과 지표를 살펴본 뒤, 조건을 바꾸어 결과를 확인합니다. 총 6개 순서이며 순서마다 약 5분이 걸립니다.</p>
     <a class="btn" href="#${ST[next<0?0:next].id}" style="text-decoration:none">${n?(n===6?"전체 과정 다시 보기":`순서 ${next+1} 이어하기`):"시작하기"}${ic("right")}</a></section>
   <section class="card pane primer"><div class="pane-h"><h2>${ic("book")}시작 전에 알아두기</h2><a class="meta" href="#src">데이터 더 보기</a></div>
     <div class="primer-row"><div><span>적벽대전</span><p>조조군과 손권·유비 연합군이 장강에서 맞선 전투입니다. 이 학습에서는 위·오·촉을 인물의 소속을 구분하는 표시로 사용합니다. 촉 표시는 당시 촉한이 존재했다는 뜻이 아닙니다.</p></div>
-    <div><span>사용하는 기록</span><p>${srcB("yy","삼국지연의")} 삼국 시대를 소재로 한 소설입니다. 전체 120회 중 적벽대전 주변 이야기를 다룬 <b>43~50회</b>를 사용합니다.</p><p>${srcB("jb","정사 삼국지")} 인물별 전기인 열전으로 구성된 역사책입니다. 소설과 구분하여 비교 자료로 사용합니다.</p></div></div>
+    <div><span>사용하는 기록</span><p>${srcB("yy","소설 삼국지연의")} 삼국 시대를 소재로 한 소설입니다. 전체 120회 중 적벽대전 주변 이야기를 다룬 <b>43~50회</b>를 사용합니다.</p><p>${srcB("jb","정사 삼국지")} 인물별 전기인 열전으로 구성된 역사 기록입니다. 소설과 구분하여 비교 자료로 사용합니다.</p></div></div>
     <ol class="chap-strip">${[["43","설전"],["44","주유 설득"],["45","장간의 실수"],["46","화살 10만 개"],["47","거짓 항복"],["48","강 위의 잔치"],["49","동남풍과 불"],["50","화용도"]].map(([a,b])=>`<li><b class="num">${a}회</b><span>${b}</span></li>`).join("")}</ol></section>
   <section class="eplist">${ST.map((e,i)=>`<a class="card epcard" href="#${e.id}"><span class="epno">순서 ${i+1} · ${e.skill}</span><b>${e.q}</b>${S.done[i+1]?`<span class="vchip v-t">완료</span>`:`<span class="vchip">진행 전</span>`}</a>`).join("")}</section>
   ${n===6?`<section class="card pane"><div class="pane-h"><h2>${ic("note")}여섯 장에서 학습 기록</h2></div><ol class="sumlist">${ST.map((e,i)=>`<li><span class="vchip v-t">${i+1}</span><span><b>${e.q}</b><small>${esc(S.done[i+1]||"")}</small></span></li>`).join("")}</ol><button class="btn ghost" id="reset">${ic("reset")}학습 기록 초기화하기</button></section>`:""}`;
@@ -135,7 +135,7 @@ function s1(){
   const L=S.t.s1x=S.t.s1x||{};
   stage(1,[["s1","look","기록 구조 확인하기"],["s1","min","등장 기준 바꾸기"],["s1","dead","사망 인물 포함 여부 바꾸기"]],
     step(1,"기록의 구조 살펴보기",`한 행에는 인물 이름, 등장 회차, 해당 인물의 이름이 포함된 문단이 저장되어 있습니다. 공개 데이터에는 인물 ${DB.length}명의 기록 ${DB.reduce((a,r)=>a+r[3].filter(x=>x).length,0)}건이 있습니다.`,
-    `<section class="card pane"><div class="pane-h"><h2>${ic("table")}등장 기록 ${DB.reduce((a,r)=>a+r[3].filter(x=>x).length,0)}건 중 일부</h2>${srcB("yy","연의 43–50회")}</div>
+    `<section class="card pane"><div class="pane-h"><h2>${ic("table")}등장 기록 ${DB.reduce((a,r)=>a+r[3].filter(x=>x).length,0)}건 중 일부</h2>${srcB("yy","소설 43–50회")}</div>
       <div class="tscroll"><table class="data rec"><thead><tr><th>인물</th><th>진영</th><th class="n">회차</th><th class="n">문단 수</th><th>근거 문단 발췌 · 한국어 번역</th></tr></thead><tbody id="recs"></tbody></table></div>
       <button class="btn ghost" id="more">${ic("search")}다른 기록 보기</button></section>`)+
     step(2,"분석 대상의 포함 기준 정하기","최소 등장 회차 수와 사망 인물 포함 여부를 정합니다. 여기서 선택한 명단을 2~6번째 순서의 계산에 사용합니다.",
@@ -169,7 +169,7 @@ function s2(){
   const L=S.t.s2x=S.t.s2x||{stat:"sum",g:"three",drop:0};
   stage(2,[["s2","sum","합계 확인하기"],["s2","mean","평균 확인하기"],["s2","med","중앙값 확인하기"],["s2","drop","최댓값 제외하기"]],
     step(1,"합계·평균·중앙값 비교하기","인물별로 이름이 포함된 문단 수를 셉니다. 이를 진영별 합계·1인당 평균·중앙값으로 비교합니다. 이 수치는 기록 속 등장 정도를 나타냅니다.",
-    `<section class="card pane"><div class="pane-h"><h2>${ic("chart")}진영별 등장 문단 수</h2>${srcB("yy","연의 43–50회")}</div>
+    `<section class="card pane"><div class="pane-h"><h2>${ic("chart")}진영별 등장 문단 수</h2>${srcB("yy","소설 43–50회")}</div>
       <div class="ctrls">${seg("st",[["sum","합계"],["mean","1인당 평균"],["med","중앙값"]],L.stat,"요약 방식")}${seg("gp",[["three","위·오·촉"],["ally","위·연합 비교"]],L.g,"묶음")}</div>
       <div class="bars" id="sbars"></div><div class="callout" id="sread" aria-live="polite"></div></section>`)+
     step(2,"인물별 분포 살펴보기","각 점은 인물 한 명의 등장 문단 수를 나타냅니다. 진영별 최댓값을 제외한 뒤 평균과 중앙값이 어떻게 바뀌는지 살펴봅니다.",
@@ -201,7 +201,7 @@ function s3(){
   const L=S.t.s3x=S.t.s3x||{g:"ally",sel:"周瑜",k:"fire"};
   stage(3,[["s3","weight","가중치 정하기"],["s3","evid","근거 문단 확인하기"]],
     step(1,"기록에서 지표 만들기","인물의 이름이 포함된 문단에 아래 글자 중 하나가 함께 나오면 해당 지표에 1을 더합니다. 바람(風)은 비교 점수에서 제외하고, 마지막 순서에서 별도의 조건으로 다룹니다.",
-    `<section class="card pane"><div class="pane-h"><h2>${ic("note")}지표 정의</h2>${srcB("yy","연의 문단 원문")}</div>
+    `<section class="card pane"><div class="pane-h"><h2>${ic("note")}지표 정의</h2>${srcB("yy","소설 문단 원문")}</div>
       <div class="kdef">${["ship","fire","plan"].map(k=>`<div><b>${KN[k]}</b><span class="num">${KW[k]}</span></div>`).join("")}<div class="muted"><b>바람</b><span class="num">${KW.wind}</span><small>환경 조건 · 마지막 순서에서 별도 조건으로 사용</small></div></div></section>`)+
     step(2,"가중치를 정해 비교 점수 계산하기","가중치는 각 지표에 부여하는 점수입니다. 수전·화공·계책에 얼마나 큰 비중을 둘지 선택합니다. 가중치에는 분석자의 판단이 반영됩니다.",
     `<div class="cols"><section class="card pane asm"><div class="pane-h"><h2>${ic("sliders")}가중치</h2><span class="reg asm">선택한 가중치</span></div>
@@ -213,7 +213,7 @@ function s3(){
       <section class="card pane" id="evbox" aria-live="polite"></section></div>`),
     {q:"이 비교 점수는 실제로 무엇을 나타낼까요?",opts:["인물의 실제 전투 능력","인물의 이름과 수전·화공·계책 관련 글자가 함께 나온 정도","전투에서 세운 공입니다.의 크기"],ok:1,
      good:"이 점수는 이름과 관련 글자가 함께 나온 횟수에 가중치를 적용한 값입니다. 같은 기준으로 기록을 비교할 수 있지만, 실제 능력이나 공헌도를 직접 측정한 값은 아닙니다. 다섯 번째 순서에서 이 한계를 확인합니다.",bad:"지표 정의에서 어떤 글자를 어떤 단위로 세었는지 살펴보시지요.",
-     ev:()=>{const s=fs("yy");return `연의 비교 점수(수전 ${S.w.ship}·화공 ${S.w.fire}·계책 ${S.w.plan}점): 연합 ${s.wu+s.shu} vs 위 ${s.wei}`}});
+     ev:()=>{const s=fs("yy");return `소설 비교 점수(수전 ${S.w.ship}·화공 ${S.w.fire}·계책 ${S.w.plan}점): 연합 ${s.wu+s.shu} vs 위 ${s.wei}`}});
   function dW(){
     const row=(k)=>`<div class="w"><span>${KN[k]} 1회당</span><span class="stepper-n"><button data-w="${k}" data-d="-1" aria-label="${KN[k]} 줄이기">−</button><output class="num">${S.w[k]}점</output><button data-w="${k}" data-d="1" aria-label="${KN[k]} 늘리기">+</button></span></div>`;
     $("#wts").innerHTML=["ship","fire","plan"].map(row).join("");
@@ -230,7 +230,7 @@ function s3(){
     dE();
   }
   function dE(){const n=L.sel,e=(EVID[n]||{})[L.k];
-    $("#evbox").innerHTML=`<div class="pane-h"><h2>${ic("scroll")}근거 문단 · ${PP[n].ko}</h2>${seg("ek",[["ship","수전"],["fire","화공"],["plan","계책"]],L.k,"지표")}</div>${e?`<p class="cap">${srcB("yy",`연의 ${e[0]}회`)} 이 인물과 '${KN[L.k]}' 글자가 함께 나온 문단 중 하나 (번역)</p><blockquote class="evq">${esc(e[1])}</blockquote>`:`<p class="empty">현재 공개 데이터에는 이 지표의 번역 문단이 없습니다.</p>`}`;
+    $("#evbox").innerHTML=`<div class="pane-h"><h2>${ic("scroll")}근거 문단 · ${PP[n].ko}</h2>${seg("ek",[["ship","수전"],["fire","화공"],["plan","계책"]],L.k,"지표")}</div>${e?`<p class="cap">${srcB("yy",`소설 ${e[0]}회`)} 이 인물과 '${KN[L.k]}' 글자가 함께 나온 문단 중 하나 (번역)</p><blockquote class="evq">${esc(e[1])}</blockquote>`:`<p class="empty">현재 공개 데이터에는 이 지표의 번역 문단이 없습니다.</p>`}`;
     onSeg("ek",v=>{L.k=v;setT("s3","evid");save();dE()});}
   $("#wts").addEventListener("click",e=>{const b=e.target.closest("button[data-w]");if(!b)return;const k=b.dataset.w;S.w[k]=Math.max(0,Math.min(5,S.w[k]+ +b.dataset.d));setT("s3","weight");save();dW();d()});
   onSeg("gp3",v=>{L.g=v;save();d()});
@@ -245,13 +245,13 @@ function s4(){
   stage(4,[["s4","run","215가지 조합 계산하기"],["s4","alt","다른 조건으로 다시 계산하기"]],
     step(1,"215가지 가중치 조합 비교하기","세 지표의 가중치를 각각 0~5점으로 바꾸어 계산합니다. 모두 0점인 경우를 제외한 215가지 조합 중 연합의 비교 점수가 더 높은 경우를 셉니다.",
     `<section class="card pane"><div class="pane-h"><h2>${ic("sliders")}검사 조건</h2></div>
-      <div class="ctrls"><div class="field">어떤 자료를 사용할까요?${seg("lens4",[["yy","연의"],["jb","정사 본문"]],L.lens||"yy","자료")}</div><div class="field">어떤 방식으로 비교할까요?${seg("agg4",[["sum","진영 합계"],["cap","1인당 평균"]],L.agg||"sum","집계")}</div></div>
+      <div class="ctrls"><div class="field">어떤 자료를 사용할까요?${seg("lens4",[["yy","소설"],["jb","정사 본문"]],L.lens||"yy","자료")}</div><div class="field">어떤 방식으로 비교할까요?${seg("agg4",[["sum","진영 합계"],["cap","1인당 평균"]],L.agg||"sum","집계")}</div></div>
       <button class="btn" id="run">${ic("chart")}215가지 조합 계산하기</button><div id="sweep" aria-live="polite"></div></section>`)+
     step(2,"조건별 결과 비교하기","계산한 결과를 자료·집계 방식·명단 기준별로 비교합니다. 여기서 같은 결론이 유지되는 정도를 결론의 안정성이라고 합니다.",
     `<section class="card pane"><div class="tscroll"><table class="data"><thead><tr><th>자료</th><th>집계</th><th>명단</th><th class="n">연합 점수가 높은 조합</th><th>판단</th></tr></thead><tbody id="sweeps"></tbody></table></div></section>`),
     {q:"가중치를 바꾸어도 연합의 점수가 높게 유지된다는 것은 무엇을 뜻할까요?",opts:["어떤 분석에서도 가중치는 중요하지 않습니다.","현재 조건에서는 결론이 비교적 안정적입니다. 자료와 집계 방식을 바꾸었을 때도 따로 확인해야 합니다.","실제 전투에서도 연합이 반드시 승리합니다."],ok:1,
      good:"검사한 범위에서 같은 결론이 유지되었다는 뜻입니다. 다만 자료나 집계 방식을 바꾸면 결과가 달라질 수 있으므로, 확인한 조건과 범위를 함께 밝혀야 합니다.",bad:"같은 자료에서도 합계와 1인당 평균을 사용할 때 결과가 어떻게 달라지는지 확인해 보세요.",
-     ev:()=>{const rs=L.runs||[];return rs.length?rs.map(x=>`${x.lens==="yy"?"연의":"정사"}·${x.agg==="sum"?"합계":"1인당"} ${x.win}/${x.tot}`).join(" · "):"민감도 분석"}});
+     ev:()=>{const rs=L.runs||[];return rs.length?rs.map(x=>`${x.lens==="yy"?"소설":"정사"}·${x.agg==="sum"?"합계":"1인당"} ${x.win}/${x.tot}`).join(" · "):"민감도 분석"}});
   L.runs=L.runs||[];
   function sweep(lens,agg){let win=0,tot=0;const r=roster(),A=r.filter(n=>PP[n].f!=="wei"),W=r.filter(n=>PP[n].f==="wei");let close=null;
     for(let a=0;a<=5;a++)for(let b=0;b<=5;b++)for(let c=0;c<=5;c++){if(!a&&!b&&!c)continue;const w={ship:a,fire:b,plan:c};
@@ -272,27 +272,27 @@ function s4(){
 /* ===== S5 지표 검증 ===== */
 function s5(){
   const L=S.t.s5x=S.t.s5x||{};
-  stage(5,[["s5","victim","조조의 화공 근거 확인하기"],["s5","cmp","연의·정사 비교하기"]],
+  stage(5,[["s5","victim","조조의 화공 근거 확인하기"],["s5","cmp","소설·정사 비교하기"]],
     step(1,"수치가 높은 이유 확인하기","조조는 화공 관련 지표가 높게 나옵니다. 그 이유가 무엇인지 근거 문단에서 직접 확인해 보세요.",
     `<div class="cols"><section class="card pane"><div class="pane-h"><h2>${ic("table")}화공 지표 상위</h2>${srcB("yy")}</div><div class="bars" id="firetop"></div></section>
-      <section class="card pane"><div class="pane-h"><h2>${ic("scroll")}조조 · 화공 근거</h2>${srcB("yy",`연의 ${(EVID["曹操"]||{}).fire?.[0]||""}회`)}</div>
+      <section class="card pane"><div class="pane-h"><h2>${ic("scroll")}조조 · 화공 근거</h2>${srcB("yy",`소설 ${(EVID["曹操"]||{}).fire?.[0]||""}회`)}</div>
         <button class="btn ghost" id="openv">${ic("search")}근거 문단 열기</button><div id="vict"></div></section></div>`)+
-    step(2,"같은 지표로 다른 자료 비교하기","정사 열전에서도 같은 글자를 세어 보시지요. 연의는 문단, 정사는 문장을 단위로 하므로 횟수를 직접 비교하지 않고 진영별 비중(%)을 살펴봅니다.",
+    step(2,"같은 지표로 다른 자료 비교하기","정사 열전에서도 같은 글자를 세어 보시지요. 소설은 문단, 정사는 문장을 단위로 하므로 횟수를 직접 비교하지 않고 진영별 비중(%)을 살펴봅니다.",
     `<section class="card pane"><div class="pane-h"><h2>${ic("chart")}진영별 점수 비중</h2>${seg("lay5",[["jb","정사 본문"],["all","본문 + 주석"]],L.lay||"jb","정사 자료 범위")}</div>
       <div class="cmp5" id="cmp5"></div><div class="callout" id="r5" aria-live="polite"></div></section>
-    <section class="card pane"><div class="pane-h"><h2>${ic("table")}인물별 비교</h2><span class="meta">연의 문단 · 정사 문장</span></div>
-      <div class="tscroll"><table class="data"><thead><tr><th>인물</th><th class="n">연의 수전</th><th class="n">정사 수전</th><th class="n">연의 화공</th><th class="n">정사 화공</th><th class="n">연의 계책</th><th class="n">정사 계책</th></tr></thead><tbody id="ptab5"></tbody></table></div></section>`),
+    <section class="card pane"><div class="pane-h"><h2>${ic("table")}인물별 비교</h2><span class="meta">소설 문단 · 정사 문장</span></div>
+      <div class="tscroll"><table class="data"><thead><tr><th>인물</th><th class="n">소설 수전</th><th class="n">정사 수전</th><th class="n">소설 화공</th><th class="n">정사 화공</th><th class="n">소설 계책</th><th class="n">정사 계책</th></tr></thead><tbody id="ptab5"></tbody></table></div></section>`),
     {q:"조조의 화공 관련 지표가 높게 나온 이유는 무엇일까요?",opts:["조조가 화공에 가장 뛰어났기 때문입니다.","조조가 불에 피해를 입은 장면에도 관련 글자가 나오기 때문입니다.","데이터가 잘못 입력되었기 때문입니다."],ok:1,
      good:"관련 글자가 함께 나왔다는 사실만으로 공격한 쪽과 피해를 입은 쪽을 구분할 수는 없습니다. 자료를 바꾸면 같은 지표의 비중도 달라집니다. 따라서 수치의 정의와 출처를 함께 확인해야 합니다.",bad:"근거 문단에서 조조가 불을 지르는지, 불을 피해 달아나는지 살펴보시지요.",
-     ev:()=>{const a=share("yy"),b=share("jb");return `조조의 화공 지표 ${PP["曹操"].yy[1]}: 피해 장면도 포함 · 촉 비중 연의 ${a.shu}% → 정사 본문 ${b.shu}%`}});
+     ev:()=>{const a=share("yy"),b=share("jb");return `조조의 화공 지표 ${PP["曹操"].yy[1]}: 피해 장면도 포함 · 촉 비중 소설 ${a.shu}% → 정사 본문 ${b.shu}%`}});
   const r=roster(),ft=r.map(n=>({n,v:PP[n].yy[1]})).sort((a,b)=>b.v-a.v).slice(0,6);
   bars($("#firetop"),ft.map(x=>({label:PP[x.n].ko,v:x.v,c:fcol(PP[x.n].f)})),ft[0].v,"문단");
   const showV=()=>{const e=(EVID["曹操"]||{}).fire;$("#vict").innerHTML=e?`<blockquote class="evq">${esc(e[1])}</blockquote><p class="cap">이 문단에서 조조는 불을 피해 달아나는 인물입니다.</p>`:""};
   $("#openv").onclick=()=>{setT("s5","victim");showV()};if(tk("s5","victim"))showV();
   function share(lens){const s=fs(lens),t=s.wei+s.wu+s.shu||1;return {wei:Math.round(s.wei/t*100),wu:Math.round(s.wu/t*100),shu:Math.round(s.shu/t*100)}}
   function d(){const lay=L.lay||"jb",a=share("yy"),b=share(lay);
-    $("#cmp5").innerHTML=[["yy","연의",a],[lay,lay==="jb"?"정사 본문":"정사 본문+주석",b]].map(([k,l,s])=>`<div class="srow2"><span>${srcB(k==="all"?"jn":k,l)}</span><span class="stk">${FS.map(f=>`<i style="width:${s[f]}%;background:${fcol(f)}" title="${FN[f]} ${s[f]}%"></i>`).join("")}</span><b class="num"></b></div>`).join("")+`<div class="legend">${FS.map(f=>`<span><i class="dot" style="background:${fcol(f)}"></i>${FN[f]}</span>`).join("")}</div>`;
-    $("#r5").innerHTML=`촉의 비중: 연의 <b>${a.shu}%</b> → ${lay==="jb"?"정사 본문":"정사+주석"} <b>${b.shu}%</b>. 오: ${a.wu}% → ${b.wu}%. 위: ${a.wei}% → ${b.wei}%. 자료에 따라 진영별 비중이 달라집니다. 이 차이만으로 소설의 과장 여부를 판단할 수는 없습니다.`;
+    $("#cmp5").innerHTML=[["yy","소설",a],[lay,lay==="jb"?"정사 본문":"정사 본문+주석",b]].map(([k,l,s])=>`<div class="srow2"><span>${srcB(k==="all"?"jn":k,l)}</span><span class="stk">${FS.map(f=>`<i style="width:${s[f]}%;background:${fcol(f)}" title="${FN[f]} ${s[f]}%"></i>`).join("")}</span><b class="num"></b></div>`).join("")+`<div class="legend">${FS.map(f=>`<span><i class="dot" style="background:${fcol(f)}"></i>${FN[f]}</span>`).join("")}</div>`;
+    $("#r5").innerHTML=`촉의 비중: 소설 <b>${a.shu}%</b> → ${lay==="jb"?"정사 본문":"정사+주석"} <b>${b.shu}%</b>. 오: ${a.wu}% → ${b.wu}%. 위: ${a.wei}% → ${b.wei}%. 자료에 따라 진영별 비중이 달라집니다. 이 차이만으로 소설의 과장 여부를 판단할 수는 없습니다.`;
     const keys=["諸葛亮","周瑜","龐統","黃蓋","曹操","魯肅","劉備","甘寧"].filter(n=>r.includes(n));
     const jv=n=>lay==="all"?PP[n].jb.map((x,i)=>x+PP[n].jn[i]):PP[n].jb;
     $("#ptab5").innerHTML=keys.map(n=>`<tr><td><i class="dot" style="background:${fcol(PP[n].f)}"></i>${PP[n].ko}</td>${[0,1,2].map(i=>`<td class="n">${PP[n].yy[i]}</td><td class="n ${jv(n)[i]===0&&PP[n].yy[i]>0?"dead":""}">${jv(n)[i]}</td>`).join("")}</tr>`).join("");
@@ -309,7 +309,7 @@ function s6(){
     `<section class="card pane"><div class="pane-h"><h2>${ic("sliders")}변경 시나리오</h2><span class="meta">빠른 선택</span></div>
       <div class="presets" id="presets">${[["諸葛亮","wei","제갈량을 위로 이동"],["龐統","out","방통을 분석 대상에서 제외"],["周瑜","wei","주유를 위로 이동"],["黃蓋","out","황개를 분석 대상에서 제외"],["曹操","wu","조조를 오로 이동"]].map(([n,a,t])=>`<button class="chip" data-n="${n}" data-a="${a}">${t}</button>`).join("")}</div>
       <div class="ctrls"><label class="field">인물<select id="who"></select></label><div class="field">변경할 소속${seg("act",[["wei","위로 이동"],["wu","오로 이동"],["shu","촉으로 이동"],["out","분석 대상에서 제외"]],L.act,"이동")}</div></div>
-      <div class="ctrls"><div class="field">어떤 자료를 사용할까요?${seg("lens6",[["yy","연의"],["jb","정사 본문"]],L.lens,"분석 자료")}</div><div class="field">바람 발생 여부${seg("wind",[[1,"발생"],[0,"발생하지 않음"]],L.wind,"바람")}</div></div>
+      <div class="ctrls"><div class="field">어떤 자료를 사용할까요?${seg("lens6",[["yy","소설"],["jb","정사 본문"]],L.lens,"분석 자료")}</div><div class="field">바람 발생 여부${seg("wind",[[1,"발생"],[0,"발생하지 않음"]],L.wind,"바람")}</div></div>
       <div class="field">바람에 어떤 가정을 적용할까요?${seg("wmode",[["env","환경 조건"],["zg","제갈량을 따르는 조건"]],L.wmode,"바람 가정")}</div>
       <p class="cap">환경 조건으로 설정하면 바람은 인물의 소속과 관계없이 연합 측에 유리하게 적용됩니다. 제갈량을 따르는 조건으로 설정하면 제갈량이 속한 진영에 보너스를 주고, 제외되면 보너스를 주지 않습니다. 두 방식 모두 이 실험에서 선택하는 가정입니다.</p></section>`)+
     step(2,"변경 전후의 결과 비교하기","연합과 위의 비교 점수 비율에 바람 보너스를 적용합니다. 지수가 높을수록 이 계산 규칙에서 연합에 유리합니다. 실제 승률이나 피해 규모를 뜻하지 않습니다.",
@@ -323,7 +323,7 @@ function s6(){
       <section class="card pane"><div class="pane-h"><h2>${ic("note")}시나리오 기록</h2></div><div class="tscroll"><table class="data"><thead><tr><th>#</th><th>시나리오</th><th>분석 자료 · 바람</th><th class="n">지수</th></tr></thead><tbody id="runs6"></tbody></table></div></section></div>`),
     {q:"이 실험만으로 실제 전투의 승패를 판단할 수 있을까요?",opts:["네. 계산 결과만으로 실제 승패를 판단할 수 있습니다.","아니요. 사용한 자료와 바람에 관한 가정에 따라 결과가 달라집니다.","아니요. 어떤 조건에서도 실제 전투는 연합의 승리로 끝납니다."],ok:1,
      good:"이 결과는 선택한 자료와 계산 규칙을 적용한 값입니다. 자료와 가정을 바꾸면 결과도 달라지므로, 실제 역사의 다른 결말을 입증하는 수치로 해석해서는 안 됩니다.",bad:"분석 자료와 바람 가정을 바꾼 시나리오를 비교해 보세요. 어떤 조건에서 결과가 달라졌는지 확인할 수 있습니다.",
-     ev:()=>{const rs=L.runs.slice(-3);return rs.length?rs.map(x=>`${x.t}(${x.lens==="yy"?"연의":"정사"}·${x.wd}) ${x.i}`).join(" / "):"조건 변경 실험"}});
+     ev:()=>{const rs=L.runs.slice(-3);return rs.length?rs.map(x=>`${x.t}(${x.lens==="yy"?"소설":"정사"}·${x.wd}) ${x.i}`).join(" / "):"조건 변경 실험"}});
   const r=roster();const cands=r.filter(n=>PP[n].pa>=8).sort((a,b)=>PP[b].pa-PP[a].pa);
   if(!cands.includes(L.who))L.who=cands[0];
   $("#who").innerHTML=cands.map(n=>`<option value="${n}" ${n===L.who?"selected":""}>${PP[n].ko} (${FN[PP[n].f]})</option>`).join("");
@@ -340,7 +340,7 @@ function s6(){
     const mx=Math.max(b0.A,b0.W,b1.A,b1.W)||1;
     $("#bf").innerHTML=[["연합 · 전",b0.A,"var(--wu)",1],["연합 · 후",b1.A,"var(--wu)",0],["위 · 전",b0.W,"var(--wei)",1],["위 · 후",b1.W,"var(--wei)",0]].map(([l,v,c,base])=>`<div class="bar"><span>${l}</span><span class="track"><span class="fill ${base?"base":""}" style="width:${v/mx*100}%;${base?"":`background:${c}`}"></span></span><span class="v">${v}</span></div>`).join("");
     const ps=scoreOf(L.who,L.lens);
-    $("#f6").innerHTML=`${PP[L.who].ko}의 점수 <b>${ps}</b> (${L.lens==="yy"?"연의":"정사 본문"}) → ${L.act==="out"?"분석 대상에서 제외":`${FN[PP[L.who].f]}에서 ${FN[L.act]}로 이동`}. 지수 = 연합 ÷ (연합+위) × 100 ${L.wind?`${L.wmode==="env"?"+":"±"} 바람 ${L.wb}`:"(바람 없음)"}`;
+    $("#f6").innerHTML=`${PP[L.who].ko}의 점수 <b>${ps}</b> (${L.lens==="yy"?"소설":"정사 본문"}) → ${L.act==="out"?"분석 대상에서 제외":`${FN[PP[L.who].f]}에서 ${FN[L.act]}로 이동`}. 지수 = 연합 ÷ (연합+위) × 100 ${L.wind?`${L.wmode==="env"?"+":"±"} 바람 ${L.wb}`:"(바람 없음)"}`;
     $("#idx").textContent=b1.i;$("#vd").textContent=vd(b1.i);$("#pin6").style.left=`calc(${b1.i}% - 2px)`;
     const delta=b1.i-b0.i,nm=PP[L.who].ko;
     $("#r6").innerHTML=`기준 시나리오 <b>${b0.i}</b>(${vd(b0.i)}) → 이 시나리오 <b>${b1.i}</b>(${vd(b1.i)}). ${delta===0?"지수 변화가 없습니다.":`연합 비교 지수가 ${Math.abs(delta)}점 ${delta<0?"낮아졌습니다":"높아졌습니다"}.`}${L.lens==="jb"&&Math.abs(delta)<4?` 정사로 세면 ${nm}${jo(nm,"의","의")} 비중이 작아 계산 결과에 미치는 영향도 작습니다.`:""}${L.wmode==="zg"&&L.who==="諸葛亮"&&L.wind?" (바람이 제갈량을 따라간다는 가정)":""}`;
@@ -355,7 +355,7 @@ function s6(){
     const zs=zgSideOf(mut),against=L.wmode==="zg"&&zs==="wei";
     const w=wind&&!(L.wmode==="zg"&&zs===null)?[0,1,2].map(j=>against?`<path d="M${280-j*20} ${40+j*14}h-${120+j*30}" stroke="var(--wind)" stroke-width="2.5" fill="none" stroke-linecap="round"/>`:`<path d="M${40+j*20} ${40+j*14}h${120+j*30}" stroke="var(--wind)" stroke-width="2.5" fill="none" stroke-linecap="round"/>`).join("")+`<text x="40" y="26" style="font:600 12px var(--f-body);fill:var(--wind)">${against?"← 바람이 연합 쪽으로":"동남풍 →"}</text>`:`<text x="40" y="26" style="font:600 12px var(--f-body);fill:var(--ink-3)">바람 없음</text>`;
     $("#scene6").innerHTML=`<svg viewBox="0 0 600 180" role="img" aria-label="연합 비교 지수 ${i}, 화공 효과 ${burning}개 · 지수에 따른 장식 연출"><rect width="600" height="180" fill="var(--river)"/><rect y="150" width="600" height="30" fill="var(--river-2)"/>${w}<path d="M340 116H530" stroke="var(--ink-3)" stroke-width="2" stroke-dasharray="3 3"/>${xs.map(ship).join("")}${gai}<text x="560" y="170" text-anchor="end" style="font:12px var(--f-body);fill:var(--ink-2)">화공 연출 ${burning} / 6</text><text x="40" y="170" style="font:12px var(--f-body);fill:var(--ink-2)">연합의 배</text></svg>`}
-  function dRuns(){$("#runs6").innerHTML=L.runs.length?L.runs.map((x,i)=>`<tr><td class="n">${i+1}</td><td style="white-space:normal">${x.t}</td><td>${x.lens==="yy"?"연의":"정사"} · ${x.wd}</td><td class="n"><b>${x.i}</b></td></tr>`).join(""):`<tr><td colspan="4" class="empty">기록한 시나리오를 이곳에서 비교할 수 있습니다.</td></tr>`;if(new Set(L.runs.map(x=>x.t+"|"+x.lens+"|"+x.wd)).size>=2)setT("s6","run")}
+  function dRuns(){$("#runs6").innerHTML=L.runs.length?L.runs.map((x,i)=>`<tr><td class="n">${i+1}</td><td style="white-space:normal">${x.t}</td><td>${x.lens==="yy"?"소설":"정사"} · ${x.wd}</td><td class="n"><b>${x.i}</b></td></tr>`).join(""):`<tr><td colspan="4" class="empty">기록한 시나리오를 이곳에서 비교할 수 있습니다.</td></tr>`;if(new Set(L.runs.map(x=>x.t+"|"+x.lens+"|"+x.wd)).size>=2)setT("s6","run")}
   $("#who").addEventListener("change",e=>{L.who=e.target.value;save();d()});
   onSeg("act",v=>{L.act=v;save();d()});onSeg("lens6",v=>{L.lens=v;setT("s6","lens");save();d()});onSeg("wind",v=>{L.wind=+v;save();d()});onSeg("wmode",v=>{L.wmode=v;setT("s6","wmode");save();d()});
   $("#presets").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;if(!r.includes(b.dataset.n)){$("#r6").innerHTML="이 인물은 현재 분석 대상에 포함되어 있지 않습니다. 첫 번째 순서에서 선정 기준을 확인해 주세요.";return}L.who=b.dataset.n;L.act=b.dataset.a;$("#who").value=L.who;$$("#act button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===L.act));save();d()});
@@ -369,13 +369,13 @@ function lib(){
   $("#main").innerHTML=`${hero({hz:"史 料",where:"공개 데이터",title:"데이터와 집계 기준",sub:`<span class="reg rec">참고</span>자료와 집계 기준`,fx:"mist"})}
     <section class="card pane"><div class="pane-h"><h2>${ic("table")}공개 데이터의 구성</h2></div>
       <div class="tscroll"><table class="data lib"><thead><tr><th>데이터</th><th>내용</th><th>쓰는 장</th></tr></thead><tbody>
-        <tr><td>${srcB("yy","연의 등장 기록")}</td><td>제43–50회에서 추출한 인물 ${DB.length}명의 기록 ${DB.reduce((a,r)=>a+r[3].filter(x=>x).length,0)}건입니다. 각 기록에는 해당 인물의 이름이 포함된 문단이 연결되어 있습니다.</td><td>1 명단 · 2 등장 문단 수 · 3 지표</td></tr>
+        <tr><td>${srcB("yy","소설 등장 기록")}</td><td>제43–50회에서 추출한 인물 ${DB.length}명의 기록 ${DB.reduce((a,r)=>a+r[3].filter(x=>x).length,0)}건입니다. 각 기록에는 해당 인물의 이름이 포함된 문단이 연결되어 있습니다.</td><td>1 명단 · 2 등장 문단 수 · 3 지표</td></tr>
         <tr><td>${srcB("jb","정사 열전")}</td><td>정사에 전기가 있는 인물의 전기 본문입니다. 인물의 진영은 정사의 위·촉·오 분류를 따르고, 적벽에서 편이 다른 사람(항복한 형주 수군 등)은 이 전투의 소속으로 셉니다.</td><td>1 진영 · 5 · 6 정사 자료</td></tr>
         <tr><td>${srcB("jn","배송지 주석")}</td><td>배송지가 덧붙인 주석으로, 『강표전』 등 다른 문헌의 인용이 포함되어 있습니다. 이 데이터에서 바람의 방향에 관한 설명은 주석에 나타납니다.</td><td>5 본문+주석</td></tr>
         <tr><td><span class="sb jb">동시 등장</span></td><td>같은 회차에 이름이 함께 나온 인물 쌍 1,340개입니다.</td><td>6 연결</td></tr>
-        <tr><td><span class="sb yy">번역 문단</span></td><td>연의 문단의 한국어 번역 210개입니다. 근거 문단을 제시할 때 사용합니다.</td><td>1 · 3 · 5</td></tr>
+        <tr><td><span class="sb yy">번역 문단</span></td><td>소설 문단의 한국어 번역 210개입니다. 근거 문단을 제시할 때 사용합니다.</td><td>1 · 3 · 5</td></tr>
       </tbody></table></div></section>
     <section class="card pane"><div class="pane-h"><h2>${ic("note")}지표를 만든 규칙</h2></div>
-      <ol class="rules"><li><b>등장 문단 수</b> = 이름이 포함된 문단 수입니다. 같은 문단에서 여러 번 나와도 1로 셉니다.</li><li><b>수전·화공·계책</b> = 이름이 포함된 문단(정사는 문장)에 船·舟·水軍·艦 / 火·燒·焚 / 計·謀·策 중 하나가 함께 나온 횟수입니다.</li><li><b>바람</b>(風)은 비교 점수에서는 제외하고, 마지막 순서에서 별도의 조건으로 적용합니다.</li><li>연의는 문단, 정사는 문장을 단위로 합니다. 두 자료의 횟수를 직접 비교하지 않고 진영별 비중을 비교합니다.</li></ol></section>`;
+      <ol class="rules"><li><b>등장 문단 수</b> = 이름이 포함된 문단 수입니다. 같은 문단에서 여러 번 나와도 1로 셉니다.</li><li><b>수전·화공·계책</b> = 이름이 포함된 문단(정사는 문장)에 船·舟·水軍·艦 / 火·燒·焚 / 計·謀·策 중 하나가 함께 나온 횟수입니다.</li><li><b>바람</b>(風)은 비교 점수에서는 제외하고, 마지막 순서에서 별도의 조건으로 적용합니다.</li><li>소설은 문단, 정사는 문장을 단위로 합니다. 두 자료의 횟수를 직접 비교하지 않고 진영별 비중을 비교합니다.</li></ol></section>`;
 }
 const RENDER=[home,s1,s2,s3,s4,s5,s6,lib];

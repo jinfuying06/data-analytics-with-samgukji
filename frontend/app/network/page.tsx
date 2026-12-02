@@ -64,7 +64,7 @@ export default function NetworkPage() {
       <div className="network-header">
         <div>
           <p className="eyebrow">관계망 / 자료 2</p>
-          <h1 className="page-title">연의 인물 관계망</h1>
+          <h1 className="page-title">소설 인물 관계망</h1>
           <p className="page-subtitle">같은 회차에 함께 등장한 인물들의 연결을 지도처럼 탐색합니다.</p>
         </div>
         <div className="map-legend"><span><i className="legend-dot wei" />위</span><span><i className="legend-dot wu" />오</span><span><i className="legend-dot shu" />촉</span></div>

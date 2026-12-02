@@ -45,7 +45,7 @@ const SC={
    take:"두 문단 모두 ‘불’로 세어졌지만, 주유는 공격하고 조조는 불을 뚫고 달아나고 있지요. ‘불’ 점수에는 공격과 피해가 함께 들어 있습니다. 불 점수를 0으로 두면 조조군이 더 많이 잃는 까닭입니다.",
    check:{q:"불 점수를 0으로 두면 왜 연합군 쪽 지수가 올라갈까요?",opts:["연합군이 불을 쓰지 않아서","조조군의 ‘불’ 점수 상당수가 불에 당한 기록이라, 함께 빠지기 때문에","계산이 잘못되어서"],ok:1}}},
  jb:{topic:"source",
-  s1:{title:"소설과 역사책에 남은 기록이 다른 네 사람, 모두 셀까요?",cards:[
+  s1:{title:"소설과 정사에 남은 기록이 다른 네 사람, 모두 셀까요?",cards:[
     ["諸葛亮","core","소설 7회 · 정사 본문 관련 문장 14","소설에서는 가장 많이 나오지만, 정사 본문에서는 훨씬 적습니다."],
     ["徐盛","two","소설 2회 · 정사 본문 관련 문장 5","두 기록 모두에 조금씩 나옵니다."],
     ["呂範","one","소설 딱 1회 · 정사 본문 관련 문장 12","소설에는 한 번 나오지만 정사에는 기록이 많지요. 명단 기준은 소설의 회 수로 정합니다."],
@@ -186,8 +186,8 @@ function scStage2({x,c}){
  // source: share of each side in the novel vs the history
  const share=lens=>{const s=fs(lens),A=s.wu+s.shu,W=s.wei,T=A+W||1;return {wei:Math.round(W/T*100),ally:Math.round(A/T*100),shu:Math.round(s.shu/T*100)}};
  originalStageRenderer(2,[["s2","drop","정사로 바꿔 보기"]],
-  step(1,"같은 명단, 두 기록의 몫","",`<section class="card pane"><p class="simple-note" id="share2l">『삼국지연의』(소설)로 센 점수의 비중</p><div id="sides2">${twoSides(share("yy"),"%")}</div><button class="btn" id="dropTop">정사 본문으로 바꿔 보기</button><div id="dropRes"></div></section>`)+reveal('s2name'),
-  {q:"두 기록에서 각 편의 몫이 달랐다면?",opts:["한쪽 기록이 틀린 것입니다.","같은 사람이라도 어떤 책을 세느냐에 따라 몫이 달라집니다.","몫은 언제나 같습니다."],ok:1,good:"소설과 역사책은 같은 사람을 다른 분량으로 다룹니다. 그래서 어느 기록을 셌는지 밝혀 둡니다.",bad:"두 기록의 비중을 견주어 보시지요.",ev:()=>`촉의 비중 연의 ${share("yy").shu}% → 정사 본문 ${share("jb").shu}%`});
+  step(1,"같은 명단, 두 기록의 몫","",`<section class="card pane"><p class="simple-note" id="share2l">소설 『삼국지연의』로 센 점수의 비중</p><div id="sides2">${twoSides(share("yy"),"%")}</div><button class="btn" id="dropTop">정사 본문으로 바꿔 보기</button><div id="dropRes"></div></section>`)+reveal('s2name'),
+  {q:"두 기록에서 각 편의 몫이 달랐다면?",opts:["한쪽 기록이 틀린 것입니다.","같은 사람이라도 어떤 책을 세느냐에 따라 몫이 달라집니다.","몫은 언제나 같습니다."],ok:1,good:"소설과 정사는 같은 사람을 다른 분량으로 다룹니다. 그래서 어느 기록을 셌는지 밝혀 둡니다.",bad:"두 기록의 비중을 견주어 보시지요.",ev:()=>`촉의 비중 소설 ${share("yy").shu}% → 정사 본문 ${share("jb").shu}%`});
  simplifyStage(2);
  const done=()=>{const a=share("yy"),b=share("jb");
   $("#share2l").textContent="정사 본문으로 센 점수의 비중";paintSides($("#sides2"),b,"%");$("#dropTop").hidden=true;
@@ -255,7 +255,7 @@ function scStage4({x,c}){
 // 5) read the record behind the number that matters for the question
 function scStage5({x,c}){
  const L5=S.t.s5d=S.t.s5d||{},s=c.s5;
- const quote=(n,k)=>{const e=(EVID[n]||{})[k];return e?`<p class="simple-note">${srcB('yy',`연의 ${e[0]}회`)} ${scKo(n)}${scJosa(scKo(n),"과","와")} ‘${SC_KNAME[k]}’이 함께 나온 문단</p><blockquote class="evq">${hiKw(e[1],k)}</blockquote>${allParaLink(n,k)}`:""};
+ const quote=(n,k)=>{const e=(EVID[n]||{})[k];return e?`<p class="simple-note">${srcB('yy',`소설 ${e[0]}회`)} ${scKo(n)}${scJosa(scKo(n),"과","와")} ‘${SC_KNAME[k]}’이 함께 나온 문단</p><blockquote class="evq">${hiKw(e[1],k)}</blockquote>${allParaLink(n,k)}`:""};
  const layers=c.topic==="source"?`<div class="sides"><div class="side"><i style="background:var(--old)"></i><span>정사 본문 · 바람 / 계책</span><b class="num">${PP["諸葛亮"].jb[3]} / ${PP["諸葛亮"].jb[2]}<small>문장</small></b></div><div class="side"><i style="background:var(--wind)"></i><span>배송지 주석 · 바람 / 계책</span><b class="num">${PP["諸葛亮"].jn[3]} / ${PP["諸葛亮"].jn[2]}<small>문장</small></b></div></div>`:"";
  const lead=c.topic==="source"?`<p class="simple-note">제갈량의 기록을 정사의 두 층에서 셉니다.</p>`:`<p class="simple-note">${scKo(s.n)}의 ‘${SC_KNAME[s.k]}’ 문단 ${PP[s.n].yy[SC_KI[s.k]]}개${s.n2?` · ${scKo(s.n2)}의 ‘${SC_KNAME[s.k]}’ 문단 ${PP[s.n2].yy[SC_KI[s.k]]}개`:""}</p>`;
  originalStageRenderer(5,[["s5","victim","원문 읽기"]],
