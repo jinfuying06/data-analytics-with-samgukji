@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>계책록 — 제갈량이 조조 편이었다면</title>
+<title>계책록 : 삼국지로 배우는 데이터 분석</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.39.3/dist/galmuri.css">
 <style>
 /* 색은 맡은 일이 하나씩: 금색=지금 할 일, 위·오·촉 색=세력, 나머지는 무채색.
@@ -281,7 +281,6 @@ document.write(`<script src="${DATA_SRC[BATTLE_ID]||`battles/${BATTLE_ID}-data.j
 <script>
 /* ===== 데이터와 계산: 계산은 core.js, 전투 설정은 BATTLE, 화면 문구는 CONTENT ===== */
 const K=CONTENT,SA=BATTLE.sides.a,SB=BATTLE.sides.b;
-document.title=`계책록 — ${K.mission.replace(/^만약 |\?$/g,"")}`;
 const C=Core.battle(BATTLE),PP=C.people(DB);
 const FN={wei:"위",wu:"오",shu:"촉",yuan:"원소군"};
 const {avg,median}=Core;
@@ -750,13 +749,14 @@ const tlKey=p=>p[0]+"."+p[1];
 ACT.timeline=(el,unlock)=>{
  const r=K.timeline,W=r.words,T=S.t.tl=S.t.tl||{pick:{}},pick=T.pick,open={},drop=r.cards[0].drop;
  const ok=k=>pick[k]===tlKey(r.cards[k].at);
+ const ex=PARAS[r.cards[0].n][0];
  el.innerHTML=`${guessBox("tguess",W.guess,r.guessOpts,T.guess)}
-  <section class="step" id="t2" hidden>${stepH(2,esc(W.find))}<p class="note" style="margin:0">숫자 칸은 그 사람이 나온 문단입니다(예: 30회 15번째 문단). 눌러서 읽어 보시지요.</p>${r.cards.map((c,k)=>`<div class="box" data-k="${k}"><p class="row" style="margin-top:0">${mini(PP[c.n].ko)}<b>${esc(PP[c.n].ko)}</b><span class="dim">나온 문단 ${PARAS[c.n].length}개</span></p><div class="chips" id="tc${k}"></div><div class="tx"></div><p class="fb" hidden></p></div>`).join("")}</section>
+  <section class="step" id="t2" hidden>${stepH(2,esc(W.find))}<p class="note" style="margin:0">인물마다 나온 문단을 차례대로 모았습니다. 칸을 눌러 문단을 읽어 봅시다(예: ${ex[0]}회 ${ex[1]} = ${ex[0]}회의 ${ex[1]}번째 문단).</p>${r.cards.map((c,k)=>`<div class="box" data-k="${k}"><p class="row" style="margin-top:0">${mini(PP[c.n].ko)}<b>${esc(PP[c.n].ko)}</b><span class="dim">나온 문단 ${PARAS[c.n].length}개</span></p><div class="chips" id="tc${k}"></div><div class="tx"></div><p class="fb" hidden></p></div>`).join("")}</section>
   <section class="step" id="t3" hidden>${stepH(3,esc(W.split))}<div class="box" id="t3box"></div>${named(...r.named)}</section>`;
  const drawCard=k=>{const c=r.cards[k],P=PARAS[c.n],box=$(`#t2 [data-k="${k}"]`),cut=P.findIndex(p=>tlKey(p)===pick[k]);
   $("#tc"+k).innerHTML=P.map((p,i)=>`<button data-i="${i}" aria-pressed="${tlKey(p)===open[k]}" style="--c:${cut<0?"var(--line)":c.drop?(i<=cut?"var(--gold)":"var(--dim)"):i<cut?"var(--side-b)":"var(--side-a)"}">${p[0]}회 ${p[1]}</button>`).join("");
   const p=P.find(p=>tlKey(p)===open[k]);
-  box.querySelector(".tx").innerHTML=p?`<blockquote class="ev">${esc(p[3]||"번역이 없는 문단입니다.")}</blockquote><p><button class="btn" data-cut="${tlKey(p)}">${esc(W.cut)}</button></p>`:"";
+  box.querySelector(".tx").innerHTML=p?`<blockquote class="ev">${p[3]?esc(p[3]).replace(esc(c.key||" "),m=>`<b class="kw">${m}</b>`):"번역이 없는 문단입니다."}</blockquote><p><button class="btn" data-cut="${tlKey(p)}">${esc(W.cut)}</button></p>`:"";
   if(!pick[k])return;
   const [ch,ix]=pick[k].split(".").map(Number),[ach,aix]=c.at,name=PP[c.n].ko;
   mark(box.querySelector(".fb"),ok(k),ok(k)?c.why:`${name}${jo(name,"은","는")} ${ch*1000+ix<ach*1000+aix?W.early:W.late}`)};

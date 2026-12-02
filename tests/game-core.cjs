@@ -154,7 +154,7 @@ for (const id of ['red-cliff', 'yiling', 'guandu', 'fancheng', 'wuzhangyuan']) {
   if (has('timeline')) {
     const r = K.timeline, PA = { guandu: gc, wuzhangyuan: wc }[id].PARAS; assert.ok(r.ev && r.named.length === 2 && r.guessOpts.length, `${id} timeline`);
     for (const k of ['guess', 'find', 'cut', 'early', 'late', 'split', 'pre', 'post', 'before', 'after', 'note']) assert.ok(r.words?.[k], `${id}: words.${k}`);
-    r.cards.forEach(c => assert.ok(c.why && (c.drop || B.sides.b.factions.concat(B.sides.a.factions).includes(c.from)) && PA[c.n].some(p => p[0] === c.at[0] && p[1] === c.at[1]), `${id}: ${c.n}의 at 문단이 데이터에 있음`));
+    r.cards.forEach(c => assert.ok(c.why && (c.drop || B.sides.b.factions.concat(B.sides.a.factions).includes(c.from)) && PA[c.n].some(p => p[0] === c.at[0] && p[1] === c.at[1] && p[3].includes(c.key)), `${id}: ${c.n}의 at 문단과 굵게 쓸 문장(key)이 데이터에 있음`));
   }
   if (has('classify')) {
     const r = K.classify, keys = r.cats.map(c => c[0]), fi = Object.keys(B.indicators).indexOf(r.indicator);
