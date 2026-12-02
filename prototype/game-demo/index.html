@@ -557,9 +557,9 @@ function quest(i){
 /* 기록 지우기는 되돌릴 수 없으니 한 번 더 묻는다. 기본 초점은 '그만두기' */
 function askReset(all){
  const pa=onAdvance,pb=onBack;
- const pop=document.createElement("div");pop.className="pop";pop.setAttribute("role","alertdialog");pop.setAttribute("aria-modal","true");pop.setAttribute("aria-label","기록 지우기 확인");
- pop.innerHTML=`<div class="box"><div class="tag">기록 지우기</div><p style="margin:10px 0 0">${all?`<b>다섯 전투</b>의 기록(임무, 처음 짐작, 추가 질문)을 모두 지우고 처음부터 시작할까요?`:`<b>${esc(BT.name)}</b> 기록(임무 ${doneCount()}/${N}, 처음 짐작, 추가 질문)을 모두 지울까요?`}</p><p class="note">지운 기록은 되돌릴 수 없습니다.${all?"":" 다른 전투의 기록은 그대로입니다."}</p>
-  <p class="row" style="justify-content:center;margin-top:16px"><button class="btn" id="keep">그만두기</button><button class="btn ghost" id="wipe">지우기</button></p></div>`;
+ const pop=document.createElement("div");pop.className="pop";pop.setAttribute("role","alertdialog");pop.setAttribute("aria-modal","true");pop.setAttribute("aria-label",all?"전체 초기화 확인":"기록 지우기 확인");
+ pop.innerHTML=`<div class="box"><div class="tag">${all?"전체 초기화":"기록 지우기"}</div><p style="margin:10px 0 0;word-break:keep-all">${all?`모든 전투의 임무 기록을 지우고 새로 시작할까요?`:`<b>${esc(BT.name)}</b> 기록(임무 ${doneCount()}/${N}, 처음 짐작, 추가 질문)을 모두 지울까요?`}</p><p class="note">지운 기록은 되돌릴 수 없습니다.${all?"":" 다른 전투의 기록은 그대로입니다."}</p>
+  <p class="row" style="justify-content:center;margin-top:16px"><button class="btn" id="keep">그만두기</button><button class="btn ghost" id="wipe">${all?"초기화하기":"지우기"}</button></p></div>`;
  document.body.append(pop);$("#keep").focus();
  const cancel=()=>{pop.remove();onAdvance=pa;onBack=pb};
  onAdvance=null;onBack=cancel;$("#keep").onclick=cancel;
