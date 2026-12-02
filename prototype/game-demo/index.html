@@ -317,6 +317,8 @@ const TOOLS={
  bookmark:{name:"책갈피",does:"자료 골라 세기",pro:"출처 비교 · 자료 편향"}};
 const toolImg=(id,on=true,cls="")=>`<img class="tl${on?" on":""} ${cls}" src="assets/tools/${id}.png" alt="">`;
 let S=fresh();try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(K.saveKey)||"{}"))}catch{}
+// 저장값이 망가졌으면(객체가 아닌 칸이 있으면) 처음 상태로 시작한다
+if(["rule","w","done","t","req","design"].some(k=>!S[k]||typeof S[k]!=="object"))S=fresh();
 const save=()=>{try{localStorage.setItem(K.saveKey,JSON.stringify(S))}catch{}};
 const roster=()=>C.roster(PP,S.rule);
 /* 점수를 셀 기록. 앞 임무에서 고친 것이 뒤 임무의 점수에 이어진다:
@@ -450,7 +452,8 @@ function title(){
    <h1 class="logo">계책록</h1>
    <h2>삼국지로 배우는 데이터 분석</h2>
    <div class="talk" style="margin-top:22px">${fig("기록관")}<div class="box dlg chat"><div class="say"></div>${choiceHTML(list)}</div></div>
-   <p class="dim keyhint" style="font-size:13px">↑↓ 고르기 · Enter 펼치기</p></div></section>`;
+   <p class="dim keyhint" style="font-size:13px">↑↓ 고르기 · Enter 펼치기</p>
+   <p class="dim" style="margin:6px 0 0">진행 상황은 이 브라우저에 자동으로 저장됩니다.</p></div></section>`;
  type($(".say"),last?`다시 오셨군요. ${last.name}의 계책을 이어서 살펴볼까요?`:"어서 오세요. 오늘은 어느 전투의 계책을 파헤쳐 볼까요?");
  wireChoices(list);
  onAdvance=()=>skipType();
@@ -1056,7 +1059,8 @@ addEventListener("popstate",()=>{if(onBack){const f=onBack;onBack=null;f()}});
    적벽 불티(prototype/red-cliff-lab/src/50-fx.js 의 fire 모드) · 이릉 숲과 불티 · 관도 연기와 재 · 번성 비와 물결 · 오장원 떨어지는 별
    빨강=위, 파랑=오로 보이지 않게 불은 주황, 물은 청록으로 칠한다 */
 (function(){
- const cv=$("#fx"),ctx=cv.getContext("2d");let w,h,woods=[];const dpr=Math.min(2,devicePixelRatio||1);
+ const cv=$("#fx"),ctx=cv.getContext("2d");if(!ctx)return; // 배경은 장식이라 Canvas가 없으면 건너뛴다
+ let w,h,woods=[];const dpr=Math.min(2,devicePixelRatio||1);
  const rnd=(a,b)=>a+Math.random()*(b-a);let lv=0; // 0에서 시작해 전투에 들어가면 서서히 나타난다
  const many=(n,f)=>[...Array(n)].map(f);
  const glow=(x,r,a,b)=>{const g=ctx.createRadialGradient(w*x,h*1.08,0,w*x,h*1.08,Math.max(w,h)*r),c=(v,o=v[3])=>`rgba(${v[0]},${v[1]},${v[2]},${o})`;
