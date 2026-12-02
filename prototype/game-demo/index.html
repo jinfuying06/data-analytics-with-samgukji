@@ -301,6 +301,8 @@ const TOTAL=6**SKEYS.length-1;
 const f1=x=>Number.isInteger(x)?String(x):x.toFixed(1);
 const fresh=()=>({rule:{min:2,dead:1,...K.rule},w:Object.fromEntries(SKEYS.map((k,i)=>[k,[3,3,2][i]])),done:{},t:{},req:{},design:{},pred:null});
 /* 임무를 마치면 얻는 도구. 도구 하나가 분석 기술 하나다(그림: assets/tools/<키>.png). pro는 보고서에서만 보여 주는 실무 용어 */
+/* 분석 개념 이름 옆에 늘 보이는 쉬운 한 줄 */
+const GLOSS={"시점 기준 나누기":"편을 바꾼 때를 기준으로 나눠 세기","분석 대상 정하기":"누구를 셀지 먼저 정하기","지표 설계와 가중치":"셀 항목을 고르고 항목마다 점수 매기기","가정 실험(시뮬레이션)":"'만약에'를 넣어 다시 계산해 보기","대표값: 평균과 중앙값":"여러 숫자를 숫자 하나로 줄이기","민감도 분석":"규칙을 바꿔도 결론이 같은지 보기","데이터 검증과 출처":"숫자가 무엇을 센 것인지 원문으로 확인하기","관찰 기간 정하기":"어디까지 셀지 정하기","데이터 정제":"잘못 센 것을 골라내기","관계망 읽기":"누가 누구와 함께 나왔는지 보기"};
 const TOOLS={
  brush:{name:"붓",does:"셀 대상 정하기",pro:"분석 대상 정의 · 필터"},
  abacus:{name:"주판",does:"모아 세고 대표값 구하기",pro:"집계 · 평균과 중앙값"},
@@ -526,7 +528,7 @@ function quest(i){
  app.innerHTML=`${hud()}<section class="stack">
   <div class="box qhead"><div class="tag">임무 ${i+1} / ${N} · ${esc(e.short)}</div><h1>${esc(e.q)}</h1></div>
   ${talk(e.say)}
-  <details class="box cbox"${MOB?"":" open"}><summary class="tag" style="cursor:pointer">분석 개념 · ${esc(e.concept[0])}</summary><div class="concept" style="margin-top:8px"><b>분석 개념</b><span><b style="color:var(--ink)">${esc(e.concept[0])}</b>: ${esc(e.concept[1])}</span><b>왜</b><span>${esc(e.why)}</span></div></details>
+  <details class="box cbox"${MOB?"":" open"}><summary class="tag" style="cursor:pointer">분석 개념 · ${esc(e.concept[0])}${GLOSS[e.concept[0]]?`<br><span class="dim" style="font-family:inherit;letter-spacing:0">${GLOSS[e.concept[0]]}</span>`:""}</summary><div class="concept" style="margin-top:8px"><b>분석 개념</b><span><b style="color:var(--ink)">${esc(e.concept[0])}</b>: ${esc(e.concept[1])}</span><b>왜</b><span>${esc(e.why)}</span></div></details>
   <div id="act" class="stack"></div>
   <section class="box red quiz" id="quiz" hidden><div class="tag">확인 문제</div><h2>${esc(ck.q)}</h2><div class="opts" id="qopts">${ck.opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join("")}</div><p class="fb" id="qfb" hidden></p></section>
   <div class="row sb"><button class="btn ghost" id="back">◀ 임무 목록</button><span class="mission keyhint">Esc: 임무 목록</span></div></section>`;
@@ -920,7 +922,7 @@ const extras=()=>[...REQS.map((r,i)=>({kind:"숫자 의심하기",title:r.title,
  ...(K.design?[{kind:"가정 설계하기",title:K.design.q,line:"바꿀 사람과 조건을 직접 고르고, 근거를 골라 결론을 씁니다.",s:S.design?.seen||S.design?.who?S.design:null,go:design}]:[])];
 function ladder(){
  const step=(n,st,kind,title,line,btn="")=>`<li class="lstep ${st}"><span class="lno">${n}</span><div class="lbody"><div class="row sb"><span class="dim">${kind}</span><span class="badge ${st}">${{done:"완료",fresh:"새 질문",doing:"푸는 중"}[st]}</span></div><h3>${esc(title)}</h3><p>${esc(line)}</p>${btn}</div></li>`;
- return `<section class="box"><div class="tag">질문 사다리</div><ol class="ladder">${step(1,"done","세어 보기",MISSION,`임무 ${N}개를 모두 풀었습니다.`)}
+ return `<section class="box"><div class="tag">질문 사다리</div><p class="dim" style="margin:4px 0 0">1번은 마친 임무이고, 2번부터는 이 전투의 숫자를 다시 따져 보는 추가 질문입니다.</p><ol class="ladder">${step(1,"done","세어 보기",MISSION,`임무 ${N}개를 모두 풀었습니다.`)}
   ${extras().map((x,i)=>{const st=x.s?.done?"done":x.s?"doing":"fresh";return step(i+2,st,x.kind,x.title,st==="done"?x.s.text:x.line,
    `<button class="btn${st==="done"?" ghost":""}" data-x="${i}">${{done:"다시 보기",doing:"이어서 풀기 ▶",fresh:"이 질문 풀기 ▶"}[st]}</button>`)}).join("")}</ol></section>`}
 /* 다음 전투로 바로 가는 칸. 추가 질문을 풀지 않아도 갈 수 있다 */
@@ -1029,6 +1031,7 @@ function report(){
   <div class="box"><div class="tag">임무별로 남긴 기록</div><ol style="margin-top:10px">${STAGES.map((s,k)=>`<li><b class="px">${esc(s.short)}</b><br><span class="dim">${esc(S.done[k+1]||"아직 하지 않음")}</span></li>`).join("")}</ol></div>
   ${nextBattle()}
   <div class="row"><button class="btn" id="tomap">임무 목록</button><a class="btn ghost" href="../../frontend/public/learning/index.html">실제 실습 화면 열기</a></div>
+  <p class="dim" style="margin:6px 0 0">실습 화면에서는 적벽대전 기록을 표로 보며 기준을 직접 바꿔 봅니다.</p>
   <div class="row apart"><button class="btn text" id="again">이 전투 기록 지우기</button></div></section>`;
  wireHud();wireLadder();
  $("#again").onclick=askReset;$("#tomap").onclick=()=>map();
