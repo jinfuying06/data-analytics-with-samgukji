@@ -69,7 +69,7 @@ for (const [mine, want] of [[0, [56, 51, 41]], [1, [56, 50, 40]]]) {
 const gc = {};
 vm.runInNewContext(fs.readFileSync('prototype/game-demo/battles/guandu-data.js', 'utf8') + ';this.DB=DB;this.BATTLE=BATTLE;this.PARAS=PARAS', gc);
 const GD = Core(gc.BATTLE), GP = GD.people(gc.DB), gr = GD.roster(GP, { min: 1, dead: 1 }), gw = { fire: 3, plan: 3, grain: 2 }, STAY = { 許攸: 'yuan' };
-assert.deepEqual([gr.filter(n => GP[n].f === 'wei').length, gr.filter(n => GP[n].f === 'yuan').length], [21, 14], '관도 명단 조조군 21 · 원소군 14 (허유·장합·고람은 넘어간 뒤 소속)');
+assert.deepEqual([gr.filter(n => GP[n].f === 'wei').length, gr.filter(n => GP[n].f === 'yuan').length], [21, 14], '관도 명단 위군 21 · 원소군 14 (허유·장합·고람은 넘어간 뒤 소속)');
 assert.deepEqual(GD.factionScores(GP, gw, gr), { wei: 383, yuan: 254 });
 assert.deepEqual([GD.allyIndex(GP, gw, gr, null, 'env'), GD.allyIndex(GP, gw, gr, STAY, 'env'), GD.allyIndex(GP, gw, gr, STAY, 'zg')], [70, 64, 44], '허유를 남기면 오소 가정에 따라 비슷함 / 원소군이 앞섬');
 assert.equal(GD.sensitivity(GP, gr).win, 215);
@@ -81,7 +81,7 @@ const TL = [{ n: '許攸', from: 'yuan', at: [30, 15] }, { n: '張郃', from: 'y
 assert.deepEqual(GD.factionScores(GS.PP, gw, GS.roster), { wei: 338, yuan: 299 }, '허유 13·장합 16·고람 16점이 원소군으로');
 assert.equal(GD.allyIndex(GS.PP, gw, GS.roster, null, 'env'), 63);
 assert.deepEqual([GD.allyIndex(GS.PP, gw, GS.roster, STAY, 'env'), GD.allyIndex(GS.PP, gw, GS.roster, STAY, 'zg')], [59, 39], '나눠 센 기록에서도 오소 가정에 따라 판정이 갈림');
-{ // 임무 1은 점수를 배우기 전이라 문단 수로 견준다: 조조군 151 : 102 → 136 : 117
+{ // 임무 1은 점수를 배우기 전이라 문단 수로 견준다: 위군 151 : 102 → 136 : 117
   const pa = { wei: 0, yuan: 0 }; gr.forEach(n => pa[GP[n].f] += GP[n].pa);
   const moved = TL.reduce((x, c) => x + gc.PARAS[c.n].findIndex(p => p[0] === c.at[0] && p[1] === c.at[1]), 0);
   assert.deepEqual([pa.wei, pa.yuan, moved], [151, 102, 15]);
