@@ -175,6 +175,7 @@ img.spr{image-rendering:pixelated;display:block}
 .waffle i.a{background:var(--side-a)}.waffle i.w{background:var(--side-b)}
 @keyframes pop{from{opacity:0}}
 .cbox[open]>summary .dim{display:none}
+.note,.sys{word-break:keep-all}
 .key{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--dim);margin-top:8px}
 .key i,.tug .sw{display:inline-block;width:10px;height:10px;margin-right:4px;vertical-align:middle}.tug .sw{width:12px;height:12px;border:1px solid #000}
 
@@ -465,8 +466,8 @@ function chronicle(){
  let sel=BATTLE_LIST.findIndex(b=>started(b)&&b.id===BATTLE_ID);
  if(sel<0)sel=Math.max(0,BATTLE_LIST.findIndex(b=>!lockedBy(b)&&!cleared(b)));
  app.innerHTML=`<section class="stack">
-  <div class="box"><div class="tag">전투 고르기 · 일어난 순서</div>
-   <p class="note" style="margin:6px 0 0">한 전투의 임무를 마치면 다음 전투가 열립니다. 추가 질문은 하지 않아도 됩니다.</p>
+  <div class="box"><div class="tag">전투 고르기</div>
+   <p class="note" style="margin:6px 0 0">한 전투를 마치면 시간 순서대로 다음 전투가 열립니다.</p>
    <ol class="chron" data-nav>${BATTLE_LIST.map((b,i)=>`<li><button class="cnode${lockedBy(b)?" sealed":cleared(b)?" clear":""}" data-i="${i}" aria-pressed="false"><span class="yr">${b.year}년</span><b class="nm">${b.name}</b><span class="st">${statusOf(b)}</span></button></li>`).join("")}</ol></div>
   <div class="talk">${fig("기록관")}<div class="box dlg chat"><div class="say" aria-live="polite"></div><p class="sys" id="csys"></p><div class="row" id="cgo"></div></div></div>
   <div class="row sb"><button class="btn ghost" id="back">◀ 첫 화면</button><span class="dim keyhint" style="font-size:13px">←→ 고르기 · Enter 시작 · Esc 첫 화면</span></div>
@@ -513,7 +514,7 @@ function map(focus){
    return `<li><button class="mrow ${st}" data-i="${i}" ${st==="lock"?'aria-disabled="true"':""}>${toolImg(e.tool,st==="clear")}<span><span class="dim">임무 ${i+1}</span><b>${esc(e.short)}</b></span><span class="badge ${st}">${ko}</span></button></li>`}).join("")}</ol></section>`;
  const hint=!S.toolHint&&!end;if(hint){S.toolHint=1;save()} /* 도구 안내는 이 전투의 임무 목록을 처음 열 때 한 번만 */
  app.innerHTML=`${hud("list")}<section class="stack">
- <section class="box gold">${!end?`<div class="tag">다음 임무 · ${cur+1} / ${N}</div><h2 class="px" style="font-size:20px;margin:6px 0">${esc(STAGES[cur].q)}</h2><p class="note" style="margin:0 0 14px">${esc(STAGES[cur].why)}</p><button class="btn" id="goNext">임무 시작 ▶</button>${hint?`<p class="sys">임무를 하나 마칠 때마다 도구를 하나 얻습니다. 모두 모아 봅시다. 오른쪽 위 도구 그림을 누르면 이름을 볼 수 있습니다.</p>`:""}`
+ <section class="box gold">${!end?`<div class="tag">다음 임무 · ${cur+1} / ${N}</div><h2 class="px" style="font-size:20px;margin:6px 0">${esc(STAGES[cur].q)}</h2><p class="note" style="margin:0 0 14px">${esc(STAGES[cur].why)}</p><button class="btn" id="goNext">임무 시작 ▶</button>${hint?`<p class="sys">임무를 하나 마칠 때마다 도구를 하나 얻습니다. 오른쪽 위 도구 그림을 누르면 이름이 보입니다.</p>`:""}`
   :`<div class="tag">원정 완료</div><h2 class="px" style="font-size:20px;margin:6px 0 14px">임무 ${N}개를 모두 마쳤습니다</h2><button class="btn" id="goNext">계책 보고서 보기 ▶</button>`}</section>
  ${end?ladder()+nextBattle()+list:list}
  <div class="row"><button class="btn ghost" id="prol">내 첫 짐작 보기</button></div>${doneCount()?`<div class="row apart"><button class="btn text" id="reset">이 전투 기록 지우기</button></div>`:""}</section>`;
@@ -558,7 +559,7 @@ function quest(i){
 function askReset(all){
  const pa=onAdvance,pb=onBack;
  const pop=document.createElement("div");pop.className="pop";pop.setAttribute("role","alertdialog");pop.setAttribute("aria-modal","true");pop.setAttribute("aria-label",all?"전체 초기화 확인":"기록 지우기 확인");
- pop.innerHTML=`<div class="box"><div class="tag">${all?"전체 초기화":"기록 지우기"}</div><p style="margin:10px 0 0;word-break:keep-all">${all?`모든 전투의 임무 기록을 지우고 새로 시작할까요?`:`<b>${esc(BT.name)}</b> 기록(임무 ${doneCount()}/${N}, 처음 짐작, 추가 질문)을 모두 지울까요?`}</p><p class="note">지운 기록은 되돌릴 수 없습니다.${all?"":" 다른 전투의 기록은 그대로입니다."}</p>
+ pop.innerHTML=`<div class="box"><div class="tag">${all?"전체 초기화":"기록 지우기"}</div><p style="margin:10px 0 0;word-break:keep-all">${all?`모든 전투의 임무 기록을 지우고 새로 시작할까요?`:`<b>${esc(BT.name)}</b> 기록(임무 ${doneCount()}/${N}, 처음 짐작, 추가 질문)을 모두 지울까요?`}</p><p class="note">지운 기록은 되돌릴 수 없습니다.</p>
   <p class="row" style="justify-content:center;margin-top:16px"><button class="btn" id="keep">그만두기</button><button class="btn ghost" id="wipe">${all?"초기화하기":"지우기"}</button></p></div>`;
  document.body.append(pop);$("#keep").focus();
  const cancel=()=>{pop.remove();onAdvance=pa;onBack=pb};
@@ -591,7 +592,7 @@ function collect(){
  wireHud();
  const box=$("#gdone"),show=()=>{if(!box.isConnected||box.firstChild)return;
   $(".gather").classList.add("end");
-  box.innerHTML=`<h1 class="logo" style="font-size:clamp(24px,4vw,38px);margin:0 0 8px">도구를 모두 모았습니다</h1><p class="row" style="justify-content:center;margin:0 0 6px">${STAGES.map(e=>`<span>${toolImg(e.tool)}<br>${TOOLS[e.tool].name}</span>`).join("")}</p><p class="dim" style="margin:0 0 16px">계책록에 ${esc(BT.name)} 편이 채워졌습니다.</p><p class="row" style="justify-content:center;margin:0"><button class="btn" id="go">새로운 질문 보기 ▶</button>${nextB?`<button class="btn ghost" id="toNext">다음 전투로 ▶</button>`:""}</p>`;
+  box.innerHTML=`<h1 class="logo" style="font-size:clamp(24px,4vw,38px);margin:0 0 8px">도구를 모두 모았습니다</h1><p class="row" style="justify-content:center;margin:0 0 6px">${STAGES.map(e=>`<span>${toolImg(e.tool)}<br>${TOOLS[e.tool].name}</span>`).join("")}</p><p class="row" style="justify-content:center;margin:16px 0 0"><button class="btn" id="go">새로운 질문 보기 ▶</button>${nextB?`<button class="btn ghost" id="toNext">다음 전투로 ▶</button>`:""}</p>`;
   $("#go").onclick=unlock;wireLadder();$("#go").focus({preventScroll:true});onAdvance=unlock};
  onAdvance=show;$(".ring").onclick=show;
  setTimeout(show,RM?0:t+900);
@@ -931,7 +932,7 @@ function ladder(){
    `<button class="btn${st==="done"?" ghost":""}" data-x="${i}">${{done:"다시 보기",doing:"이어서 풀기 ▶",fresh:"이 질문 풀기 ▶"}[st]}</button>`)}).join("")}</ol></section>`}
 /* 다음 전투로 바로 가는 칸. 추가 질문을 풀지 않아도 갈 수 있다 */
 const nextB=BATTLE_LIST[BATTLE_LIST.indexOf(BT)+1];
-const nextBattle=()=>nextB?`<section class="box nextb"><div><div class="tag">다음 전투 · ${nextB.year}년</div><h3 class="px">${esc(nextB.name)}</h3><p class="note" style="margin:4px 0 0">${esc(nextB.mission)} 추가 질문을 풀지 않아도 갈 수 있습니다.</p></div><button class="btn ghost" id="toNext">${started(nextB)?"이어서 하기":"다음 전투로"} ▶</button></section>`:"";
+const nextBattle=()=>nextB?`<section class="box nextb"><div><div class="tag">다음 전투 · ${nextB.year}년</div><h3 class="px">${esc(nextB.name)}</h3><p class="note" style="margin:4px 0 0">${esc(nextB.mission)}</p></div><button class="btn ghost" id="toNext">${started(nextB)?"이어서 하기":"다음 전투로"} ▶</button></section>`:"";
 const wireLadder=()=>{$$("[data-x]").forEach(b=>b.onclick=()=>extras()[+b.dataset.x].go());$("#toNext")&&($("#toNext").onclick=()=>enter(nextB))};
 /* 추가 질문을 마친 뒤: 남은 질문이 있으면 바로 이어서, 없으면 보고서로 */
 const doneBtn=()=>{const x=extras().find(x=>!x.s?.done);return `<p class="row" style="margin:14px 0 0"><button class="btn" id="xnext">${x?"다음 질문 풀기":"계책 보고서 보기"} ▶</button><button class="btn ghost" id="xlist">임무 목록</button></p>`};
