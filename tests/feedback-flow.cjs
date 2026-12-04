@@ -33,13 +33,13 @@ try{
  // 1단계 카드: 처음부터 맞게 골라도 "맞습니다."가 나온다
  const pick=(n,v)=>{click(`.pcard[data-n="${n}"] .pick button[data-v="${v}"]`);return q(`.pcard[data-n="${n}"] .pcard-tip`).textContent};
  assert.ok(pick('曹操',1).startsWith('맞습니다.'),'core included');assert.ok(pick('許褚',1).startsWith('맞습니다.'));assert.ok(pick('許褚',0).startsWith('맞습니다.'));
- assert.ok(pick('夏侯淵',0).startsWith('맞습니다.'));assert.ok(pick('袁紹',0).startsWith('맞습니다.'));assert.ok(pick('袁紹',1).startsWith('다시 생각해 보시지요.'));
+ assert.ok(pick('夏侯淵',0).startsWith('맞습니다.'));assert.ok(pick('袁紹',0).startsWith('맞습니다.'));assert.ok(pick('袁紹',1).startsWith('다시 생각해 봅시다.'));
  // 학습 확인: 정답을 고른 뒤에도 다른 보기를 눌러 볼 수 있다
  route('s2');e('TASKS.length=0');
  const ok=q('#vbox').dataset.ok,wrong=[...d.querySelectorAll('#vbox .opt')].find(o=>o.dataset.i!==ok);
  click(`#vbox .opt[data-i="${ok}"]`);assert.ok(q('#vbox .fbx').textContent.startsWith('맞습니다.'));assert.ok(e('!!S.done[2]'));
  assert.ok([...d.querySelectorAll('#vbox .opt')].every(o=>!o.disabled),'options stay clickable after the right answer');
- wrong.click();assert.ok(q('#vbox .fbx').textContent.startsWith('다시 생각해 보시지요.'));assert.ok(e('!!S.done[2]'),'record kept');assert.ok(q(`#vbox .opt[data-i="${ok}"]`).classList.contains('right'));
+ wrong.click();assert.ok(q('#vbox .fbx').textContent.startsWith('다시 생각해 봅시다.'));assert.ok(e('!!S.done[2]'),'record kept');assert.ok(q(`#vbox .opt[data-i="${ok}"]`).classList.contains('right'));
  click(`#vbox .opt[data-i="${ok}"]`);assert.ok(q('#vbox .fbx').textContent.startsWith('맞습니다.'));
  // 2단계: 질문의 답을 짧게 적어 준다
  assert.ok(/촉 .*문단.*가장 높습니다/.test(q('#avgNote').textContent),q('#avgNote').textContent);assert.ok(/문단에 나오고, 나머지 촉 사람들은 평균/.test(q('#shuNote').textContent));

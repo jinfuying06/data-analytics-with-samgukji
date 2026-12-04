@@ -12,18 +12,18 @@ const applyScenarioTextScene=applyScenarioText;
 applyScenarioText=function(){
  applyScenarioTextScene();
  if(levelAt(3)===2){
-  ST[2].q="‘불’ 기록부터 나누어 보시지요";
-  SIMPLE_TODO[2]="세 문단의 ‘불’이 공격인지, 피해인지, 이름만 나온 것인지 나눈 뒤 점수를 매겨 보시지요.";
+  ST[2].q="'불' 기록부터 나누어 봅시다";
+  SIMPLE_TODO[2]="세 문단의 '불'이 공격인지, 피해인지, 이름만 나온 것인지 나눈 뒤 점수를 매겨 봅시다.";
   SIMPLE_WHY[2]=["같은 글자라도 뜻이 다르면, 점수를 매기기 전에 나누어 보아야겠지요.","무엇을 셌는지 알고 나서 점수를 매깁니다."];
  }
  if(levelAt(4)===2){
-  ST[3].q="결과를 가장 크게 바꾸는 점수 규칙을 찾아보시지요";
-  SIMPLE_TODO[3]="점수를 직접 바꿔 가며, 이번 질문의 지수가 가장 낮아지는 규칙을 찾아보시지요.";
+  ST[3].q="결과를 가장 크게 바꾸는 점수 규칙을 찾아봅시다";
+  SIMPLE_TODO[3]="점수를 직접 바꿔 가며, 이번 질문의 지수가 가장 낮아지는 규칙을 찾아봅시다.";
   SIMPLE_WHY[3]=["어디까지 흔들 수 있는지 직접 찾아보면, 결론이 얼마나 단단한지 알 수 있겠지요.","가장 나쁜 경우를 찾아보는 것도 민감도를 확인하는 방법입니다."];
  }
  if(levelAt(6)===3){
   ST[5].short="가정 정하고 결론 쓰기";
-  SIMPLE_TODO[5]="바람·기록·조건을 직접 정하고, 그 가정을 담아 결론을 한 문장으로 써 보시지요.";
+  SIMPLE_TODO[5]="바람·기록·조건을 직접 정하고, 그 가정을 담아 결론을 한 문장으로 써 봅시다.";
   SIMPLE_WHY[5]=["가정 실험의 답은 어떤 가정에서 나온 숫자인지까지 말해야 합니다.","결론에는 가정과 한계를 함께 적습니다."];
  }
 };
@@ -36,25 +36,25 @@ function lv2Stage3({x,c}){
  const L=S.t.s3s=S.t.s3s||{};
  const item=([n])=>{const e=(EVID[n]||{}).fire;return `<section class="card pane sort-item" data-n="${n}"><p class="simple-note">${srcB('yy',`소설 ${e?e[0]:""}회`)} ${PP[n].ko}</p>${e?`<blockquote class="evq">${hiFire(e[1])}</blockquote>`:""}<div class="pick three" role="group" aria-label="${PP[n].ko}의 불">${SORT_OPTS.map(([v,t])=>`<button data-v="${v}">${t}</button>`).join("")}</div><p class="pcard-tip" hidden></p></section>`};
  originalStageRenderer(3,[["s3","weight","나누고 점수 정하기"]],
-  step(1,"세 문단의 ‘불’은 같은 뜻일까요?","",`<div class="sort-list" id="sort3">${SORT_ITEMS.map(item).join("")}</div>`)+
-  `<div class="named-wrap" id="s3score" hidden>${step(2,"나눈 것을 보고 점수를 정해 보시지요","",`<div class="cols"><section class="card pane"><div class="weights" id="wts3"></div><button class="btn" id="fixW">이 점수로 계산하기</button></section><section class="card pane simple-result"><div id="score3"></div><p class="simple-note" id="ratio3"></p></section></div>`)}</div>`+reveal('s3name'),
-  {q:"‘불’ 점수를 만들 때 알아 둘 것은?",opts:["‘불’ 글자는 모두 불을 지른 기록입니다.","공격·피해·언급이 함께 세어지므로, 점수의 뜻을 밝혀 두어야 합니다.","불 기록은 점수에 넣으면 안 됩니다."],ok:1,
-   good:"글자를 세는 방법으로는 셋을 구분할 수 없습니다. 그래서 숫자가 무엇을 담고 있는지 먼저 나누어 봅니다.",bad:"방금 나눈 세 문단을 떠올려 보시지요.",
+  step(1,"세 문단의 '불'은 같은 뜻일까요?","",`<div class="sort-list" id="sort3">${SORT_ITEMS.map(item).join("")}</div>`)+
+  `<div class="named-wrap" id="s3score" hidden>${step(2,"나눈 것을 보고 점수를 정해 봅시다","",`<div class="cols"><section class="card pane"><div class="weights" id="wts3"></div><button class="btn" id="fixW">이 점수로 계산하기</button></section><section class="card pane simple-result"><div id="score3"></div><p class="simple-note" id="ratio3"></p></section></div>`)}</div>`+reveal('s3name'),
+  {q:"'불' 점수를 만들 때 알아 둘 것은?",opts:["'불' 글자는 모두 불을 지른 기록입니다.","공격·피해·언급이 함께 세어지므로, 점수의 뜻을 밝혀 두어야 합니다.","불 기록은 점수에 넣으면 안 됩니다."],ok:1,
+   good:"글자를 세는 방법으로는 셋을 구분할 수 없습니다. 그래서 숫자가 무엇을 담고 있는지 먼저 나누어 봅니다.",bad:"방금 나눈 세 문단을 떠올려 봅시다.",
    ev:()=>`분류: ${SORT_ITEMS.map(([n])=>`${PP[n].ko} ${(SORT_OPTS.find(o=>o[0]===L[n])||[,"-"])[1]}`).join(" · ")}`});
  simplifyStage(3);
  const draw=()=>{for(const el of $$("#sort3 .sort-item")){const n=el.dataset.n,v=L[n],right=SORT_ITEMS.find(i=>i[0]===n)[1];
    el.querySelectorAll(".pick button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===v)));
    const tip=el.querySelector(".pcard-tip");if(!v){tip.hidden=true;continue}tip.hidden=false;
-   tip.innerHTML=v===right?`<b class="ok">맞습니다.</b> ${SORT_WHY[n]}`:`<b class="warn">다시 읽어 보시지요.</b> 이 문단에서 ${PP[n].ko}${wiJosa(PP[n].ko,"은","는")} 무엇을 하고 있나요?`}
+   tip.innerHTML=v===right?`<b class="ok">맞습니다.</b> ${SORT_WHY[n]}`:`<b class="warn">다시 읽어 봅시다.</b> 이 문단에서 ${PP[n].ko}${wiJosa(PP[n].ko,"은","는")} 무엇을 하고 있나요?`}
   const all=SORT_ITEMS.every(([n,r])=>L[n]===r);$("#s3score").hidden=!all;
-  if(all&&!$("#s3name").innerHTML)show('s3name',named("나누어 세기","같은 ‘불’ 글자에 공격·피해·이름만 나온 경우가 섞여 있었습니다. 숫자 하나로 합치기 전에 무엇이 섞였는지 알아 두면, 점수가 무엇을 뜻하는지 정직하게 말할 수 있지요."));
+  if(all&&!$("#s3name").innerHTML)show('s3name',named("나누어 세기","같은 '불' 글자에 공격·피해·이름만 나온 경우가 섞여 있었습니다. 숫자 하나로 합치기 전에 무엇이 섞였는지 알아 두면, 점수가 무엇을 뜻하는지 정직하게 말할 수 있지요."));
  };
  $("#sort3").addEventListener("click",e=>{const b=e.target.closest(".pick button");if(!b)return;L[b.closest(".sort-item").dataset.n]=b.dataset.v;save();draw()});
  const drawW=()=>{
   $("#wts3").innerHTML=[['ship','배'],['fire','불'],['plan','계책']].map(([k,l])=>`<div class="w"><span>${l} 1번에</span><span class="stepper-n"><button data-w="${k}" data-d="-1" aria-label="${l} 점수 내리기">−</button><output class="num">${S.w[k]}점</output><button data-w="${k}" data-d="1" aria-label="${l} 점수 올리기">+</button></span></div>`).join('');
   const s=fs("yy"),A=s.wu+s.shu,W=s.wei;paintSides($("#score3"),{wei:W,ally:A},'점');
   const moved=c.who?c.who.reduce((t,n)=>t+(roster().includes(n)?scoreOf(n,"yy"):0),0):0;
-  $("#ratio3").textContent=c.who?`이번 질문에서 옮겨 갈 점수 ${moved}점`:`조조군의 ‘불’ 점수 ${roster().filter(n=>PP[n].f==="wei").reduce((t,n)=>t+PP[n].yy[1]*S.w.fire,0)}점`;
+  $("#ratio3").textContent=c.who?`이번 질문에서 옮겨 갈 점수 ${moved}점`:`위군의 '불' 점수 ${roster().filter(n=>PP[n].f==="wei").reduce((t,n)=>t+PP[n].yy[1]*S.w.fire,0)}점`;
  };
  $("#wts3").addEventListener('click',e=>{const b=e.target.closest('button[data-w]');if(!b)return;const k=b.dataset.w;S.w[k]=Math.max(0,Math.min(5,S.w[k]+ +b.dataset.d));save();drawW()});
  $("#fixW").onclick=()=>{setT("s3","weight")};
@@ -70,9 +70,9 @@ function lv2Stage4({x,c}){
  let min=100,max=0,best=null;for(let a=0;a<=5;a++)for(let b=0;b<=5;b++)for(let d=0;d<=5;d++){if(!a&&!b&&!d)continue;if(fixFire&&b)continue;const w={ship:a,fire:b,plan:d},v=calc(w);if(v<min){min=v;best=w}max=Math.max(max,v)}
  const P=c.who?c.who.map(n=>PP[n].ko).join("·"):"";
  originalStageRenderer(4,[["s4","run","가장 낮은 지수 찾기"]],
-  step(1,"점수를 바꿔 가며 지수를 가장 낮춰 보시지요","",`<div class="cols"><section class="card pane"><div class="weights" id="wts4"></div><p class="simple-note" id="tries4"></p><button class="btn ghost" id="reveal4" hidden>모든 규칙 한 번에 계산하기</button></section><section class="card pane simple-result"><div id="meter4"></div><p class="big-change" id="best4"></p></section></div>`)+reveal('s4name'),
+  step(1,"점수를 바꿔 가며 지수를 가장 낮춰 봅시다","",`<div class="cols"><section class="card pane"><div class="weights" id="wts4"></div><p class="simple-note" id="tries4"></p><button class="btn ghost" id="reveal4" hidden>모든 규칙 한 번에 계산하기</button></section><section class="card pane simple-result"><div id="meter4"></div><p class="big-change" id="best4"></p></section></div>`)+reveal('s4name'),
   {q:"가장 낮은 지수를 찾아보니 무엇을 알 수 있었습니까?",opts:["점수 규칙만 잘 고르면 어떤 결론이든 만들 수 있습니다.","점수를 어떻게 매겨도 이 범위 안에 있으므로, 그 범위까지 함께 말해야 합니다.","가장 낮은 지수가 정답입니다."],ok:1,
-   good:"가장 나쁜 경우까지 찾아보면, 결론이 흔들릴 수 있는 범위를 알 수 있습니다.",bad:"찾은 가장 낮은 지수와 처음 지수를 견주어 보시지요.",
+   good:"가장 나쁜 경우까지 찾아보면, 결론이 흔들릴 수 있는 범위를 알 수 있습니다.",bad:"찾은 가장 낮은 지수와 처음 지수를 견주어 봅시다.",
    ev:()=>`가장 낮은 지수 ${min} (배 ${best.ship}·불 ${best.fire}·계책 ${best.plan}) · 가장 높은 지수 ${max}`});
  simplifyStage(4);
  const done=how=>{setT("s4","run");L.found=1;save();$("#best4").innerHTML=`이 질문의 지수는 <b class="num">${min}</b>~<b class="num">${max}</b> 사이입니다`;
@@ -81,7 +81,7 @@ function lv2Stage4({x,c}){
   $("#wts4").innerHTML=[['ship','배'],['fire','불'],['plan','계책']].map(([k,l])=>`<div class="w"><span>${l} 1번에</span><span class="stepper-n"><button data-w="${k}" data-d="-1" ${fixFire&&k==="fire"?"disabled":""} aria-label="${l} 점수 내리기">−</button><output class="num">${L.w[k]}점</output><button data-w="${k}" data-d="1" ${fixFire&&k==="fire"?"disabled":""} aria-label="${l} 점수 올리기">+</button></span></div>`).join('');
   const v=L.w.ship+L.w.fire+L.w.plan?calc(L.w):wiCalc(x).i;
   L.low=Math.min(L.low??v,v);gauge($("#meter4"),v,{trail:true,best:L.tries?L.low:null});$("#meter4").classList.toggle("hit",v===min);
-  $("#tries4").innerHTML=L.tries?`시도 <b class="num">${L.tries}</b>번 · 지금까지 최저 <b class="num">${L.low}</b>${L.low===min?" · <b class=\"hit-t\">가장 낮은 지수를 찾았습니다</b>":""}`:"점수를 바꾸면 깃발이 움직입니다. 지수를 최대한 낮춰 보시지요.";
+  $("#tries4").innerHTML=L.tries?`시도 <b class="num">${L.tries}</b>번 · 지금까지 최저 <b class="num">${L.low}</b>${L.low===min?" · <b class=\"hit-t\">가장 낮은 지수를 찾았습니다</b>":""}`:"점수를 바꾸면 깃발이 움직입니다. 지수를 최대한 낮춰 봅시다.";
   $("#reveal4").hidden=L.tries<3||!!L.found;
   if(v===min&&!L.found)done(`가장 낮은 지수 ${min}을 직접 찾았습니다.`);
  };
@@ -108,23 +108,23 @@ function lv3Stage6(){
   return parts.map((p,i)=>i<parts.length-1?p.replace(/다$/,"고"):p).join(", ")};
  const sentence=()=>{const v=cur(),lim=D.limit==="own"?D.own.trim():LIMITS[D.limit];return `만약 ${q.replace(/\?$/,"")}, ${assume()}고 가정할 때 연합군 우세 지수는 ${v}(${wiVerdict(v)})입니다.${lim?` 다만 ${lim}`:""}`};
  originalStageRenderer(6,[["s6","move","가정 정하기"],["s6","wind","결론 남기기"]],
-  (typeof lv3Nudge==="function"?lv3Nudge():"")+step(1,"가정을 직접 정해 보시지요","",`<section class="card pane wi-builder"><div class="ctrls">
+  (typeof lv3Nudge==="function"?lv3Nudge():"")+step(1,"가정을 직접 정해 봅시다","",`<section class="card pane wi-builder"><div class="ctrls">
     ${SHOW.includes("wind")?`<div class="field">바람${seg("d6wind",[["env","날씨"],["zg","제갈량이 부름"],["none","없음"]],D.wind,"바람")}</div>
     <div class="field" id="d6bonusF">바람 보너스${seg("d6bonus",[[0,"0"],[5,"5"],[10,"10"],[15,"15"],[20,"20"]],D.bonus,"바람 보너스")}</div>`:""}
     ${SHOW.includes("fire")?`<div class="field">불${seg("d6fire",[["keep","그대로"],["zero","번지지 않음 (0)"]],D.fire,"불 점수")}</div>`:""}
     ${SHOW.includes("layer")?`<div class="field">정사의 층${seg("d6lens",[["jb","본문"],["all","본문+주석"]],D.lens,"기록")}</div>`:`<div class="field">기록${seg("d6lens",[["yy","소설"],["jb","정사 본문"]],D.lens,"기록")}</div>`}</div>
     <div id="d6meter"></div></section>`)+
-  step(2,"결론을 한 문장으로 남겨 보시지요","",`<section class="card pane conclusion">${lv3Decided()}<p class="conclusion-text" id="d6text"></p>
-    <div class="field">한계 하나를 덧붙이기<div class="pick limits" id="d6limit">${LIMITS.map((t,i)=>`<button data-v="${i}">${t}</button>`).join("")}<button data-v="own">직접 쓰기</button></div><textarea id="d6own" rows="2" maxlength="300" hidden placeholder="이 결론의 한계를 한 줄로 적어 주세요">${esc(D.own)}</textarea></div>
-    <fieldset class="checks" id="d6checks"><label><input type="checkbox" data-k="assume"> 어떤 가정을 했는지 적었다</label><label><input type="checkbox" data-k="range"> 어떤 기록을 셌는지 적었다</label><label><input type="checkbox" data-k="hedge"> ‘이겼다’고 단정하지 않았다</label></fieldset>
+  step(2,"결론을 한 문장으로 남겨 봅시다","",`<section class="card pane conclusion">${lv3Decided()}<p class="conclusion-text" id="d6text"></p>
+    <div class="field">한계 하나를 덧붙이기<div class="pick limits" id="d6limit">${LIMITS.map((t,i)=>`<button data-v="${i}">${t}</button>`).join("")}<button data-v="own">직접 쓰기</button></div><textarea id="d6own" rows="2" maxlength="300" hidden placeholder="이 결론의 한계를 한 줄로 적어 봅시다">${esc(D.own)}</textarea></div>
+    <fieldset class="checks" id="d6checks"><label><input type="checkbox" data-k="assume"> 어떤 가정을 했는지 적었다</label><label><input type="checkbox" data-k="range"> 어떤 기록을 셌는지 적었다</label><label><input type="checkbox" data-k="hedge"> '이겼다'고 단정하지 않았다</label></fieldset>
     <button class="btn" id="d6save" disabled>결론 남기기</button></section>`)+
   reveal('s6name')+`<div class="named-wrap" id="s6pred" hidden></div>`,
-  {q:`‘${q}’에 대한 결론으로 가장 알맞은 것은?`,opts:[`${q.replace(/\?$/,"")}, 조조가 이겼을 것입니다.`,`정한 가정과 기록에서 지수는 ${cur()}(${wiVerdict(cur())})이고, 글자를 센 숫자라는 한계가 있습니다.`,"가정마다 숫자가 달라지므로 아무 말도 할 수 없습니다."],ok:1,
-   good:"가정과 기록과 한계를 함께 적으면, 다른 사람도 같은 계산을 다시 해 볼 수 있습니다.",bad:"방금 쓴 결론에 무엇이 들어 있었는지 살펴보시지요.",ev:()=>S.reflection||sentence()});
+  {q:`'${q}'에 대한 결론으로 가장 알맞은 것은?`,opts:[`${q.replace(/\?$/,"")}, 조조가 이겼을 것입니다.`,`정한 가정과 기록에서 지수는 ${cur()}(${wiVerdict(cur())})이고, 글자를 센 숫자라는 한계가 있습니다.`,"가정마다 숫자가 달라지므로 아무 말도 할 수 없습니다."],ok:1,
+   good:"가정과 기록과 한계를 함께 적으면, 다른 사람도 같은 계산을 다시 해 볼 수 있습니다.",bad:"방금 쓴 결론에 무엇이 들어 있었는지 살펴봅시다.",ev:()=>S.reflection||sentence()});
  simplifyStage(6);
  const draw=()=>{
   const bf=$("#d6bonusF");if(bf)bf.hidden=D.wind!=="env";
-  const v=cur();$("#d6meter").innerHTML=`<p class="big-change"><b class="num">${base}</b> → <b class="num">${v}</b></p><div class="meter"><div class="meter-row"><span class="big num">${v}</span><span class="verdict">${wiVerdict(v)}</span></div><div class="track" aria-hidden="true"><i class="pin" style="left:calc(${v}% - 2px)"></i></div><div class="scale"><span>조조군 앞섬</span><span>비슷함</span><span>연합군 앞섬</span></div></div>`;
+  const v=cur();$("#d6meter").innerHTML=`<p class="big-change"><b class="num">${base}</b> → <b class="num">${v}</b></p><div class="meter"><div class="meter-row"><span class="big num">${v}</span><span class="verdict">${wiVerdict(v)}</span></div><div class="track" aria-hidden="true"><i class="pin" style="left:calc(${v}% - 2px)"></i></div><div class="scale"><span>위군 앞섬</span><span>비슷함</span><span>연합군 앞섬</span></div></div>`;
   $("#d6text").textContent=sentence();
   $$("#d6limit button").forEach(b=>b.setAttribute("aria-pressed",String(String(D.limit)===b.dataset.v)));
   $("#d6own").hidden=D.limit!=="own";
